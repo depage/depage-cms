@@ -2469,6 +2469,7 @@ var depageCMS = (function() {
                                 var id = updatedIds[i];
                                 var $current = $iframe.find("*[data-db-id='" + id + "']");
                                 var $new = $(loaded).find("*[data-db-id='" + id + "']");
+                                var $parent = $current.parent();
 
                                 if ($new.attr("data-db-full-reload") == "true") {
                                     forceReload = true;
@@ -2495,6 +2496,10 @@ var depageCMS = (function() {
                                     forceReloadReason = "updated element not found in preview or new content";
                                     break;
                                 }
+                                $parent.find("*[data-db-id='" + id + "']")[0].dispatchEvent(new CustomEvent("depage-preview:updated", {
+                                    bubbles: true,
+                                    cancelable: true
+                                }));
                             }
                             //console.log("updated ids: " + updatedIds.join(", ") + (forceReload ? " -> full reload" : "") + (forceReloadReason ? " (" + forceReloadReason + ")" : ""));
 
