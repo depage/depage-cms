@@ -231,7 +231,7 @@ html {
     header.info,
     .toolbar menu,
     .layout {
-        @include transition(200ms, "left, right, width");
+        @include transition(200ms, "left, right, width, transform");
     }
     .scrollable-content {
         flex: 1 1 auto;
@@ -302,10 +302,10 @@ html {
     // layout right full
     .layout-preview {
         .layout-tree {
-            left: calc(-1 * var(--edit-width));
+            transform: translateX(-100%);
         }
         .layout-left {
-            left: calc(-1 * var(--edit-width));
+            transform: translateX(-100%);
         }
         .layout-right {
             left: 0;
