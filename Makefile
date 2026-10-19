@@ -65,7 +65,7 @@ pushlive: all
 	    --exclude '.DS_Store' \
 	    --exclude '.git' \
 	    --exclude 'cache/' \
-	    www/framework www/conf www/index.php depagecms@aaf.servers.depage.net:/home/depagecms/www/net.depage.edit/
+	    www/framework www/vendor www/conf www/index.php depagecms@aaf.servers.depage.net:/home/depagecms/www/net.depage.edit/
 
 pushdev: all
 	rsync \
@@ -75,7 +75,7 @@ pushdev: all
 	    --exclude '.DS_Store' \
 	    --exclude '.git' \
 	    --exclude 'cache/' \
-	    www/framework www/conf www/index.php depagecms@aaf.servers.depage.net:/home/depagecms/www/net.depage.editbeta/
+	    www/framework www/vendor www/conf www/index.php depagecms@aaf.servers.depage.net:/home/depagecms/www/net.depage.editbeta/
 
 pushminime: all
 	rsync \
@@ -84,4 +84,4 @@ pushminime: all
 	    --exclude '.DS_Store' \
 	    --exclude '.git' \
 	    --exclude 'cache/' \
-	    www/framework www/conf www/index.php jonas@minime:/Tank/Test/www-depage/www/depagecms/net.depage.edit/
+	    www/framework www/vendor www/conf www/index.php jonas@minime:/Tank/Test/www-depage/www/depagecms/net.depage.edit/

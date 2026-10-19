@@ -68,7 +68,7 @@ class Preview extends \Depage\Depage\Ui\Base
         $this->xmldb = $this->project->getXmlDb();
 
         // get auth object
-        $this->auth = \depage\Auth\Auth::factory(
+        $this->auth = \Depage\Auth\Auth::factory(
             $this->pdo, // db_pdo
             $this->options->auth->realm, // auth realm
             DEPAGE_BASE, // domain

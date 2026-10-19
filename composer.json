@@ -1,0 +1,24 @@
+{
+    "minimum-stability": "dev",
+    "prefer-stable" : true,
+    "require": {
+        "depage/htmlform": "dev-master",
+        "depage/graphics": "dev-master",
+        "depage/xmldb": "dev-master",
+        "depage/http": "dev-master",
+        "depage/cache": "dev-master",
+        "depage/db": "dev-master",
+        "depage/xml": "dev-master",
+        "depage/html": "dev-master",
+        "depage/auth": "dev-master",
+        "depage/session": "dev-master",
+        "depage/mail": "dev-master",
+        "depage/formatters": "dev-master",
+        "chrome-php/wrench": "^1.9",
+        "depage/fs": "dev-master",
+        "ua-parser/uap-php": "^3.10"
+    },
+     "config": {
+        "vendor-dir": "www/vendor"
+    }
+}

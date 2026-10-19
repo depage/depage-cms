@@ -1,0 +1,1194 @@
+{
+    "_readme": [
+        "This file locks the dependencies of your project to a known state",
+        "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
+        "This file is @generated automatically"
+    ],
+    "content-hash": "be17e8f921dc05c6f541c27e4773696d",
+    "packages": [
+        {
+            "name": "chrome-php/wrench",
+            "version": "v1.9.2",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/chrome-php/wrench.git",
+                "reference": "c314dcfaca020e836d05e0913a63db97d7d3da05"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/chrome-php/wrench/zipball/c314dcfaca020e836d05e0913a63db97d7d3da05",
+                "reference": "c314dcfaca020e836d05e0913a63db97d7d3da05",
+                "shasum": ""
+            },
+            "require": {
+                "ext-sockets": "*",
+                "php": "^7.4.15 || ^8.0.2",
+                "psr/log": "^1.1 || ^2.0 || ^3.0",
+                "symfony/polyfill-php80": "^1.26"
+            },
+            "conflict": {
+                "wrench/wrench": "*"
+            },
+            "require-dev": {
+                "bamarni/composer-bin-plugin": "^1.8.2",
+                "phpunit/phpunit": "^9.6.3 || ^10.0.12"
+            },
+            "type": "library",
+            "extra": {
+                "bamarni-bin": {
+                    "bin-links": true,
+                    "forward-command": false
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Wrench\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Graham Campbell",
+                    "email": "hello@gjcampbell.co.uk",
+                    "homepage": "https://github.com/GrahamCampbell"
+                }
+            ],
+            "description": "A simple PHP WebSocket implementation",
+            "keywords": [
+                "WebSockets",
+                "hybi",
+                "websocket"
+            ],
+            "support": {
+                "issues": "https://github.com/chrome-php/wrench/issues",
+                "source": "https://github.com/chrome-php/wrench/tree/v1.9.2"
+            },
+            "time": "2026-07-06T19:07:11+00:00"
+        },
+        {
+            "name": "composer/ca-bundle",
+            "version": "1.5.14",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/composer/ca-bundle.git",
+                "reference": "0c8abba0634f637bd78c4e451981da368d403463"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/composer/ca-bundle/zipball/0c8abba0634f637bd78c4e451981da368d403463",
+                "reference": "0c8abba0634f637bd78c4e451981da368d403463",
+                "shasum": ""
+            },
+            "require": {
+                "ext-openssl": "*",
+                "ext-pcre": "*",
+                "php": "^7.2 || ^8.0"
+            },
+            "require-dev": {
+                "phpstan/phpstan": "^1.10",
+                "phpunit/phpunit": "^8 || ^9",
+                "psr/log": "^1.0 || ^2.0 || ^3.0",
+                "symfony/process": "^4.0 || ^5.0 || ^6.0 || ^7.0"
+            },
+            "type": "library",
+            "extra": {
+                "branch-alias": {
+                    "dev-main": "1.x-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Composer\\CaBundle\\": "src"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Jordi Boggiano",
+                    "email": "j.boggiano@seld.be",
+                    "homepage": "http://seld.be"
+                }
+            ],
+            "description": "Lets you find a path to the system CA bundle, and includes a fallback to the Mozilla CA bundle.",
+            "keywords": [
+                "cabundle",
+                "cacert",
+                "certificate",
+                "ssl",
+                "tls"
+            ],
+            "support": {
+                "irc": "irc://irc.freenode.org/composer",
+                "issues": "https://github.com/composer/ca-bundle/issues",
+                "source": "https://github.com/composer/ca-bundle/tree/1.5.14"
+            },
+            "funding": [
+                {
+                    "url": "https://packagist.com",
+                    "type": "custom"
+                },
+                {
+                    "url": "https://github.com/composer",
+                    "type": "github"
+                }
+            ],
+            "time": "2026-08-21T14:57:29+00:00"
+        },
+        {
+            "name": "depage/auth",
+            "version": "dev-master",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/depage/depage-auth.git",
+                "reference": "50c704f9f0e281e67d6d06216ce56a71e1c724c1"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/depage/depage-auth/zipball/50c704f9f0e281e67d6d06216ce56a71e1c724c1",
+                "reference": "50c704f9f0e281e67d6d06216ce56a71e1c724c1",
+                "shasum": ""
+            },
+            "require": {
+                "depage/db": "dev-master",
+                "depage/entity": "dev-master",
+                "depage/http": "dev-master",
+                "depage/session": "dev-master",
+                "php": " >= 5.3"
+            },
+            "suggest": {
+                "depage/htmlform": "Needed when using the supplied forms"
+            },
+            "default-branch": true,
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "Depage\\Auth\\": ""
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT",
+                "GPL-2.0"
+            ],
+            "authors": [
+                {
+                    "name": "Frank Hellenkamp",
+                    "homepage": "http://depage.net",
+                    "role": "Developer"
+                }
+            ],
+            "description": "depage-auth.",
+            "keywords": [
+                "Authentication",
+                "auth",
+                "password"
+            ],
+            "support": {
+                "email": "info@depage.net",
+                "issues": "https://github.com/depage/depage-auth/issues",
+                "source": "https://github.com/depage/depage-auth"
+            },
+            "time": "2014-10-16T00:00:00+00:00"
+        },
+        {
+            "name": "depage/cache",
+            "version": "dev-master",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/depage/depage-cache.git",
+                "reference": "855c59d9f99569e5c981accbda0f58883fcb1886"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/depage/depage-cache/zipball/855c59d9f99569e5c981accbda0f58883fcb1886",
+                "reference": "855c59d9f99569e5c981accbda0f58883fcb1886",
+                "shasum": ""
+            },
+            "require": {
+                "php": " >= 5.3"
+            },
+            "require-dev": {
+                "phpunit/phpunit": "*"
+            },
+            "default-branch": true,
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "Depage\\Cache\\": ""
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT",
+                "GPL-2.0"
+            ],
+            "authors": [
+                {
+                    "name": "Frank Hellenkamp",
+                    "homepage": "http://depage.net",
+                    "role": "Developer"
+                }
+            ],
+            "description": "depage-cache is a simple caching class with different backends that are interchangable.",
+            "keywords": [
+                "cache",
+                "caching",
+                "redis"
+            ],
+            "support": {
+                "email": "info@depage.net",
+                "issues": "https://github.com/depage/depage-cache/issues",
+                "source": "https://github.com/depage/depage-cache"
+            },
+            "time": "2013-10-23T00:00:00+00:00"
+        },
+        {
+            "name": "depage/db",
+            "version": "dev-master",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/depage/depage-db.git",
+                "reference": "b8d6345674a4d399ac479f5a01e5569470745a5e"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/depage/depage-db/zipball/b8d6345674a4d399ac479f5a01e5569470745a5e",
+                "reference": "b8d6345674a4d399ac479f5a01e5569470745a5e",
+                "shasum": ""
+            },
+            "require": {
+                "php": " >= 5.3"
+            },
+            "default-branch": true,
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "Depage\\Db\\": ""
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT",
+                "GPL-2.0"
+            ],
+            "authors": [
+                {
+                    "name": "Frank Hellenkamp",
+                    "homepage": "http://depage.net",
+                    "role": "Developer"
+                },
+                {
+                    "name": "Sebastian Reinhold",
+                    "role": "Developer"
+                }
+            ],
+            "description": "depage-pdo is a small wrapper around the pdo object which allows late/on demand initializition of the database connection.",
+            "keywords": [
+                "database",
+                "db",
+                "pdo"
+            ],
+            "support": {
+                "email": "info@depage.net",
+                "issues": "https://github.com/depage/depage-db/issues",
+                "source": "https://github.com/depage/depage-db"
+            },
+            "time": "2014-10-16T00:00:00+00:00"
+        },
+        {
+            "name": "depage/entity",
+            "version": "dev-master",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/depage/depage-entity.git",
+                "reference": "8dccbdb232684ff05c513a18e9cce92af3096b03"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/depage/depage-entity/zipball/8dccbdb232684ff05c513a18e9cce92af3096b03",
+                "reference": "8dccbdb232684ff05c513a18e9cce92af3096b03",
+                "shasum": ""
+            },
+            "require": {
+                "php": " >= 5.3"
+            },
+            "default-branch": true,
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "Depage\\Entity\\": ""
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT",
+                "GPL-2.0"
+            ],
+            "authors": [
+                {
+                    "name": "Frank Hellenkamp",
+                    "homepage": "http://depage.net",
+                    "role": "Developer"
+                }
+            ],
+            "description": "depage-entity.",
+            "keywords": [
+                "Authentication",
+                "auth",
+                "password"
+            ],
+            "support": {
+                "email": "info@depage.net",
+                "issues": "https://github.com/depage/depage-entity/issues",
+                "source": "https://github.com/depage/depage-entity"
+            },
+            "time": "2014-10-16T00:00:00+00:00"
+        },
+        {
+            "name": "depage/formatters",
+            "version": "dev-master",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/depage/depage-formatters.git",
+                "reference": "22d8d4c04d4818416b757ce97ce4ee28ea063d89"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/depage/depage-formatters/zipball/22d8d4c04d4818416b757ce97ce4ee28ea063d89",
+                "reference": "22d8d4c04d4818416b757ce97ce4ee28ea063d89",
+                "shasum": ""
+            },
+            "require": {
+                "php": " >= 5.3"
+            },
+            "default-branch": true,
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "Depage\\Formatters\\": ""
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT",
+                "GPL-2.0"
+            ],
+            "authors": [
+                {
+                    "name": "Frank Hellenkamp",
+                    "homepage": "http://depage.net",
+                    "role": "Developer"
+                }
+            ],
+            "description": "formatters",
+            "support": {
+                "email": "info@depage.net",
+                "issues": "https://github.com/depage/depage-formatters/issues",
+                "source": "https://github.com/depage/depage-formatters"
+            },
+            "time": "2016-04-08T00:00:00+00:00"
+        },
+        {
+            "name": "depage/fs",
+            "version": "dev-master",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/depage/depage-fs.git",
+                "reference": "21115333719dca68f951cb2cc17fff2b65a110b9"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/depage/depage-fs/zipball/21115333719dca68f951cb2cc17fff2b65a110b9",
+                "reference": "21115333719dca68f951cb2cc17fff2b65a110b9",
+                "shasum": ""
+            },
+            "require": {
+                "php": " >= 7.3"
+            },
+            "require-dev": {
+                "phpunit/phpunit": "*"
+            },
+            "default-branch": true,
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "Depage\\Fs\\": ""
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT",
+                "GPL-2.0"
+            ],
+            "authors": [
+                {
+                    "name": "Frank Hellenkamp",
+                    "homepage": "http://depage.net",
+                    "role": "Developer"
+                },
+                {
+                    "name": "Sebastian Reinhold",
+                    "role": "Developer"
+                }
+            ],
+            "description": "fs",
+            "keywords": [
+                "files",
+                "filesystem",
+                "ftp"
+            ],
+            "support": {
+                "email": "info@depage.net",
+                "issues": "https://github.com/depage/depage-fs/issues",
+                "source": "https://github.com/depage/depage-fs"
+            },
+            "time": "2014-10-16T00:00:00+00:00"
+        },
+        {
+            "name": "depage/graphics",
+            "version": "dev-master",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/depage/depage-graphics.git",
+                "reference": "61ea39f1c387d23eb606cf15973ebadb5583964a"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/depage/depage-graphics/zipball/61ea39f1c387d23eb606cf15973ebadb5583964a",
+                "reference": "61ea39f1c387d23eb606cf15973ebadb5583964a",
+                "shasum": ""
+            },
+            "require": {
+                "ext-gd": "*",
+                "ext-imagick": "*",
+                "php": " >= 8.3"
+            },
+            "require-dev": {
+                "phpunit/phpunit": "^11.5.3"
+            },
+            "default-branch": true,
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "Depage\\Graphics\\": ""
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT",
+                "GPL-2.0"
+            ],
+            "authors": [
+                {
+                    "name": "Frank Hellenkamp",
+                    "homepage": "http://depage.net",
+                    "role": "Developer"
+                },
+                {
+                    "name": "Sebastian Reinhold",
+                    "role": "Developer"
+                }
+            ],
+            "description": "depage-graphics is a helper class to get resized and optimized images and thumbnails.",
+            "homepage": "http://docs.depage.net/depage-forms/",
+            "keywords": [
+                "ImageMagick",
+                "gd",
+                "gif",
+                "graphics",
+                "graphicsmagick",
+                "image",
+                "images",
+                "jpg",
+                "picture",
+                "png"
+            ],
+            "support": {
+                "email": "info@depage.net",
+                "issues": "https://github.com/depage/depage-graphics/issues",
+                "source": "https://github.com/depage/depage-graphics"
+            },
+            "time": "2014-10-16T00:00:00+00:00"
+        },
+        {
+            "name": "depage/html",
+            "version": "dev-master",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/depage/depage-html.git",
+                "reference": "2bb6d0bdcc142d56a94864ce4174de0de25d2412"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/depage/depage-html/zipball/2bb6d0bdcc142d56a94864ce4174de0de25d2412",
+                "reference": "2bb6d0bdcc142d56a94864ce4174de0de25d2412",
+                "shasum": ""
+            },
+            "require": {
+                "depage/formatters": "dev-master",
+                "php": " >= 8.0",
+                "symfony/polyfill-php84": "^1.38"
+            },
+            "default-branch": true,
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "Depage\\Html\\": ""
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT",
+                "GPL-2.0"
+            ],
+            "authors": [
+                {
+                    "name": "Frank Hellenkamp",
+                    "homepage": "http://depage.net",
+                    "role": "Developer"
+                }
+            ],
+            "description": "depage-html is a very simple template library.",
+            "keywords": [
+                "html",
+                "templates"
+            ],
+            "support": {
+                "email": "info@depage.net",
+                "issues": "https://github.com/depage/depage-html/issues",
+                "source": "https://github.com/depage/depage-html"
+            },
+            "time": "2017-02-21T00:00:00+00:00"
+        },
+        {
+            "name": "depage/htmlform",
+            "version": "dev-master",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/depage/depage-forms.git",
+                "reference": "887aaa2393356170d4c2444c1eb588cea3f7496c"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/depage/depage-forms/zipball/887aaa2393356170d4c2444c1eb588cea3f7496c",
+                "reference": "887aaa2393356170d4c2444c1eb588cea3f7496c",
+                "shasum": ""
+            },
+            "require": {
+                "php": " >= 8.3"
+            },
+            "require-dev": {
+                "phpunit/phpunit": "^11.5.3"
+            },
+            "suggest": {
+                "gregwar/captcha": "Needed to generate the Captcha element"
+            },
+            "default-branch": true,
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "Depage\\HtmlForm\\": ""
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT",
+                "GPL-2.0-or-later"
+            ],
+            "authors": [
+                {
+                    "name": "Frank Hellenkamp",
+                    "homepage": "http://depage.net",
+                    "role": "Developer"
+                },
+                {
+                    "name": "Sebastian Reinhold",
+                    "role": "Developer"
+                },
+                {
+                    "name": "Ben Wallis",
+                    "homepage": "http://www.benedict-wallis.com/",
+                    "role": "Developer"
+                }
+            ],
+            "description": "depage-forms is PHP library for HTML form generation with focus on usability. By abstracting HTML, browser flaws (duplicate form submissions) and form validation, it provides a comfortable way to obtain reliable and validated data from users.",
+            "homepage": "http://docs.depage.net/depage-forms/",
+            "keywords": [
+                "Forms",
+                "form",
+                "html",
+                "validation"
+            ],
+            "support": {
+                "email": "info@depage.net",
+                "issues": "https://github.com/depage/depage-forms/issues",
+                "source": "https://github.com/depage/depage-forms"
+            },
+            "time": "2018-01-20T00:00:00+00:00"
+        },
+        {
+            "name": "depage/http",
+            "version": "dev-master",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/depage/depage-http.git",
+                "reference": "b57a9c26db8f6e15d1d685d4a5d0b1df681cf9fa"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/depage/depage-http/zipball/b57a9c26db8f6e15d1d685d4a5d0b1df681cf9fa",
+                "reference": "b57a9c26db8f6e15d1d685d4a5d0b1df681cf9fa",
+                "shasum": ""
+            },
+            "require": {
+                "php": " >= 5.3"
+            },
+            "default-branch": true,
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "Depage\\Http\\": ""
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT",
+                "GPL-2.0"
+            ],
+            "authors": [
+                {
+                    "name": "Frank Hellenkamp",
+                    "homepage": "http://depage.net",
+                    "role": "Developer"
+                }
+            ],
+            "description": "depage-http - an easy wrapper for curl.",
+            "keywords": [
+                "curl",
+                "get",
+                "http",
+                "https",
+                "post",
+                "request",
+                "response"
+            ],
+            "support": {
+                "email": "info@depage.net",
+                "issues": "https://github.com/depage/depage-http/issues",
+                "source": "https://github.com/depage/depage-http"
+            },
+            "time": "2015-06-03T00:00:00+00:00"
+        },
+        {
+            "name": "depage/mail",
+            "version": "dev-master",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/depage/depage-mail.git",
+                "reference": "72eda999aaff5da0b42cbeded08d0080b83e1669"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/depage/depage-mail/zipball/72eda999aaff5da0b42cbeded08d0080b83e1669",
+                "reference": "72eda999aaff5da0b42cbeded08d0080b83e1669",
+                "shasum": ""
+            },
+            "require": {
+                "php": " >= 7.2"
+            },
+            "require-dev": {
+                "ext-mailparse": "*",
+                "phpunit/phpunit": "*"
+            },
+            "default-branch": true,
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "Depage\\Mail\\": ""
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT",
+                "GPL-2.0"
+            ],
+            "authors": [
+                {
+                    "name": "Frank Hellenkamp",
+                    "homepage": "http://depage.net",
+                    "role": "Developer"
+                }
+            ],
+            "description": "depage-mail is a small simple mail generator and sender and a more convinient wrapper for the mail() function, when something bigger is unnecessary or not required.",
+            "keywords": [
+                "email",
+                "mail"
+            ],
+            "support": {
+                "email": "info@depage.net",
+                "issues": "https://github.com/depage/depage-mail/issues",
+                "source": "https://github.com/depage/depage-mail"
+            },
+            "time": "2014-10-16T00:00:00+00:00"
+        },
+        {
+            "name": "depage/session",
+            "version": "dev-master",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/depage/depage-session.git",
+                "reference": "5d76061c34574d882735d0739683da1426d5b2ae"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/depage/depage-session/zipball/5d76061c34574d882735d0739683da1426d5b2ae",
+                "reference": "5d76061c34574d882735d0739683da1426d5b2ae",
+                "shasum": ""
+            },
+            "require": {
+                "php": " >= 5.3"
+            },
+            "default-branch": true,
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "Depage\\Session\\": ""
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT",
+                "GPL-2.0"
+            ],
+            "authors": [
+                {
+                    "name": "Frank Hellenkamp",
+                    "homepage": "http://depage.net",
+                    "role": "Developer"
+                }
+            ],
+            "description": "depage-session.",
+            "keywords": [
+                "session"
+            ],
+            "support": {
+                "email": "info@depage.net",
+                "issues": "https://github.com/depage/depage-session/issues",
+                "source": "https://github.com/depage/depage-session"
+            },
+            "time": "2014-10-16T00:00:00+00:00"
+        },
+        {
+            "name": "depage/xml",
+            "version": "dev-master",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/depage/depage-xml.git",
+                "reference": "8266d54801d500b7eafed6916271c7572cdda849"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/depage/depage-xml/zipball/8266d54801d500b7eafed6916271c7572cdda849",
+                "reference": "8266d54801d500b7eafed6916271c7572cdda849",
+                "shasum": ""
+            },
+            "require": {
+                "php": " >= 8.0"
+            },
+            "require-dev": {
+                "phpunit/phpunit": "^12.5"
+            },
+            "default-branch": true,
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "Depage\\Xml\\": ""
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT",
+                "GPL-2.0"
+            ],
+            "authors": [
+                {
+                    "name": "Frank Hellenkamp",
+                    "homepage": "http://depage.net",
+                    "role": "Developer"
+                }
+            ],
+            "description": "xml",
+            "keywords": [
+                "xml"
+            ],
+            "support": {
+                "email": "info@depage.net",
+                "issues": "https://github.com/depage/depage-xml/issues",
+                "source": "https://github.com/depage/depage-xml"
+            },
+            "time": "2014-12-25T00:00:00+00:00"
+        },
+        {
+            "name": "depage/xmldb",
+            "version": "dev-master",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/depage/depage-xmldb.git",
+                "reference": "c1a031d515218c8b826075c5912831649b62310f"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/depage/depage-xmldb/zipball/c1a031d515218c8b826075c5912831649b62310f",
+                "reference": "c1a031d515218c8b826075c5912831649b62310f",
+                "shasum": ""
+            },
+            "require": {
+                "depage/cache": "*@dev",
+                "depage/db": "*@dev",
+                "depage/xml": "*@dev",
+                "php": " >= 8.0"
+            },
+            "require-dev": {
+                "phpunit/phpunit": "*"
+            },
+            "default-branch": true,
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "Depage\\XmlDb\\": ""
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT",
+                "GPL-2.0"
+            ],
+            "authors": [
+                {
+                    "name": "Frank Hellenkamp",
+                    "homepage": "http://depage.net",
+                    "role": "Developer"
+                }
+            ],
+            "description": "xmldb",
+            "keywords": [
+                "database",
+                "db",
+                "pdo",
+                "xml"
+            ],
+            "support": {
+                "email": "info@depage.net",
+                "issues": "https://github.com/depage/depage-xmldb/issues",
+                "source": "https://github.com/depage/depage-xmldb"
+            },
+            "time": "2014-11-26T00:00:00+00:00"
+        },
+        {
+            "name": "psr/log",
+            "version": "3.0.2",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/php-fig/log.git",
+                "reference": "f16e1d5863e37f8d8c2a01719f5b34baa2b714d3"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/php-fig/log/zipball/f16e1d5863e37f8d8c2a01719f5b34baa2b714d3",
+                "reference": "f16e1d5863e37f8d8c2a01719f5b34baa2b714d3",
+                "shasum": ""
+            },
+            "require": {
+                "php": ">=8.0.0"
+            },
+            "type": "library",
+            "extra": {
+                "branch-alias": {
+                    "dev-master": "3.x-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Psr\\Log\\": "src"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "PHP-FIG",
+                    "homepage": "https://www.php-fig.org/"
+                }
+            ],
+            "description": "Common interface for logging libraries",
+            "homepage": "https://github.com/php-fig/log",
+            "keywords": [
+                "log",
+                "psr",
+                "psr-3"
+            ],
+            "support": {
+                "source": "https://github.com/php-fig/log/tree/3.0.2"
+            },
+            "time": "2024-09-11T13:17:53+00:00"
+        },
+        {
+            "name": "symfony/polyfill-php80",
+            "version": "v1.43.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/symfony/polyfill-php80.git",
+                "reference": "9c6a5d6b01ca51d486c813e9a9c0ed55f208bb74"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/symfony/polyfill-php80/zipball/9c6a5d6b01ca51d486c813e9a9c0ed55f208bb74",
+                "reference": "9c6a5d6b01ca51d486c813e9a9c0ed55f208bb74",
+                "shasum": ""
+            },
+            "require": {
+                "php": ">=7.2"
+            },
+            "type": "library",
+            "extra": {
+                "thanks": {
+                    "url": "https://github.com/symfony/polyfill",
+                    "name": "symfony/polyfill"
+                }
+            },
+            "autoload": {
+                "files": [
+                    "bootstrap.php"
+                ],
+                "psr-4": {
+                    "Symfony\\Polyfill\\Php80\\": ""
+                },
+                "classmap": [
+                    "Resources/stubs"
+                ]
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Ion Bazan",
+                    "email": "ion.bazan@gmail.com"
+                },
+                {
+                    "name": "Nicolas Grekas",
+                    "email": "p@tchwork.com"
+                },
+                {
+                    "name": "Symfony Community",
+                    "homepage": "https://symfony.com/contributors"
+                }
+            ],
+            "description": "Symfony polyfill backporting some PHP 8.0+ features to lower PHP versions",
+            "homepage": "https://symfony.com",
+            "keywords": [
+                "compatibility",
+                "polyfill",
+                "portable",
+                "shim"
+            ],
+            "support": {
+                "source": "https://github.com/symfony/polyfill-php80/tree/v1.43.0"
+            },
+            "funding": [
+                {
+                    "url": "https://symfony.com/sponsor",
+                    "type": "custom"
+                },
+                {
+                    "url": "https://github.com/fabpot",
+                    "type": "github"
+                },
+                {
+                    "url": "https://github.com/nicolas-grekas",
+                    "type": "github"
+                },
+                {
+                    "url": "https://tidelift.com/funding/github/packagist/symfony/symfony",
+                    "type": "tidelift"
+                }
+            ],
+            "time": "2026-09-25T15:50:05+00:00"
+        },
+        {
+            "name": "symfony/polyfill-php84",
+            "version": "v1.43.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/symfony/polyfill-php84.git",
+                "reference": "22c6548499cbe5c5bb072fc0c42312dff062a015"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/symfony/polyfill-php84/zipball/22c6548499cbe5c5bb072fc0c42312dff062a015",
+                "reference": "22c6548499cbe5c5bb072fc0c42312dff062a015",
+                "shasum": ""
+            },
+            "require": {
+                "php": ">=7.2"
+            },
+            "type": "library",
+            "extra": {
+                "thanks": {
+                    "url": "https://github.com/symfony/polyfill",
+                    "name": "symfony/polyfill"
+                }
+            },
+            "autoload": {
+                "files": [
+                    "bootstrap.php"
+                ],
+                "psr-4": {
+                    "Symfony\\Polyfill\\Php84\\": ""
+                },
+                "classmap": [
+                    "Resources/stubs"
+                ]
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Nicolas Grekas",
+                    "email": "p@tchwork.com"
+                },
+                {
+                    "name": "Symfony Community",
+                    "homepage": "https://symfony.com/contributors"
+                }
+            ],
+            "description": "Symfony polyfill backporting some PHP 8.4+ features to lower PHP versions",
+            "homepage": "https://symfony.com",
+            "keywords": [
+                "compatibility",
+                "polyfill",
+                "portable",
+                "shim"
+            ],
+            "support": {
+                "source": "https://github.com/symfony/polyfill-php84/tree/v1.43.0"
+            },
+            "funding": [
+                {
+                    "url": "https://symfony.com/sponsor",
+                    "type": "custom"
+                },
+                {
+                    "url": "https://github.com/fabpot",
+                    "type": "github"
+                },
+                {
+                    "url": "https://github.com/nicolas-grekas",
+                    "type": "github"
+                },
+                {
+                    "url": "https://tidelift.com/funding/github/packagist/symfony/symfony",
+                    "type": "tidelift"
+                }
+            ],
+            "time": "2026-09-23T22:01:09+00:00"
+        },
+        {
+            "name": "ua-parser/uap-php",
+            "version": "v3.10.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/ua-parser/uap-php.git",
+                "reference": "f44bdd1b38198801cf60b0681d2d842980e47af5"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/ua-parser/uap-php/zipball/f44bdd1b38198801cf60b0681d2d842980e47af5",
+                "reference": "f44bdd1b38198801cf60b0681d2d842980e47af5",
+                "shasum": ""
+            },
+            "require": {
+                "composer/ca-bundle": "^1.1",
+                "php": "^7.2 || ^8.0"
+            },
+            "require-dev": {
+                "phpstan/phpstan": "^0.12.33",
+                "phpunit/phpunit": "^8 || ^9",
+                "symfony/console": "^3.4 || ^4.2 || ^4.3 || ^5.0",
+                "symfony/filesystem": "^3.4 || ^4.2 ||  ^4.3 || ^5.0",
+                "symfony/finder": "^3.4 || ^4.2 || ^4.3 || ^5.0",
+                "symfony/yaml": "^3.4 || ^4.2 || ^4.3 || ^5.0",
+                "vimeo/psalm": "^3.12"
+            },
+            "suggest": {
+                "symfony/console": "Required for CLI usage - ^3.4 || ^4.3 || ^5.0",
+                "symfony/filesystem": "Required for CLI usage - ^3.4 || ^4.3 || ^5.0",
+                "symfony/finder": "Required for CLI usage - ^3.4 || ^4.3 || ^5.0",
+                "symfony/yaml": "Required for CLI usage - ^3.4 || ^4.3 || ^5.0"
+            },
+            "bin": [
+                "bin/uaparser"
+            ],
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "UAParser\\": "src"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Dave Olsen",
+                    "email": "dmolsen@gmail.com"
+                },
+                {
+                    "name": "Lars Strojny",
+                    "email": "lars@strojny.net"
+                }
+            ],
+            "description": "A multi-language port of Browserscope's user agent parser.",
+            "support": {
+                "issues": "https://github.com/ua-parser/uap-php/issues",
+                "source": "https://github.com/ua-parser/uap-php/tree/v3.10.0"
+            },
+            "time": "2025-07-17T15:43:24+00:00"
+        }
+    ],
+    "packages-dev": [],
+    "aliases": [],
+    "minimum-stability": "dev",
+    "stability-flags": {
+        "depage/auth": 20,
+        "depage/cache": 20,
+        "depage/db": 20,
+        "depage/formatters": 20,
+        "depage/fs": 20,
+        "depage/graphics": 20,
+        "depage/html": 20,
+        "depage/htmlform": 20,
+        "depage/http": 20,
+        "depage/mail": 20,
+        "depage/session": 20,
+        "depage/xml": 20,
+        "depage/xmldb": 20
+    },
+    "prefer-stable": true,
+    "prefer-lowest": false,
+    "platform": {},
+    "platform-dev": {},
+    "plugin-api-version": "2.9.0"
+}

@@ -1602,7 +1602,7 @@ class Project extends \Depage\Entity\Entity
     /**
      * allows Depage\Db\Pdo-object to be serialized
      */
-    public function __sleep()
+    public function __sleep(): array
     {
         return array_merge(parent::__sleep(), [
             'pdo',

@@ -10,8 +10,8 @@
  * @require framework/shared/depage-jquery-plugins/depage-shy-dialogue.js
  * @require framework/shared/depage-jquery-plugins/depage-uploader.js
  *
- * @require framework/HtmlForm/lib/js/lodash.custom.min.js
- * @require framework/HtmlForm/lib/js/effect.js
+ * @require vendor/depage/htmlform/lib/js/lodash.custom.min.js
+ * @require vendor/depage/htmlform/lib/js/effect.js
  * @require framework/Cms/js/xmldb.js
  * @require framework/Cms/js/locale.js
  * @require framework/Cms/js/depage.jstree.js

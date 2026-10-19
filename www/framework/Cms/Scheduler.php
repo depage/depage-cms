@@ -2,6 +2,7 @@
 
 if (php_sapi_name() != 'cli') die();
 
+require_once(__DIR__ . '/../../vendor/autoload.php');
 require_once(__DIR__ . "/../Depage/Runner.php");
 
 $dp = new \Depage\Depage\Runner();

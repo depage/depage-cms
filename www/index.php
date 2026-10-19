@@ -10,7 +10,8 @@
  * @author    Frank Hellenkamp [jonas@depagecms.net]
  */
 
-    require_once('framework/Depage/Runner.php');
+    require_once(__DIR__ . '/vendor/autoload.php');
+    require_once(__DIR__ . '/framework/Depage/Runner.php');
 
     $dp = new \Depage\Depage\Runner();
     $dp->handleRequest();
