@@ -69,15 +69,15 @@ class UpdateProjectGenerator
         $task->addSubtask("updating project schema of {$this->project->name}", "\$generator->updateProjectSchema();", [], $this->initId);
         $task->addSubtask("syncing file library of {$this->project->name}", "\$generator->syncFileLibrary();", [], $this->initId);
 
-        $this->queueDocumentTest();
-
         $updateSrc = $this->project->getProjectPath() . "xslt/update.php";
         if (file_exists($updateSrc)) {
-            include($updateSrc);
-        }
+            $this->queueDocumentTest();
 
-        $this->queueDocumentRelease();
-        $task->addSubtask("clearing transform cache of {$this->project->name}", "\$project->clearTransformCache();", [], $this->initId);
+            include($updateSrc);
+
+            $this->queueDocumentRelease();
+            $task->addSubtask("clearing transform cache of {$this->project->name}", "\$project->clearTransformCache();", [], $this->initId);
+        }
 
         return $task;
     }
