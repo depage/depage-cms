@@ -36,8 +36,8 @@ export default defineConfig({
                 interface: resolve(root, "src/js/main.js"),
             },
             output: {
-                // classic script, no es modules in the browser
-                format: "iife",
+                // output an es module, loaded via <script type="module">
+                format: "es",
                 entryFileNames: "[name].js",
             },
         },

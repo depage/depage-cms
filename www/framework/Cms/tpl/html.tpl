@@ -10,7 +10,7 @@
 
         <base href="<?php self::base(); ?>">
 
-        <script src="framework/Cms/js/interface.js?<?php echo(date("YmdHis", filemtime("framework/Cms/js/interface.js"))); ?>"></script>
+        <script type="module" src="framework/Cms/js/interface.js?<?php echo(date("YmdHis", filemtime("framework/Cms/js/interface.js"))); ?>"></script>
         <link rel="stylesheet" type="text/css" href="framework/Cms/css/interface.css?<?php echo(date("YmdHis", filemtime("framework/Cms/css/interface.css"))); ?>">
         <meta name="viewport" content="user-scalable=no, width=device-width, initial-scale=1.0, maximum-scale=1.0">
         <link rel="shortcut icon" type="image/vnd.microsoft.icon" href="framework/Cms/images/favicon.ico">
