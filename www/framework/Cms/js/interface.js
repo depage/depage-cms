@@ -1577,6 +1577,10 @@ var depageCMS = (function() {
                 localJS.setupTooltips();
 
                 $form.find("p.submit").remove();
+
+                $form.on("keydown", function(event) { 
+                    return event.key != "Enter";
+                });
                 $form.depageForm();
                 $form.find("input, textarea, .textarea-content").on("focus", function() {
                     var lang = $(this).parents("p[lang]").attr("lang");
