@@ -35,10 +35,6 @@ export default defineConfig({
                     "color-functions",
                     "slash-div",
                 ],
-                // compress with dart-sass itself, like the old Makefile
-                // did; the vite minifiers stumble over old IE hacks
-                // (*display, *zoom) in the shared mixins
-                style: "compressed",
             },
         },
     },
@@ -46,7 +42,6 @@ export default defineConfig({
         outDir: "www/framework/Cms",
         emptyOutDir: false,
         sourcemap: true,
-        cssMinify: false,
         rollupOptions: {
             input: {
                 interface: resolve(root, "src/sass/interface.scss"),
