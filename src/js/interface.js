@@ -112,7 +112,7 @@ var depageCMS = (function() {
             navigator.clipboard.writeText(text);
         } else if (window.clipboardData && window.clipboardData.setData) {
             // IE specific code path to prevent textarea being shown while dialog is visible.
-            return clipboardData.setData("Text", text);
+            return window.clipboardData.setData("Text", text);
         } else if (document.queryCommandSupported && document.queryCommandSupported("copy")) {
             var textarea = document.createElement("textarea");
             textarea.textContent = text;
@@ -830,6 +830,8 @@ var depageCMS = (function() {
             var $deleteButton = localJS.addToolbarButton($toolbar, locale.delete, "icon-delete", localJS.deleteSelectedFiles);
             var last = false;
             var cto = null;
+            var ex = null;
+            var ey = null;
 
             jstreeLibrary = $libraryTreeContainer.depageTree()
                 .on("activate_node.jstree", function(e, data) {
@@ -916,6 +918,8 @@ var depageCMS = (function() {
                     if(!e.originalEvent || !e.originalEvent.changedTouches || !e.originalEvent.changedTouches[0]) {
                         return;
                     }
+                    ex = e.originalEvent.changedTouches[0].clientX;
+                    ey = e.originalEvent.changedTouches[0].clientY;
                     cto = setTimeout(function () {
                         $(e.currentTarget).trigger('contextmenu', true);
                     }, 750);
@@ -2650,6 +2654,7 @@ var depageCMS = (function() {
                     let block = "center";
                     let clientRect = $current[0].getBoundingClientRect();
                     let viewportHeight = $previewFrame.height();
+                    let viewportWidth = $previewFrame.width();
 
                     if ($current.height() > viewportHeight - 100) {
                         block = "start";
