@@ -8,6 +8,12 @@
 
 import { Xmldb as DepageXmldb } from "./xmldb.js";
 
+// jquery-free form enhancement (validation, autosave, richtext, selects)
+import { setup, setupForm } from "@depage/htmlform";
+// same module instance that @depage/htmlform loads for the richtext
+// editor, so the prototype patches below apply to the editor instances
+import Squire from "squire-rte";
+
 var depageCMS = (function() {
     "use strict";
     /*jslint browser: true*/
@@ -728,43 +734,42 @@ var depageCMS = (function() {
                 head: "legend"
             });
 
-            if (typeof Squire !== 'undefined') {
-                // {{{ Squire.showLinkDialog()
-                Squire.prototype.showLinkDialog = function(href, callback) {
-                    var editor = this;
-                    var pos = editor.getPosBySelection();
+            // {{{ Squire.showLinkDialog()
+            // overrides the default of @depage/htmlform's patchSquire()
+            Squire.prototype.showLinkDialog = function(href, callback) {
+                var editor = this;
+                var pos = editor.getPosBySelection();
 
-                    $body.depageShyDialogue({
-                        ok: {
-                            title: locale.ok,
-                            classes: "default",
-                            click: function(e) {
-                                callback($("#depage-shy-dialogue input")[0].value);
-                            }
-                        },
-                        cancel: {
-                            title: locale.cancel,
-                            click: function(e) {
-                                editor.focus();
-                            }
+                $body.depageShyDialogue({
+                    ok: {
+                        title: locale.ok,
+                        classes: "default",
+                        click: function(e) {
+                            callback($("#depage-shy-dialogue input")[0].value);
                         }
-                    },{
-                        bind_el: false,
-                        direction: "TC",
-                        directionMarker: true,
-                        inputs: {
-                            href: {
-                                placeholder: 'http://domain.com',
-                                classes: 'edit-href',
-                                value: href
-                            }
+                    },
+                    cancel: {
+                        title: locale.cancel,
+                        click: function(e) {
+                            editor.focus();
                         }
-                    });
+                    }
+                },{
+                    bind_el: false,
+                    direction: "TC",
+                    directionMarker: true,
+                    inputs: {
+                        href: {
+                            placeholder: 'http://domain.com',
+                            classes: 'edit-href',
+                            value: href
+                        }
+                    }
+                });
 
-                    $body.data("depage.shyDialogue").showDialogue(pos.left, pos.top);
-                };
-                // }}}
-            }
+                $body.data("depage.shyDialogue").showDialogue(pos.left, pos.top);
+            };
+            // }}}
         },
         // }}}
         // {{{ setupHelp
@@ -819,7 +824,7 @@ var depageCMS = (function() {
                     if (($target.hasClass("edit-href") || $parent.hasClass("edit-href")) && data.element.href.indexOf("pageref://") === 0) {
                         $target[0].value = data.element.href;
                         $target.removeClass("dnd-hover");
-                        $target.trigger("change");
+                        localJS.triggerNativeChange($target[0]);
                     }
                 });
         },
@@ -998,7 +1003,7 @@ var depageCMS = (function() {
         // {{{ setupFileList
         setupFileList: function() {
             var $uploadForm = $(".upload-to-lib");
-            var $searchForm = $(".search-lib").depageForm();
+            var $searchForm = $(".search-lib");
             var $dropArea = $uploadForm.parents('.file-list');
             var $progressArea = $("<div class=\"progressArea\"></div>").appendTo($uploadForm);
             var $fileContainer = $(".files .file-list");
@@ -1022,6 +1027,7 @@ var depageCMS = (function() {
             }
 
             if ($searchForm.length > 0) {
+                setupForm($searchForm[0]);
                 localJS.setupFileSearch($searchForm);
             }
             $(".search").toggleClass("active", $searchForm.length > 0);
@@ -1094,7 +1100,7 @@ var depageCMS = (function() {
                 .insertAfter($queryInput)
                 .on('click', clearQuery);
 
-            $form.on("depageForm.autosaved", function() {
+            $form[0].addEventListener("depageForm.autosaved", function() {
                 testForLoading();
             });
             $form.on("submit", function() {
@@ -1526,11 +1532,13 @@ var depageCMS = (function() {
 
             var $form = $docPropertiesContainer.find('.depage-form');
             if ($form.length > 0) {
-                if ($form[0].data.hasChanged) {
-                    $form[0].data.autosave();
+                var formInstance = setupForm($form[0]);
+
+                if (formInstance.state.hasChanged) {
+                    formInstance.autosave();
                 }
 
-                if ($form[0].data.saving === true) {
+                if (formInstance.state.saving === true) {
                     $form.hide();
                     setTimeout(function() {
                         localJS.loadDocProperties(docref, nodeId);
@@ -1568,9 +1576,12 @@ var depageCMS = (function() {
                 $form.on("keydown", function(event) { 
                     return event.key != "Enter";
                 });
-                $form.depageForm();
-                $form.find("input, textarea, .textarea-content").on("focus", function() {
-                    var lang = $(this).parents("p[lang]").attr("lang");
+                var formInstance = setupForm($form[0]);
+                // focusin bubbles (focus does not) and also covers the
+                // richtext .textarea-content divs that @depage/htmlform
+                // creates asynchronously after setupForm() returns
+                $form.on("focusin", function(e) {
+                    var lang = $(e.target).closest("p[lang]").attr("lang");
                     if (typeof lang == "undefined" || lang == "") return;
 
                     currentPreviewLang = lang;
@@ -1649,7 +1660,9 @@ var depageCMS = (function() {
                         var timestamp = $pageVersionSelect[0].value.substring(8);
 
                         xmldbPage.rollbackDocument(timestamp, function() {
-                            $pageVersionSelect[0].selectize.setValue("", false);
+                            if ($pageVersionSelect[0].tomselect) {
+                                $pageVersionSelect[0].tomselect.setValue("", false);
+                            }
                         });
 
                         return false;
@@ -1748,7 +1761,7 @@ var depageCMS = (function() {
                         palette: [palette],
                     });
                 });
-                $form.on("depageForm.autosaved", function() {
+                $form[0].addEventListener("depageForm.autosaved", function() {
                     $form.find(".doc-property-meta p.release button").prop("disabled", false);
                 });
 
@@ -1759,6 +1772,13 @@ var depageCMS = (function() {
 
                 if ($form.find(".doc-property-meta").data("protected") == 1) {
                     localJS.setFormState($form, true);
+
+                    // run again once the asynchronous richtext/select
+                    // setup is done, so the .textarea-content divs get
+                    // disabled as well
+                    formInstance.ready.then(function() {
+                        localJS.setFormState($form, true);
+                    });
                 }
 
                 // @todo add ui for editing table columns and rows
@@ -1856,6 +1876,19 @@ var depageCMS = (function() {
             });
         },
         // }}}
+        // {{{ triggerNativeChange()
+        /**
+         * dispatches a native, bubbling change event on an input
+         *
+         * jquery's .trigger("change") only notifies jquery-bound handlers,
+         * but does not dispatch a real dom event — so native listeners like
+         * the autosave of the jquery-free depage-forms would miss
+         * programmatic value changes; native events reach both
+         **/
+        triggerNativeChange: function(input) {
+            input.dispatchEvent(new Event("change", { bubbles: true }));
+        },
+        // }}}
         // {{{ removeFileChooser()
         removeFileChooser: function($input) {
             var jstree;
@@ -1864,7 +1897,7 @@ var depageCMS = (function() {
 
             if (typeof $input !== 'undefined' && $selected.length > 0) {
                 $input[0].value = $selected.attr("data-libref");
-                $input.trigger("change");
+                localJS.triggerNativeChange($input[0]);
             }
 
             $(document).off("keyup.depageFileChooser");
@@ -2146,10 +2179,10 @@ var depageCMS = (function() {
             if (typeof $input !== 'undefined') {
                 var old = $input[0].value;
                 $input[0].value = "";
-                $input.trigger("change");
+                localJS.triggerNativeChange($input[0]);
 
                 $input[0].value = old;
-                $input.trigger("change");
+                localJS.triggerNativeChange($input[0]);
             }
 
             $dialog.removeClass("visible");
@@ -2272,10 +2305,13 @@ var depageCMS = (function() {
             $form.find("a.choose-file").toggleClass('disabled', disabled);
 
             $form.find("select").each(function() {
+                // tom-select is loaded asynchronously by @depage/htmlform
+                if (!this.tomselect) return;
+
                 if (disabled) {
-                    this.selectize.disable();
+                    this.tomselect.disable();
                 } else {
-                    this.selectize.enable();
+                    this.tomselect.enable();
                 }
             });
         },
@@ -2478,7 +2514,7 @@ var depageCMS = (function() {
                                     break;
                                 }
 
-                                $new.find("*").andSelf().addClass("depage-live-edit-updated");
+                                $new.find("*").addBack().addClass("depage-live-edit-updated");
 
                                 if ($current.length == 1 && $new.length == 1) {
                                     $current[0].outerHTML = $new[0].outerHTML;
@@ -2956,6 +2992,11 @@ window.depageCMS = depageCMS;
 
 // {{{ register events
 $(document).ready(function() {
+    // initialize all depage-forms in the initial document (replaces the
+    // auto-init of the old effect.js); forms loaded later through ajax
+    // are set up explicitly via setupForm()
+    setup();
+
     depageCMS.ready();
 });
 // }}}

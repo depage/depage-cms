@@ -140,7 +140,7 @@
                 c += (tinycolor.equals(color, current)) ? " sp-thumb-active" : "";
                 var formattedString = tiny.toString(opts.preferredFormat || "rgb");
                 var swatchStyle = rgbaSupport ? ("background-color:" + tiny.toRgbString()) : "filter:" + tiny.toFilter();
-                html.push('<span title="' + formattedString + '" data-color="' + tiny.toRgbString() + '" class="' + c + '"><span class="sp-thumb-inner" style="' + swatchStyle + ';" /></span>');
+                html.push('<span title="' + formattedString + '" data-color="' + tiny.toRgbString() + '" class="' + c + '"><span class="sp-thumb-inner" style="' + swatchStyle + ';"></span></span>');
             } else {
                 var cls = 'sp-clear-display';
                 html.push($('<div />')
@@ -880,7 +880,10 @@
 
             if (fireCallback && hasChanged) {
                 callbacks.change(color);
-                boundElement.trigger('change', [ color ]);
+                // dispatch a native event, so that non-jquery change-listeners
+                // (e.g. the autosave of the jquery-free depage-forms) react
+                // as well; jquery handlers still fire on native events
+                boundElement[0].dispatchEvent(new Event('change', { bubbles: true }));
             }
         }
 

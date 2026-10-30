@@ -7,7 +7,7 @@
                 $thumb = new \Depage\Html\Html("thumbnail.tpl", [
                     'file' => $file,
                     'project' => $this->project,
-                    'class' => in_array($file, $this->uploadedFiles) ? "selected" : "",
+                    'class' => in_array($file->fullname, $this->uploadedFiles) ? "selected" : "",
                 ], $this->param);
             ?>
             <?php self::e($thumb); ?>

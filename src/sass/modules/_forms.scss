@@ -23,7 +23,7 @@
     textarea,
     .textarea,
     .textarea-content,
-    .selectize-input {
+    .ts-control {
         padding: 8px 12px;
         font-size: $fSizeM + 1px;
 
@@ -662,11 +662,10 @@
     }
 }
 // }}}
-// {{{ .selectize-input
+// {{{ .ts-control
 .depage-form {
-    .selectize-input.dropdown-active,
-    .selectize-input.dropdown-active::before,
-    .selectize-dropdown {
+    .ts-control.dropdown-active,
+    .ts-dropdown {
         color: $textBrightColor !important;
         background-color: $backgroundMenu !important;
     }

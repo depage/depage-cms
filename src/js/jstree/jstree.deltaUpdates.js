@@ -36,7 +36,7 @@
 
                 this.connect();
 
-                $(window).unload(function () {
+                $(window).on("unload", function () {
                     that.subscriptions = {};
                     if (that.ws) {
                         that.ws.close();

@@ -257,10 +257,6 @@
                 if (('draggable' in div) || ('ondragstart' in div && 'ondrop' in div && !!window.FileReader)) {
                     base.options.$drop_area.addClass("has-drop-support");
 
-                    // TODO deprecate on jquery upgrade
-                    // fix for jquery 1.7 bug http://bugs.jquery.com/ticket/10756
-                    $.event.fixHooks.drop = { props:["dataTransfer"] };
-
                     $(document)
                         .on('dragover', function () {
                             base.options.$drop_area.addClass('drag-over'); return false;
@@ -270,11 +266,15 @@
                             return false;
                         })
                         .on('drop', function (e) {
+                            // jquery does not copy native-only properties
+                            // like dataTransfer onto its event object
+                            var dataTransfer = e.originalEvent.dataTransfer;
+
                             if ($(e.target).is(base.options.$drop_area) || $.contains(base.options.$drop_area[0], e.target)){
                                 base.options.$drop_area.removeClass('drag-over');
                                 // append the dropped files to the input element (triggers upload via change event)
-                                base.$el.prop("files", e.dataTransfer.files);
-                                base.droppedFiles = e.dataTransfer.files;
+                                base.$el.prop("files", dataTransfer.files);
+                                base.droppedFiles = dataTransfer.files;
                                 base.upload();
                             }
                             return false;
@@ -369,8 +369,8 @@
                     style: 'display: none'
                 });
 
-                base.iframe.$iframe.unbind().load(function(){ // ignore first frame load
-                    base.iframe.$iframe.unbind().load(function(){
+                base.iframe.$iframe.unbind().on("load", function(){ // ignore first frame load
+                    base.iframe.$iframe.unbind().on("load", function(){
                         base.iframe.removeDepageInputs();
                         base.iframe.reset();
                         // clear ajax request timeouts
@@ -769,7 +769,7 @@
                 .attr({
                     'src' : base.options.loader_img,
                     'alt' : "uploading"
-                }).error(function(){
+                }).on("error", function(){
                     $img.replaceWith("uploading..."); // replace with text if not found
                 });
 

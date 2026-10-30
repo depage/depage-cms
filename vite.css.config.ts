@@ -24,7 +24,7 @@ export default defineConfig({
             scss: {
                 loadPaths: [
                     resolve(root, "www/framework/shared"),
-                    resolve(root, "www/vendor/depage/htmlform/lib/sass"),
+                    resolve(root, "www/vendor/depage/htmlform/src/sass"),
                 ],
                 // silence warnings for legacy sass patterns used in the
                 // old stylesheets; migrating @import to @use, lighten/

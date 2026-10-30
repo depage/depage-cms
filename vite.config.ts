@@ -18,9 +18,9 @@ const root = fileURLToPath(new URL(".", import.meta.url));
 export default defineConfig({
     resolve: {
         alias: {
-            // keep using jQuery 1.12.3; the UMD libraries (jstree,
-            // spectrum, selectize, ...) do require("jquery")
-            "jquery": resolve(root, "src/js/shared/jquery-1.12.3.min.js"),
+            // the jquery-free htmlform module ships with the composer
+            // package depage/htmlform
+            "@depage/htmlform": resolve(root, "www/vendor/depage/htmlform/src/htmlform.js"),
             // the jstree plugins do require("jstree")
             "jstree": resolve(root, "src/js/jstree/jstree.js"),
             // custom lodash build that ships with htmlform

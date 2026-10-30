@@ -322,7 +322,7 @@
         position: relative;
 
         select,
-        .selectize-control {
+        .ts-wrapper {
             margin-right: min(calc(50% + 10px), $releaseButtonWidth + 10px);
         }
 
