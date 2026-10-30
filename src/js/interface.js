@@ -9,10 +9,12 @@
 import { Xmldb as DepageXmldb } from "./xmldb.js";
 
 // jquery-free form enhancement (validation, autosave, richtext, selects)
-import { setup, setupForm } from "@depage/htmlform";
-// same module instance that @depage/htmlform loads for the richtext
-// editor, so the prototype patches below apply to the editor instances
-import Squire from "squire-rte";
+import DepageForm, { setup, setupForm } from "@depage/htmlform";
+
+// use TipTap (ProseMirror) as the richtext backend: schema-driven with
+// native table editing support. Set to "squire" to switch back to the
+// previous editor — both backends stay available.
+DepageForm.defaultEditor = "tiptap";
 
 var depageCMS = (function() {
     "use strict";
@@ -734,10 +736,15 @@ var depageCMS = (function() {
                 head: "legend"
             });
 
-            // {{{ Squire.showLinkDialog()
-            // overrides the default of @depage/htmlform's patchSquire()
-            Squire.prototype.showLinkDialog = function(href, callback) {
-                var editor = this;
+            // {{{ depageForm.showLinkDialog
+            // dispatched by @depage/htmlform's richtext editors (both the
+            // squire and the tiptap backend) when a link should be added
+            // or edited — opens the link dialog
+            document.addEventListener("depageForm.showLinkDialog", (e) => {
+                var { href, callback, editor } = e.detail;
+
+                e.preventDefault();
+
                 var pos = editor.getPosBySelection();
 
                 $body.depageShyDialogue({
@@ -768,7 +775,7 @@ var depageCMS = (function() {
                 });
 
                 $body.data("depage.shyDialogue").showDialogue(pos.left, pos.top);
-            };
+            });
             // }}}
         },
         // }}}
@@ -2298,9 +2305,17 @@ var depageCMS = (function() {
             $form.find("input, select, textarea, button").not($protectionInput)
                 .attr('disabled', disabled);
 
-            $form.find(".textarea-content")
-                .attr('contenteditable', !disabled)
-                .parent().toggleClass('disabled', disabled);
+            $form.find(".textarea-content").each(function() {
+                // the tiptap backend manages contenteditable through the
+                // editor itself, so prefer the editor API when available
+                var editor = this.parentElement && this.parentElement.editor;
+
+                if (editor && editor.setEditable) {
+                    editor.setEditable(!disabled);
+                } else {
+                    this.setAttribute("contenteditable", String(!disabled));
+                }
+            }).parent().toggleClass('disabled', disabled);
 
             $form.find("a.choose-file").toggleClass('disabled', disabled);
 
