@@ -1,6 +1,6 @@
 <?php
     $locales = [];
-    $localeDir = __DIR__ . "/../../locale";
+    $localeDir = __DIR__ . "/../locale";
     $textdomain = "messages";
 
     $dirs = glob("$localeDir/*", GLOB_ONLYDIR);
@@ -72,8 +72,8 @@
         ];
     }
 
-    $javascript = "depageCMSlocale = " . json_encode($locales) . ";";
+    $javascript = "window.depageCMSlocale = " . json_encode($locales) . ";";
 
-    file_put_contents(__DIR__ . "/locale.js", $javascript);
+    file_put_contents(__DIR__ . "/../../../src/js/locale.js", $javascript);
 
 // vim:set ft=php sw=4 sts=4 fdm=marker et :

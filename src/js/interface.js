@@ -1,23 +1,4 @@
 /*
- * @require framework/shared/jquery-1.12.3.min.js
- * @require framework/shared/jquery-sortable.js
- *
- * @require framework/shared/depage-jquery-plugins/depage-details.js
- * @require framework/shared/depage-jquery-plugins/depage-growl.js
- * @require framework/shared/depage-jquery-plugins/depage-live-filter.js
- * @require framework/shared/depage-jquery-plugins/depage-live-help.js
- * @require framework/shared/depage-jquery-plugins/depage-tooltip.js
- * @require framework/shared/depage-jquery-plugins/depage-shy-dialogue.js
- * @require framework/shared/depage-jquery-plugins/depage-uploader.js
- *
- * @require vendor/depage/htmlform/lib/js/lodash.custom.min.js
- * @require vendor/depage/htmlform/lib/js/effect.js
- * @require framework/Cms/js/xmldb.js
- * @require framework/Cms/js/locale.js
- * @require framework/Cms/js/depage.jstree.js
- * @require framework/Cms/js/spectrum.js
- *
- *
  * @file    js/global.js
  *
  * copyright (c) 2006-2018 Frank Hellenkamp [jonas@depage.net]
@@ -2962,6 +2943,9 @@ var depageCMS = (function() {
 
     return localJS;
 })();
+
+// expose globally, e.g. for preview frames calling parent.depageCMS
+window.depageCMS = depageCMS;
 
 // {{{ register events
 $(document).ready(function() {

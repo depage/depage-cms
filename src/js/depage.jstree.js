@@ -1,20 +1,4 @@
 /**
- * @require framework/Cms/js/jstree/jstree.js
- * @require framework/Cms/js/jstree/jstree.contextmenu.js
- * @require framework/Cms/js/jstree/jstree.dnd.js
- * @require framework/Cms/js/jstree/jstree.search.js
- * @require framework/Cms/js/jstree/jstree.sort.js
- * @require framework/Cms/js/jstree/jstree.state.js
- * @require framework/Cms/js/jstree/jstree.focus.js
- * @require framework/Cms/js/jstree/jstree.toolbar.js
- * @require framework/Cms/js/jstree/jstree.nodeActions.js
- * @require framework/Cms/js/jstree/jstree.nodeNavigation.js
- * @require framework/Cms/js/jstree/jstree.nodeTypes.js
- * @require framework/Cms/js/jstree/jstree.deltaUpdates.js
- * @require framework/Cms/js/jstree/jstree.types.js
- * @require framework/Cms/js/jstree/jstree.unique.js
- * @require framework/Cms/js/jstree/vakata-jstree.js
- *
  * @file    depage-jstree
  *
  * Depage jstree - wraps the jstree in the depage namespace adding custom configuration and functionality.

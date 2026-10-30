@@ -1,7 +1,4 @@
 /*
- * @require framework/shared/jquery-1.12.3.min.js
- *
- *
  * @file    js/xmldb.js
  *
  * copyright (c) 2015 Frank Hellenkamp [jonas@depage.net]
@@ -208,5 +205,8 @@ var DepageXmldb = (function() {
 
     return Xmldb;
 })();
+
+// expose globally for depage.jstree.js and interface.js
+window.DepageXmldb = DepageXmldb;
 
 // vim:set ft=javascript sw=4 sts=4 fdm=marker :
