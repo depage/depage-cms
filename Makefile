@@ -1,6 +1,5 @@
 RM = rm -rf
 I18N = ~/Dev/depage-cms/www/framework/i18n.sh
-JSMIN = ~/Dev/depage-cms/www/framework/JsMin/minimize
 PHP = $(shell which php)
 VERSION = $(shell cat www/framework/Depage/version.txt)
 
