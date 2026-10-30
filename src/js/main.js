@@ -9,7 +9,8 @@
  *
  * - jquery and globals setup
  * - shared libraries and depage jquery plugins from src/js/shared
- * - htmlform libraries from vendor
+ * - htmlform libraries from vendor (vendor-globals.js sets the Squire
+ *   and DOMPurify globals before effect.js is evaluated)
  * - the cms interface files (xmldb, locale, jstree and plugins, spectrum)
  * - interface.js itself
  */
@@ -33,8 +34,11 @@ import "./shared/depage-jquery-plugins/depage-uploader.js";
 // {{{ htmlform libraries
 import "../../www/vendor/depage/htmlform/lib/js/validator.js";
 import "../../www/vendor/depage/htmlform/lib/js/selectize.js";
-import "../../www/vendor/depage/htmlform/lib/js/squire-raw.js";
-import "../../www/vendor/depage/htmlform/lib/js/purify.js";
+
+// must come before effect.js: sets window.Squire and window.DOMPurify,
+// which effect.js expects as globals when it is evaluated
+import "./vendor-globals.js";
+
 import "../../www/vendor/depage/htmlform/lib/js/effect.js";
 // }}}
 
@@ -62,15 +66,4 @@ import "./depage.jstree.js";
 import "./spectrum.js";
 
 import "./interface.js";
-// }}}
-
-// {{{ globals for modules that were loaded as classic scripts before
-//
-// the UMD versions of squire and purify export themselves instead of
-// setting globals when bundled, but effect.js references them as globals
-import Squire from "../../www/vendor/depage/htmlform/lib/js/squire-raw.js";
-import DOMPurify from "../../www/vendor/depage/htmlform/lib/js/purify.js";
-
-window.Squire = Squire;
-window.DOMPurify = DOMPurify;
 // }}}
