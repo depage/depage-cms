@@ -198,7 +198,7 @@
                     $input
                         .on("keyup", function(e) {
                             if (e.which == 13) {
-                                $wrapper.find('a.button.default').click();
+                                base.$wrapper.find('a.button.default').click();
                             }
                         });
 

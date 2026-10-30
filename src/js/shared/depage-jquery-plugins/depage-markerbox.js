@@ -157,7 +157,7 @@
              */
             setPosition : function(top, left, d) {
                 d = d.toLowerCase();
-                directions = {
+                var directions = {
                     tl: 'right',
                     cl: 'right',
                     bl: 'right',

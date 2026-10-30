@@ -8,7 +8,7 @@
  * \Depage\Html\Html::includeJs() used to resolve, i.e.:
  *
  * - jquery and globals setup
- * - framework/shared libraries and depage jquery plugins
+ * - shared libraries and depage jquery plugins from src/js/shared
  * - htmlform libraries from vendor
  * - the cms interface files (xmldb, locale, jstree and plugins, spectrum)
  * - interface.js itself
@@ -17,17 +17,17 @@
 // must come first: sets window.jQuery, window.$ and window._
 import "./globals.js";
 
-// {{{ framework/shared libraries
-import "../../www/framework/shared/jquery-sortable.js";
+// {{{ shared libraries
+import "./shared/jquery-sortable.js";
 
-import "../../www/framework/shared/depage-jquery-plugins/depage-details.js";
-import "../../www/framework/shared/depage-jquery-plugins/depage-growl.js";
-import "../../www/framework/shared/depage-jquery-plugins/depage-live-filter.js";
-import "../../www/framework/shared/depage-jquery-plugins/depage-live-help.js";
-import "../../www/framework/shared/depage-jquery-plugins/depage-markerbox.js";
-import "../../www/framework/shared/depage-jquery-plugins/depage-tooltip.js";
-import "../../www/framework/shared/depage-jquery-plugins/depage-shy-dialogue.js";
-import "../../www/framework/shared/depage-jquery-plugins/depage-uploader.js";
+import "./shared/depage-jquery-plugins/depage-details.js";
+import "./shared/depage-jquery-plugins/depage-growl.js";
+import "./shared/depage-jquery-plugins/depage-live-filter.js";
+import "./shared/depage-jquery-plugins/depage-live-help.js";
+import "./shared/depage-jquery-plugins/depage-markerbox.js";
+import "./shared/depage-jquery-plugins/depage-tooltip.js";
+import "./shared/depage-jquery-plugins/depage-shy-dialogue.js";
+import "./shared/depage-jquery-plugins/depage-uploader.js";
 // }}}
 
 // {{{ htmlform libraries

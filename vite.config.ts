@@ -18,9 +18,9 @@ const root = fileURLToPath(new URL(".", import.meta.url));
 export default defineConfig({
     resolve: {
         alias: {
-            // keep using jQuery 1.12.3 from framework/shared; the UMD
-            // libraries (jstree, spectrum, selectize, ...) do require("jquery")
-            "jquery": resolve(root, "www/framework/shared/jquery-1.12.3.min.js"),
+            // keep using jQuery 1.12.3; the UMD libraries (jstree,
+            // spectrum, selectize, ...) do require("jquery")
+            "jquery": resolve(root, "src/js/shared/jquery-1.12.3.min.js"),
             // the jstree plugins do require("jstree")
             "jstree": resolve(root, "src/js/jstree/jstree.js"),
             // custom lodash build that ships with htmlform
