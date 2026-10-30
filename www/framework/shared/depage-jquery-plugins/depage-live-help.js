@@ -36,7 +36,7 @@
         // }}}
 
         // {{{ onResize()
-        onResize = function(){
+        var onResize = function(){
             if (!base.$helpPane) return;
 
             if (base.$helpSvg) {
