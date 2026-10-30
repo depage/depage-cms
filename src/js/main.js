@@ -11,8 +11,9 @@
  * - shared libraries and depage jquery plugins from src/js/shared
  * - htmlform libraries from vendor (vendor-globals.js sets the Squire
  *   and DOMPurify globals before effect.js is evaluated)
- * - the cms interface files (xmldb, locale, jstree and plugins, spectrum)
- * - interface.js itself
+ * - depage.jstree.js, which pulls in locale, xmldb, the jstree core
+ *   and its plugins
+ * - spectrum and interface.js itself
  */
 
 // must come first: sets window.jQuery, window.$ and window._
@@ -43,25 +44,6 @@ import "../../www/vendor/depage/htmlform/lib/js/effect.js";
 // }}}
 
 // {{{ cms interface
-import "./xmldb.js";
-import "./locale.js";
-
-import "./jstree/jstree.js";
-import "./jstree/jstree.contextmenu.js";
-import "./jstree/jstree.dnd.js";
-import "./jstree/jstree.search.js";
-import "./jstree/jstree.sort.js";
-import "./jstree/jstree.state.js";
-import "./jstree/jstree.focus.js";
-import "./jstree/jstree.toolbar.js";
-import "./jstree/jstree.nodeActions.js";
-import "./jstree/jstree.nodeNavigation.js";
-import "./jstree/jstree.nodeTypes.js";
-import "./jstree/jstree.deltaUpdates.js";
-import "./jstree/jstree.types.js";
-import "./jstree/jstree.unique.js";
-import "./jstree/vakata-jstree.js";
-
 import "./depage.jstree.js";
 import "./spectrum.js";
 

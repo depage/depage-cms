@@ -8,6 +8,32 @@
  * @author Frank Hellenkamp
  * @author Ben Wallis
  */
+
+// must come first: the jstree plugins below read window.depageCMSlocale
+// when they are evaluated
+import "./locale.js";
+
+import $ from "jquery";
+import { Xmldb } from "./xmldb.js";
+
+// jstree core, plugins and helpers. The core must be evaluated first,
+// the plugins register themselves on $.jstree when they are loaded.
+import "./jstree/jstree.js";
+import "./jstree/jstree.contextmenu.js";
+import "./jstree/jstree.dnd.js";
+import "./jstree/jstree.search.js";
+import "./jstree/jstree.sort.js";
+import "./jstree/jstree.state.js";
+import "./jstree/jstree.focus.js";
+import "./jstree/jstree.toolbar.js";
+import "./jstree/jstree.nodeActions.js";
+import "./jstree/jstree.nodeNavigation.js";
+import "./jstree/jstree.nodeTypes.js";
+import "./jstree/jstree.deltaUpdates.js";
+import "./jstree/jstree.types.js";
+import "./jstree/jstree.unique.js";
+import "./jstree/vakata-jstree.js";
+
 (function($){
 
     if(!$.depage){
@@ -73,7 +99,7 @@
         base.init = function(){
             base.options = $.extend({}, $.depage.jstree.defaultOptions, options);
 
-            xmldb = new DepageXmldb(baseUrl, base.$el.data("projectname"), base.$el.data("docname"));
+            xmldb = new Xmldb(baseUrl, base.$el.data("projectname"), base.$el.data("docname"));
 
             base.$el
                 .on("ready.jstree", base.onReady)
@@ -460,6 +486,6 @@
         });
     };
 
-})(jQuery);
+})($);
 
 /* vim:set ft=javascript sw=4 sts=4 fdm=marker : */
