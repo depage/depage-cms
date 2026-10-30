@@ -11,3 +11,10 @@ www/projects/
 *.vim
 
 *.log
+
+node_modules/
+.DS_Store
+
+# sourcemaps of built bundles
+www/framework/Cms/js/*.map
+www/framework/Cms/css/*.map

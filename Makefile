@@ -4,21 +4,25 @@ JSMIN = ~/Dev/depage-cms/www/framework/JsMin/minimize
 PHP = $(shell which php)
 VERSION = $(shell cat www/framework/Depage/version.txt)
 
-SASSDIR = www/framework/Cms/sass/
-CSSDIR = www/framework/Cms/css/
-JSDIR = www/framework/Cms/js/
-
 WWWPATH = /var/www/depage-cms/
 
-.PHONY: all min minjs locale locale-php sass sassc push pushdev pushlive doc clean
+.PHONY: all min assets watch locale locale-php push pushdev pushlive doc clean tags run-taskrunner run-socketserver run-scheduler
 
 all: locale min
 
-min: sassc
+# build javascript and css bundles from src/js and src/sass
+# into www/framework/Cms/js and www/framework/Cms/css
+min: assets
+
+assets:
+	bun run build
+
+watch:
+	bun run watch
 
 locale:
 	cd www/framework/ ; $(I18N)
-	php www/framework/Cms/js/locale.php
+	php www/framework/Cms/locale.php
 	reload-php
 
 tags:  $(wildcard www/framework/**/*.php)
@@ -40,11 +44,6 @@ Docs/html/de/index.html: Docs/de/Doxyfile Docs/de/*.md Docs/de/DoxygenLayout.xml
 
 clean:
 	$(RM) Docs/depage-docu/ Docs/html/
-
-$(CSSDIR)%.css: $(SASSDIR)%.scss $(SASSDIR)modules/*.scss www/framework/HtmlForm/lib/sass/*.scss
-	sass -q --style compressed $< $@
-
-sassc: $(patsubst %.scss,$(CSSDIR)%.css, $(notdir $(wildcard $(SASSDIR)*.scss)))
 
 run-taskrunner:
 	cd $(WWWPATH) ; sudo -u _www $(PHP) -f framework/Tasks/TaskRunner.php -- --dp-path $(WWWPATH) --conf-url https://localhost/depage-cms/ --watch

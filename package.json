@@ -1,0 +1,27 @@
+{
+  "name": "depage-cms",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "locale": "php www/framework/Cms/locale.php",
+    "build": "bun run locale && bun run build:js && bun run build:css",
+    "build:js": "vite build",
+    "build:css": "vite build --config vite.css.config.ts",
+    "watch": "vite build --watch & vite build --config vite.css.config.ts --watch & wait",
+    "watch:js": "vite build --watch",
+    "watch:css": "vite build --config vite.css.config.ts --watch"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "microplugin": "^0.0.3",
+    "sass": "^1.105.2",
+    "sifter": "^0.5.4",
+    "vite": "^8.3.4"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "vue": "^3.5.44"
+  }
+}
