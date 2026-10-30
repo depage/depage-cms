@@ -70,16 +70,16 @@
         },
         {
             "name": "composer/ca-bundle",
-            "version": "1.5.14",
+            "version": "1.6.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/composer/ca-bundle.git",
-                "reference": "0c8abba0634f637bd78c4e451981da368d403463"
+                "reference": "0c64479fae6952ba4cf021a72c0ac530394c91d4"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/composer/ca-bundle/zipball/0c8abba0634f637bd78c4e451981da368d403463",
-                "reference": "0c8abba0634f637bd78c4e451981da368d403463",
+                "url": "https://api.github.com/repos/composer/ca-bundle/zipball/0c64479fae6952ba4cf021a72c0ac530394c91d4",
+                "reference": "0c64479fae6952ba4cf021a72c0ac530394c91d4",
                 "shasum": ""
             },
             "require": {
@@ -126,7 +126,7 @@
             "support": {
                 "irc": "irc://irc.freenode.org/composer",
                 "issues": "https://github.com/composer/ca-bundle/issues",
-                "source": "https://github.com/composer/ca-bundle/tree/1.5.14"
+                "source": "https://github.com/composer/ca-bundle/tree/1.6.1"
             },
             "funding": [
                 {
@@ -138,7 +138,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-08-21T14:57:29+00:00"
+            "time": "2026-10-29T14:10:42+00:00"
         },
         {
             "name": "depage/auth",
@@ -400,19 +400,21 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/depage/depage-fs.git",
-                "reference": "21115333719dca68f951cb2cc17fff2b65a110b9"
+                "reference": "de73629531b15b1a9263bbc7c90d559d0577123f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/depage/depage-fs/zipball/21115333719dca68f951cb2cc17fff2b65a110b9",
-                "reference": "21115333719dca68f951cb2cc17fff2b65a110b9",
+                "url": "https://api.github.com/repos/depage/depage-fs/zipball/de73629531b15b1a9263bbc7c90d559d0577123f",
+                "reference": "de73629531b15b1a9263bbc7c90d559d0577123f",
                 "shasum": ""
             },
             "require": {
-                "php": " >= 7.3"
+                "php": ">=8.3"
             },
             "require-dev": {
-                "phpunit/phpunit": "*"
+                "phpcompatibility/php-compatibility": "^10.0@alpha",
+                "phpunit/phpunit": "^12.5",
+                "squizlabs/php_codesniffer": "^3.13.3"
             },
             "default-branch": true,
             "type": "library",
@@ -572,12 +574,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/depage/depage-forms.git",
-                "reference": "887aaa2393356170d4c2444c1eb588cea3f7496c"
+                "reference": "09c56cf7f8d7cbb81f300f8b076a6a566a91c11f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/depage/depage-forms/zipball/887aaa2393356170d4c2444c1eb588cea3f7496c",
-                "reference": "887aaa2393356170d4c2444c1eb588cea3f7496c",
+                "url": "https://api.github.com/repos/depage/depage-forms/zipball/09c56cf7f8d7cbb81f300f8b076a6a566a91c11f",
+                "reference": "09c56cf7f8d7cbb81f300f8b076a6a566a91c11f",
                 "shasum": ""
             },
             "require": {
@@ -840,22 +842,26 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/depage/depage-xmldb.git",
-                "reference": "c1a031d515218c8b826075c5912831649b62310f"
+                "reference": "0a09451867b4216caa68e550891468bfc5081dfb"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/depage/depage-xmldb/zipball/c1a031d515218c8b826075c5912831649b62310f",
-                "reference": "c1a031d515218c8b826075c5912831649b62310f",
+                "url": "https://api.github.com/repos/depage/depage-xmldb/zipball/0a09451867b4216caa68e550891468bfc5081dfb",
+                "reference": "0a09451867b4216caa68e550891468bfc5081dfb",
                 "shasum": ""
             },
             "require": {
                 "depage/cache": "*@dev",
                 "depage/db": "*@dev",
                 "depage/xml": "*@dev",
-                "php": " >= 8.0"
+                "php": " >= 8.3"
             },
             "require-dev": {
-                "phpunit/phpunit": "*"
+                "dealerdirect/phpcodesniffer-composer-installer": "^1.0",
+                "php-cs-fixer/shim": "^3.86",
+                "phpcompatibility/php-compatibility": "^9.3.5",
+                "phpunit/phpunit": "^12.5",
+                "squizlabs/php_codesniffer": "^3.13"
             },
             "default-branch": true,
             "type": "library",
@@ -876,8 +882,9 @@
                     "role": "Developer"
                 }
             ],
-            "description": "xmldb",
+            "description": "XML documents in a relational database",
             "keywords": [
+                "Xpath",
                 "database",
                 "db",
                 "pdo",

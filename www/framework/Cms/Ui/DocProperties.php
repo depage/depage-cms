@@ -203,7 +203,7 @@ class DocProperties extends Base
 
             if ($changed) {
                 if (!$savedAlready) {
-                    $nodeId = $doc->saveNode($node);
+                    $nodeId = $doc->saveNodePatch($node);
                 }
 
                 $prefix = $this->pdo->prefix . "_proj_" . $this->projectName;

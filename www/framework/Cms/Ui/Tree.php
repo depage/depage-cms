@@ -183,7 +183,7 @@ class Tree extends Base {
         $type = $_POST['node'] ?? null;
         $extra = $_POST['extra'] ?? null;
 
-        $target_pos = $this->doc->getPosById($target_id);
+        $target_pos = $this->doc->getIndexById($target_id);
         $parent_id = $this->doc->getParentIdById($target_id);
 
         $id = $this->doc->addNodeByName($type, $parent_id, $target_pos, $this->parseDataNodes($extra));
@@ -208,7 +208,7 @@ class Tree extends Base {
         $type = $_POST['node'] ?? null;
         $extra = $_POST['extra'] ?? null;
 
-        $target_pos = $this->doc->getPosById($target_id) + 1;
+        $target_pos = $this->doc->getIndexById($target_id) + 1;
         $parent_id = $this->doc->getParentIdById($target_id);
 
         $id = $this->doc->addNodeByName($type, $parent_id, $target_pos, $this->parseDataNodes($extra));
