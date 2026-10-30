@@ -16,6 +16,9 @@ import { resolve } from "node:path";
 const root = fileURLToPath(new URL(".", import.meta.url));
 
 export default defineConfig({
+    // use relative urls for the generated chunks, the cms is not served
+    // from the webserver root necessarily (same as vite.css.config.ts)
+    base: "./",
     resolve: {
         alias: {
             // the jquery-free htmlform module ships with the composer
