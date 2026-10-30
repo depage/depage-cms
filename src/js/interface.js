@@ -6,6 +6,8 @@
  * @author    Frank Hellenkamp [jonas@depage.net]
  */
 
+import { Xmldb as DepageXmldb } from "./xmldb.js";
+
 var depageCMS = (function() {
     "use strict";
     /*jslint browser: true*/

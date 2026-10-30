@@ -200,7 +200,4 @@ Xmldb.prototype = {
     // }}}
 };
 
-// expose globally until interface.js imports the module
-window.DepageXmldb = Xmldb;
-
 // vim:set ft=javascript sw=4 sts=4 fdm=marker :
