@@ -226,7 +226,14 @@ class DocProperties extends Base
             $this->form->clearSession(false);
             $this->clearOldFormData();
 
-            return new \Depage\Json\Json(["success" => true, "changed" => $changed]);
+            return new \Depage\Json\Json([
+                "success" => true,
+                "changed" => $changed,
+                // the ids of the nodes the editor created with a negative
+                // placeholder id, so that the editor can replace the
+                // placeholders with the database ids
+                "ids" => $doc->getLastPatchIdMap(),
+            ]);
         }
 
         $h .= $this->form;
