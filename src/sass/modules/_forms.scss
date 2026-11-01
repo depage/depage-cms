@@ -52,6 +52,9 @@
             display: inline-block;
             margin-bottom: 0;
         }
+        .ProseMirror-focused {
+            outline: none;
+        }
     }
     p.input-richtext .textarea-content {
         a {
