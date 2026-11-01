@@ -15,6 +15,7 @@ import DepageForm, { setup, setupForm } from "@depage/htmlform";
 // native table editing support. Set to "squire" to switch back to the
 // previous editor — both backends stay available.
 DepageForm.defaultEditor = "tiptap";
+//DepageForm.defaultEditor = "squire";
 
 var depageCMS = (function() {
     "use strict";
@@ -47,6 +48,7 @@ var depageCMS = (function() {
     var $toolbarLeft,
         $toolbarPreview,
         $toolbarRight;
+    var availableLayouts;
 
     var mobileMediaQuery = window.matchMedia("(max-width: 765px)");
 
@@ -317,6 +319,15 @@ var depageCMS = (function() {
             $toolbarLeft = $("#toolbarmain > .toolbar > menu.left");
             $toolbarPreview = $("#toolbarmain > .toolbar > menu.preview");
             $toolbarRight = $("#toolbarmain > .toolbar > menu.right");
+
+            // setupToolbar() is not idempotent by itself: remove the
+            // elements that a previous run of setup() added, so that
+            // running it again does not duplicate them
+            $("#toolbarmain li.tree-actions").remove();
+            $("#toolbarmain li.preview-buttons").remove();
+            $("#toolbarmain li.zoom").remove();
+            $body.children("menu.layout-buttons").remove();
+
             var $toolbarLayout = $("<menu class=\"toolbar layout-buttons\" data-live-help=\"" + locale.layoutSwitchHelp + "\"></menu>").insertAfter("#toolbarmain");
 
             // add tree actions
@@ -370,8 +381,9 @@ var depageCMS = (function() {
                 });
             });
 
-            // add live filter to projects menu
-            $("menu .projects").depageLiveFilter("li", "a", {
+            // add live filter to projects menu (skip menus that were
+            // already enhanced by a previous run)
+            $("menu .projects").not(":has(.depage-live-filter)").depageLiveFilter("li", "a", {
                 placeholder: locale.projectFilter,
                 attachInputInside: true,
                 onSelect: function($item) {
@@ -1580,7 +1592,14 @@ var depageCMS = (function() {
 
                 $form.find("p.submit").remove();
 
-                $form.on("keydown", function(event) { 
+                // prevent form submits when pressing enter on normal
+                // form fields — but not inside the richtext editors,
+                // where enter must split blocks; preventing the keydown
+                // default there would also suppress the beforeinput
+                // event the squire backend relies on
+                $form.on("keydown", function(event) {
+                    if ($(event.target).closest(".textarea-content, [contenteditable=true]").length) return;
+
                     return event.key != "Enter";
                 });
                 var formInstance = setupForm($form[0]);
@@ -1919,6 +1938,9 @@ var depageCMS = (function() {
 
             $dialogContainer.removeClass("visible");
             $(".layout").removeClass("no-live-help");
+
+            localJS.updateLayoutButtons($body);
+
             setTimeout(function() {
                 $dialogContainer.remove();
             }, 500);
@@ -2404,7 +2426,6 @@ var depageCMS = (function() {
             var $layoutRoot = $(this);
             var $toolbarLayout = $layoutRoot.children(".layout-buttons");
             var $layoutButtons = $toolbarLayout.find("a");
-            var layouts = $layoutRoot.data("layouts");
 
             var currentLayout = layout;
 
@@ -2412,8 +2433,8 @@ var depageCMS = (function() {
                 currentLayout = event.data.layout;
             }
 
-            if (layouts.filter(l => l == currentLayout).length == 0) {
-                currentLayout = layouts[0];
+            if (availableLayouts.filter(l => l == currentLayout).length == 0) {
+                currentLayout = availableLayouts[0];
             }
 
             if ($("div.preview").length === 0) {
@@ -2543,7 +2564,6 @@ var depageCMS = (function() {
                                     cancelable: true
                                 }));
                             }
-                            //console.log("updated ids: " + updatedIds.join(", ") + (forceReload ? " -> full reload" : "") + (forceReloadReason ? " (" + forceReloadReason + ")" : ""));
 
                             if (forceReload) {
                                 $previewFrame[0].contentWindow.location.reload();
@@ -2644,7 +2664,7 @@ var depageCMS = (function() {
             }
 
             $toolbarLayout.toggleClass("visible", layouts.length > 1);
-            $layoutRoot.data("layouts", layouts);
+            availableLayouts = layouts;
         },
         // }}}
         // {{{ updatePreview
@@ -2740,7 +2760,6 @@ var depageCMS = (function() {
             lastLoadTime = Date.now() - previewStarted;
             previewLoadTime = lastLoadTime - 1000;
             previewLoadTime = Math.min(4000, Math.max(200, previewLoadTime));
-            //console.log("load times: " + lastLoadTime + "/" + previewLoadTime);
 
             clearTimeout(previewUpdateTimer);
             previewUpdateTimer = setInterval(function () {
@@ -3003,10 +3022,25 @@ var depageCMS = (function() {
 })();
 
 // expose globally, e.g. for preview frames calling parent.depageCMS
-window.depageCMS = depageCMS;
+// (guarded, because if this module gets evaluated more than once — e.g.
+// when a page erroneously contains the script tag twice — the instance
+// that actually initialized must stay the one the frames talk to)
+if (!window.depageCMS) {
+    window.depageCMS = depageCMS;
+}
 
 // {{{ register events
 $(document).ready(function() {
+    // initialize only once, even if this module was evaluated more than
+    // once: a second run would duplicate all toolbar elements and bind
+    // every handler twice
+    if (window.__depageCMSInitialized) {
+        console.warn("depage-cms: interface.js was evaluated more than once — skipping duplicate initialization");
+
+        return;
+    }
+    window.__depageCMSInitialized = true;
+
     // initialize all depage-forms in the initial document (replaces the
     // auto-init of the old effect.js); forms loaded later through ajax
     // are set up explicitly via setupForm()
