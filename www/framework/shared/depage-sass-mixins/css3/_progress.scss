@@ -40,12 +40,6 @@ $progressAddFallback: false !default;
     &::-moz-progress-bar {
         background: $colorBar;
     }
-    &::progress-bar {
-        background: $colorBack;
-    }
-    &::progress-value {
-        background: $colorBar;
-    }
     &:indeterminate {
         &::-webkit-progress-bar {
             background: $stripesA;
@@ -59,13 +53,6 @@ $progressAddFallback: false !default;
             -moz-animation: $animationName 3s ease infinite;
         }
         &::-moz-progress-value {
-            opacity: 0;
-        }
-        &::progress-bar {
-            background: $stripesA;
-            animation: $animationName 3s ease infinite;
-        }
-        &::progress-value {
             opacity: 0;
         }
     }
