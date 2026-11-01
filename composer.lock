@@ -574,12 +574,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/depage/depage-forms.git",
-                "reference": "3b78475f690d866eaf64548b7c2368e89af197c7"
+                "reference": "862e9baea5ca9a884e8400bdd8dff822bdeadded"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/depage/depage-forms/zipball/3b78475f690d866eaf64548b7c2368e89af197c7",
-                "reference": "3b78475f690d866eaf64548b7c2368e89af197c7",
+                "url": "https://api.github.com/repos/depage/depage-forms/zipball/862e9baea5ca9a884e8400bdd8dff822bdeadded",
+                "reference": "862e9baea5ca9a884e8400bdd8dff822bdeadded",
                 "shasum": ""
             },
             "require": {
@@ -842,12 +842,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/depage/depage-xmldb.git",
-                "reference": "0a09451867b4216caa68e550891468bfc5081dfb"
+                "reference": "139226f43f6acf543d8b267e230a86a160e577c4"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/depage/depage-xmldb/zipball/0a09451867b4216caa68e550891468bfc5081dfb",
-                "reference": "0a09451867b4216caa68e550891468bfc5081dfb",
+                "url": "https://api.github.com/repos/depage/depage-xmldb/zipball/139226f43f6acf543d8b267e230a86a160e577c4",
+                "reference": "139226f43f6acf543d8b267e230a86a160e577c4",
                 "shasum": ""
             },
             "require": {
