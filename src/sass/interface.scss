@@ -3,12 +3,12 @@
 @import "modules/_settings";
 
 @import "depage-sass-mixins/_base";
-@import "depage-jquery-plugins/sass/_depage-shy-dialogue";
 
 @import "depage-forms";
 
 @import "modules/_animations";
 @import "modules/_icons";
+@import "modules/_depage-shy-dialogue";
 
 /* {{{ colors */
     *::selection {

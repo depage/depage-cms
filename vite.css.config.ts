@@ -6,7 +6,7 @@
  *   src/sass/interface.scss -> www/framework/Cms/css/interface.css
  *
  * Sass load paths are configured so that the scss files can import from
- * framework/shared and from the htmlform vendor package without long
+ * the htmlform vendor package without long
  * relative paths.
  */
 import { defineConfig } from "vite";
@@ -23,7 +23,6 @@ export default defineConfig({
         preprocessorOptions: {
             scss: {
                 loadPaths: [
-                    resolve(root, "www/framework/shared"),
                     resolve(root, "www/vendor/depage/htmlform/src/sass"),
                 ],
                 // silence warnings for legacy sass patterns used in the

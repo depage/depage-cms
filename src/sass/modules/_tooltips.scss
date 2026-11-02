@@ -28,6 +28,7 @@
 .depage-tooltip .wrapper {
     max-width: 250px;
     width: auto;
+    width: max-content;
     width: intrinsic;           // Safari/WebKit
     width: -moz-max-content;    // Firefox/Gecko
     width: -webkit-max-content; // Chrome
