@@ -524,12 +524,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/depage/depage-html.git",
-                "reference": "2bb6d0bdcc142d56a94864ce4174de0de25d2412"
+                "reference": "d2f74172f621f5fe0d114dd6e43a24f8b1892e20"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/depage/depage-html/zipball/2bb6d0bdcc142d56a94864ce4174de0de25d2412",
-                "reference": "2bb6d0bdcc142d56a94864ce4174de0de25d2412",
+                "url": "https://api.github.com/repos/depage/depage-html/zipball/d2f74172f621f5fe0d114dd6e43a24f8b1892e20",
+                "reference": "d2f74172f621f5fe0d114dd6e43a24f8b1892e20",
                 "shasum": ""
             },
             "require": {
