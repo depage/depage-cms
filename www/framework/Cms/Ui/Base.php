@@ -105,14 +105,29 @@ class Base extends \Depage\Depage\Ui\Base
     /**
      * gets a list of projects
      *
+     * Wraps the output into the base html template. An output that was
+     * already wrapped (e.g. by error(), which packages itself) is
+     * returned unchanged, so the page never contains the html document
+     * — with its <base> and <script> tags and the toolbar — twice.
+     *
      * @return  null
      */
+    protected static $packagedOutputs;
+
     protected function _package($output)
     {
         $output = parent::_package($output);
 
         // pack into base-html if output is html-object
         if (!isset($_REQUEST['ajax']) && is_object($output) && is_a($output, "Depage\Html\Html")) {
+            if (!isset(self::$packagedOutputs)) {
+                self::$packagedOutputs = new \SplObjectStorage();
+            }
+
+            if (self::$packagedOutputs->contains($output)) {
+                return $output;
+            }
+
             // pack into body html
             $output = new Html("html.tpl", [
                 'title' => $this->basetitle,
@@ -122,6 +137,8 @@ class Base extends \Depage\Depage\Ui\Base
                     $output,
                 ]
             ], $this->htmlOptions);
+
+            self::$packagedOutputs->attach($output);
         }
 
         return $output;
