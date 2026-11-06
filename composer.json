@@ -16,7 +16,8 @@
         "depage/formatters": "dev-master",
         "chrome-php/wrench": "^1.9",
         "depage/fs": "dev-master",
-        "ua-parser/uap-php": "^3.10"
+        "ua-parser/uap-php": "^3.10",
+        "depage/router": "dev-master"
     },
      "config": {
         "vendor-dir": "www/vendor"
