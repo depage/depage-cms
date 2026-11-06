@@ -692,6 +692,7 @@ class DocProperties extends Base
             'lang' => $node->getAttribute("lang"),
             'dataPath' => "//*[@db:id = '$nodeId']",
             'autogrow' => true,
+            'addDbids' => true,
             'allowedTags' => [
                 "p",
                 "br",
@@ -768,6 +769,7 @@ class DocProperties extends Base
             'dataPath' => "//*[@db:id = '$nodeId']",
             'lang' => $node->getAttribute("lang"),
             'autogrow' => true,
+            'addDbids' => true,
             'allowedTags' => [
                 "p",
                 "br",
@@ -794,6 +796,7 @@ class DocProperties extends Base
             'autogrow' => true,
             'lang' => $node->getAttribute("lang"),
             'dataPath' => "//*[@db:id = '$nodeId']",
+            'addDbids' => true,
             'allowedTags' => [
                 // inline elements
                 "a",
@@ -832,6 +835,7 @@ class DocProperties extends Base
             'autogrow' => true,
             'lang' => $node->getAttribute("lang"),
             'dataPath' => "//*[@db:id = '$nodeId']",
+            'addDbids' => true,
             'allowedTags' => [
                 // inline elements
                 "a",
@@ -1288,6 +1292,7 @@ class DocProperties extends Base
             'class' => "edit-table",
             'lang' => $node->getAttribute("lang"),
             'autogrow' => true,
+            'addDbids' => true,
             'allowedTags' => [
                 "table",
                 "tbody",
