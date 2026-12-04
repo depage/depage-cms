@@ -3,7 +3,7 @@ Changelog     {#changelog}
 
 [TOC]
 
-Version 2.7   {#v2-7}
+Version 2.8   {#v2-8}
 ===========
 
 **User Interface Highlights**
@@ -20,6 +20,29 @@ Version 2.7   {#v2-7}
 - Enhanced preview to [highlight](@ref page-preview) the currently selected document property
 - New mobile interface
 - New online [user manual](https://docs.depage.net/depage-cms-manual/de/)
+
+v2.8.0                   {#v2-8-0}
+------
+
+**Backend**
+- moved several internal dependencies (auth, router, htmlform, xmldb) to composer installation
+- added monit-compatible websocket endpoint `/monit` (ping/pong and close handshake), which is exempt from the websocket origin policy
+- added command line health check for the monit endpoint (`framework/WebSocket/Monit/Healthcheck.php`)
+- fixed html packager wrapping content twice
+- added custom event when the partial preview is updated
+
+**Frontend**
+- switched richtext editing to the tiptap backend
+- enhanced saving of richtext in DocProperties
+- added existing color palette to color input
+- fixed stray enter keys in DocProperties and small display bugs
+
+**Development**
+- moved javascript and sass sources from `www/framework/Cms` to `src/`
+- moved javascript and sass build to bun/vite (`make assets`)
+- moved javascript libraries to npm and adapted interface to jQuery 3
+- converted shared javascript libraries to ES modules
+- removed unused comments module and old IE workarounds
 
 v2.7.1 / 24.09.2026      {#v2-7-1}
 -------------------
