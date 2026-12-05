@@ -27,5 +27,10 @@
     },
      "config": {
         "vendor-dir": "www/vendor"
+    },
+    "autoload": {
+        "classmap": [
+            "www/framework"
+        ]
     }
 }
