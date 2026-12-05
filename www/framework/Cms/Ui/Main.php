@@ -388,6 +388,7 @@ class Main extends Base {
         \Depage\Tasks\Task::updateSchema($this->pdo);
         \Depage\Cms\Project::updateSchema($this->pdo);
         \Depage\Notifications\Notification::updateSchema($this->pdo);
+        \Depage\Search\Indexer::updateSchema($this->pdo);
 
         $this->authUser = $this->auth->enforce();
         if (!$this->authUser || !$this->authUser->canEditAllProjects()) {
@@ -399,8 +400,8 @@ class Main extends Base {
         foreach ($projects as $project) {
             $project->updateProjectSchema();
 
-            $generator = new \Depage\Cms\Tasks\UpdateProjectGenerator($this->pdo, $project, $this->authUser->id);
-            $task = $generator->createUpdater("updating projects");
+            //$generator = new \Depage\Cms\Tasks\UpdateProjectGenerator($this->pdo, $project, $this->authUser->id);
+            //$task = $generator->createUpdater("updating projects");
         }
 
         if ($task) {

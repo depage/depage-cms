@@ -341,10 +341,7 @@ class Project extends \Depage\Entity\Entity
             }
         );
 
-        // schema for comments
         $files = array_merge(
-            glob(__DIR__ . "/../Comments/Sql/*.sql"),
-            glob(__DIR__ . "/../Publisher/Sql/*.sql"),
             glob(__DIR__ . "/../Transformer/Sql/*.sql"),
             glob(__DIR__ . "/Sql/Newsletter/*.sql"),
             glob(__DIR__ . "/Sql/FileLibrary/*.sql")
@@ -354,6 +351,12 @@ class Project extends \Depage\Entity\Entity
             $schema->loadFile($file);
             $schema->update();
         }
+
+        // the publisher tables are provided by the depage/publisher
+        // package, so its schema is updated through the package
+        $publishPdo = clone $this->pdo;
+        $publishPdo->prefix = $this->pdo->prefix . "_proj_" . $projectName;
+        \Depage\Publisher\Publisher::updateSchema($publishPdo);
     }
     // }}}
     // {{{ createProjectDir()
