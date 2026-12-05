@@ -21,6 +21,10 @@ node_modules/
 www/framework/Cms/js/**/*.map
 www/framework/Cms/css/*.map
 
+# composer dependencies, installed by "composer install"
+www/vendor/
+
 # doxygen theme and generated documentation
 /Docs/depage-docu/
 /Docs/html/
+/.php-cs-fixer.cache
