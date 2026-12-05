@@ -196,7 +196,13 @@ class Preview extends \Depage\Depage\Ui\Base
             $transformCache = new \Depage\Transformer\TransformCache($this->pdo, $this->projectName);
         }
         $xmlGetter = $this->project->getXmlGetter();
-        $xmlGetter->timestamp = $this->timestamp;
+
+        // only XmlDbHistory (live and history previews) has a timestamp, the
+        // plain XmlDb does not use it, so the property is only set when it
+        // exists, to avoid creating a dynamic property
+        if (property_exists($xmlGetter, "timestamp")) {
+            $xmlGetter->timestamp = $this->timestamp;
+        }
 
         $transformer = \Depage\Transformer\Transformer::factory($this->previewType, $xmlGetter, $this->project, $this->template, $transformCache);
         $transformer->routeHtmlThroughPhp = true;
