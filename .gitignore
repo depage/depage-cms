@@ -4,6 +4,8 @@ www/cache/
 www/projects/
 **/Tests/phpunit/
 **/Tests/Report/
+**/Tests/.phpunit.cache/
+**/.phpunit.cache/
 
 .sass-cache/
 *.vis
@@ -18,3 +20,7 @@ node_modules/
 # sourcemaps of built bundles
 www/framework/Cms/js/**/*.map
 www/framework/Cms/css/*.map
+
+# doxygen theme and generated documentation
+/Docs/depage-docu/
+/Docs/html/
