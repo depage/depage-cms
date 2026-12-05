@@ -14,6 +14,7 @@ class DeltaUpdates {
     protected $doc_id;
     protected $project;
     protected $seq_nr;
+    protected $log;
     // }}}
 
     public function __construct($table_prefix, $pdo, $xmldb, $doc_id, $project, $seq_nr = -1)
@@ -23,6 +24,8 @@ class DeltaUpdates {
         $this->xmldb = $xmldb;
         $this->doc_id = (int)$doc_id;
         $this->project = $project;
+
+        $this->log = \Depage\Log\LogFactory::factory([], "websocket-jstree");
 
         $this->seq_nr = (int) $seq_nr;
         if ($this->seq_nr == -1) {
@@ -138,10 +141,10 @@ class DeltaUpdates {
 
                 $this->discardOldChanges();
             } else {
-                error_log("Failed to connect to $url for sending delta update.");
+                $this->log->warning("Failed to connect to $url for sending delta update.");
             }
         } catch (\Wrench\Exception\SocketException | \Wrench\Exception\ConnectionException $e) {
-            error_log("Error sending delta update: " . $e->getMessage());
+            $this->log->error("Error sending delta update: " . $e->getMessage());
         }
     }
 }

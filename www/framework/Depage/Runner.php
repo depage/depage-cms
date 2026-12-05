@@ -46,6 +46,10 @@ class Runner {
         ),
         'env' => "development",
         'timezone' => "UST",
+        'log' => array(
+            'file' => "",
+            'level' => "debug",
+        ),
     );
     protected $options;
     // }}}
@@ -66,7 +70,7 @@ class Runner {
             include_path = "/usr/local/lib/php:."
          */
 
-        $this->log = new \Depage\Log\Log();
+        $this->log = \Depage\Log\LogFactory::factory([], "depage");
 
         set_error_handler(array($this, "handlePhpError"));
 
@@ -88,7 +92,13 @@ class Runner {
         // set default timezone from config
         date_default_timezone_set($this->options->timezone);
 
-        //$this->log = new \Depage\Log\Log($this->options->log);
+        // (re)build the logger from the configuration, so that the "log"
+        // section of the config file is taken into account
+        $logOptions = [];
+        if (isset($this->options->log) && $this->options->log instanceof \Depage\Config\Config) {
+            $logOptions = $this->options->log->toArray();
+        }
+        $this->log = \Depage\Log\LogFactory::factory($logOptions, "depage");
     }
     // }}}
     // {{{ destructor
@@ -553,7 +563,11 @@ class Runner {
             'backtrace' => debug_backtrace(),
         );
 
-        $this->log->log("Error{$error->no}: {$error->msg} in '{$error->file}' on line {$error->line}");
+        $this->log->error("Error{$error->no}: {$error->msg} in '{$error->file}' on line {$error->line}", [
+            'errno' => $error->no,
+            'file' => $error->file,
+            'line' => $error->line,
+        ]);
 
         if (isset($this->handler) && is_callable($this->handler, "error")) {
             $this->handler->error($error, $this->options->env);
@@ -579,7 +593,11 @@ class Runner {
             'backtrace' => debug_backtrace(),
         );
 
-        $this->log->log("Unhandled Exception: {$error->msg} in '{$error->file}' on line {$error->line}");
+        $this->log->critical("Unhandled Exception: {$error->msg} in '{$error->file}' on line {$error->line}", [
+            'exception' => $exception,
+            'file' => $error->file,
+            'line' => $error->line,
+        ]);
 
         if (isset($this->handler) && is_callable($this->handler, "error")) {
             $this->handler->error($error, $this->options->env);

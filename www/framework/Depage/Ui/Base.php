@@ -62,9 +62,10 @@ abstract class Base
             define("DEPAGE_URL_HAS_LOCALE", $this->options->urlHasLocale);
         }
 
-        $this->log = new \Depage\Log\Log(array(
-            'file' => DEPAGE_PATH . "logs/" . str_replace("\\", "_", get_class($this)) . ".log",
-        ));
+        $this->log = \Depage\Log\LogFactory::factory(
+            ['file' => DEPAGE_PATH . "logs/" . str_replace("\\", "_", get_class($this)) . ".log"],
+            str_replace("\\", "_", get_class($this))
+        );
     }
     // }}}
     // {{{ _init()

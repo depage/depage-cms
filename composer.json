@@ -17,7 +17,13 @@
         "chrome-php/wrench": "^1.9",
         "depage/fs": "dev-master",
         "ua-parser/uap-php": "^3.10",
-        "depage/router": "dev-master"
+        "depage/router": "dev-master",
+        "depage/publisher": "dev-master",
+        "depage/search": "dev-master",
+        "depage/notifications": "dev-master",
+        "depage/tasks": "dev-master",
+        "depage/config": "dev-master",
+        "monolog/monolog": "^3.0"
     },
      "config": {
         "vendor-dir": "www/vendor"

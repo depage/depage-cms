@@ -19,6 +19,12 @@ $conf = [
         'timezone' => 'UTC',
         //'env' => 'production',
         'phpcli' => "/usr/bin/php",
+        // logging: the file defaults to logs/depage.log below the depage
+        // installation, the level defaults to "debug"
+        'log' => [
+            //'file' => "/var/log/depage.log",
+            //'level' => "warning",
+        ],
     ],
     // }}}
 
@@ -81,6 +87,28 @@ $conf = [
     // }}}
     // {{{ *.bella.local/depage-cms/
     '*.bella.local/depage-cms/' => array(
+        'env' => 'production',
+        'cache' => array(
+            'xmldb' => array(
+                'disposition' => "redis",
+                'host' => "localhost:6379",
+            ),
+        ),
+        'video' => array (
+            'ffmpeg' => '/opt/local/bin/ffmpeg',
+            'ffprobe' => '/opt/local/bin/ffprobe',
+            'qtfaststart' => '/opt/local/bin/qt-faststart',
+            'aaccodec' => 'aac',
+        ),
+        'graphics' => [
+            'extension' => "gm",
+            'executable' => "/opt/local/bin/gm",
+        ],
+        'websocket' => "ws://localhost:8000",
+    ),
+    // }}}
+    // {{{ *.internal/depage-cms/
+    '*.internal/depage-cms/' => array(
         'env' => 'production',
         'cache' => array(
             'xmldb' => array(

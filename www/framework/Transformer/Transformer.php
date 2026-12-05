@@ -75,7 +75,7 @@ abstract class Transformer
     public function lateInitialize()
     {
         // add log object
-        $this->log = new \Depage\Log\Log();
+        $this->log = \Depage\Log\LogFactory::factory([], "transformer");
 
         // set basic variables
         $this->fl = new \Depage\Cms\FileLibrary($this->project->getPdo(), $this->project);
@@ -830,7 +830,7 @@ abstract class Transformer
         $errors = libxml_get_errors();
         foreach ($errors as $error) {
             $errorStr = $error->message . " in " . $error->file . " on line " . $error->line;
-            $this->log->log("LibXMLError: " . $errorStr);
+            $this->log->warning("LibXMLError: " . $errorStr);
             $messages[] = $errorStr;
         }
         libxml_clear_errors();

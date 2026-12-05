@@ -4,14 +4,21 @@
  *
  * depage log module
  *
+ * deprecated shim around monolog. the class keeps the old interface so that
+ * existing code keeps working, but the implementation is now provided by
+ * monolog through Depage\Log\LogFactory.
  *
- * copyright (c) 2002-2009 Frank Hellenkamp [jonas@depage.net]
+ * copyright (c) 2002-2026 Frank Hellenkamp [jonas@depage.net]
  *
  * @author    Frank Hellenkamp [jonas@depage.net]
  */
 
 namespace Depage\Log;
 
+/**
+ * @deprecated use \Monolog\Logger directly, or Depage\Log\LogFactory to
+ *             build one from the depage configuration.
+ */
 class Log
 {
     // {{{ default config
@@ -21,6 +28,7 @@ class Log
     );
     protected $conf;
     protected $options;
+    protected $logger;
     // }}}
 
     // {{{ constructor
@@ -38,12 +46,11 @@ class Log
         if (empty($this->options->file)) {
             $this->options->setConfig(['file' => DEPAGE_PATH . "logs/depage.log"]);
         }
-        $dir = dirname($this->options->file);
 
-        if (!is_writable($dir) && !mkdir($dir, 0777, true)) {
-            $this->options->file = "";
-            $this->log("Could not create/write log to '$dir'");
-        }
+        $this->logger = LogFactory::factory(
+            ['file' => $this->options->file],
+            "depage"
+        );
     }
     // }}}
     // {{{ getMessage
@@ -102,17 +109,23 @@ class Log
      */
     public function log($arg, $type = "debug") {
         $message = $this->getMessage($arg);
-        $date = date("c");
 
-        if ($this->options->file != "") {
-            if (php_sapi_name() == 'cli') {
-                fwrite(STDERR, "$message\n");
-            } else {
-                error_log("[$date] [$type] $message\n", 3, $this->options->file);
-            }
-        } else {
-            error_log("[$date] [$type] $message\n");
-        }
+        // the old class wrote everything as "debug"; map the common types
+        // onto monolog levels so that the log level filtering works
+        $levels = [
+            "debug" => \Monolog\Logger::DEBUG,
+            "info" => \Monolog\Logger::INFO,
+            "notice" => \Monolog\Logger::NOTICE,
+            "warning" => \Monolog\Logger::WARNING,
+            "warn" => \Monolog\Logger::WARNING,
+            "error" => \Monolog\Logger::ERROR,
+            "critical" => \Monolog\Logger::CRITICAL,
+            "alert" => \Monolog\Logger::ALERT,
+            "emergency" => \Monolog\Logger::EMERGENCY,
+        ];
+        $level = $levels[strtolower((string) $type)] ?? \Monolog\Logger::DEBUG;
+
+        $this->logger->log($level, $message);
     }
     // }}}
     // {{{ backtrace

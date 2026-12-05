@@ -5,9 +5,10 @@ namespace Depage\WebSocket\JsTree;
 class Application implements \Wrench\Application\DataHandlerInterface,
     \Wrench\Application\ConnectionHandlerInterface
 {
-    // {{{ variables
+    // {{{ variables
     private $clients = [];
     private $deltaUpdates = [];
+    protected $log;
     protected $defaults = array(
         "db" => null,
         "auth" => null,
@@ -18,11 +19,13 @@ class Application implements \Wrench\Application\DataHandlerInterface,
     protected $pdo = null;
     // }}}
 
-    // {{{ __construct
+    // {{{ __construct
     function __construct() {
         $conf = new \Depage\Config\Config();
         $conf->readConfig(__DIR__ . "/../../../conf/dpconf.php");
         $this->options = $conf->getFromDefaults($this->defaults);
+
+        $this->log = \Depage\Log\LogFactory::factory([], "websocket-jstree");
 
         // get database instance
         $this->pdo = new \Depage\Db\Pdo (
@@ -97,7 +100,7 @@ class Application implements \Wrench\Application\DataHandlerInterface,
         $cid = "{$projectName}_{$docId}";
 
         if (empty($this->clients[$cid])) {
-            error_log("Subscribing client {$client->getId()} to {$cid}");
+            $this->log->debug("Subscribing client {$client->getId()} to {$cid}");
             //error_log("Creating new deltaUpdates for $cid");
             $this->clients[$cid] = [];
             $prefix = "{$this->pdo->prefix}_proj_{$projectName}";
@@ -129,7 +132,7 @@ class Application implements \Wrench\Application\DataHandlerInterface,
     {
         $id = $client->getId();
         if (isset($this->clients[$cid][$id])) {
-            error_log("Unsubscribing client {$client->getId()} from {$cid}");
+            $this->log->debug("Unsubscribing client {$client->getId()} from {$cid}");
             unset($this->clients[$cid][$id]);
 
             if (empty($this->clients[$cid])) {

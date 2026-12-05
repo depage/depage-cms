@@ -8,6 +8,8 @@ error_reporting(E_ALL);
 require_once(__DIR__ . '/../../vendor/autoload.php');
 require_once(__DIR__ . "/../Depage/Runner.php");
 
+$log = \Depage\Log\LogFactory::factory([], "websocket");
+
 $server = new \Wrench\Server('ws://0.0.0.0:8000/');
 
 $originPolicy = new \Depage\WebSocket\Listener\OriginPolicy([
@@ -22,10 +24,10 @@ $originPolicy = new \Depage\WebSocket\Listener\OriginPolicy([
 ]);
 $originPolicy->listen($server);
 
-error_log("Starting WebSocket server");
+$log->info("Starting WebSocket server");
 
-set_error_handler(function ($errno, $errstr, $errfile, $errline) {
-    error_log("WebSocket server error: [$errno] $errstr in $errfile:$errline");
+set_error_handler(function ($errno, $errstr, $errfile, $errline) use ($log) {
+    $log->error("WebSocket server error: [$errno] $errstr in $errfile:$errline");
 });
 
 $monit = new \Depage\WebSocket\Monit\Application();
@@ -39,8 +41,8 @@ $server->registerApplication('monit', $monit);
 try {
     $server->run();
 } catch (\Exception $e) {
-    error_log("WebSocket server error: " . $e->getMessage() . " in " . $e->getFile() . ":" . $e->getLine());
+    $log->critical("WebSocket server error: " . $e->getMessage() . " in " . $e->getFile() . ":" . $e->getLine());
     exit(1);
 }
 
-error_log("WebSocket server stopped.");
+$log->info("WebSocket server stopped.");
