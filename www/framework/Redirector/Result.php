@@ -55,6 +55,17 @@ class Result
         return $this->isFallback;
     }
     // }}}
+    // {{{ getPath()
+    /**
+     * @brief getPath
+     *
+     * @return string
+     **/
+    public function getPath()
+    {
+        return $this->path;
+    }
+    // }}}
 }
 
 }

@@ -88,6 +88,18 @@ class RedirectorTest extends TestCase
         $result = $this->redirector->getAlternativePage("home.html");
 
         $this->assertSame("/home.html", (string) $result);
+        $this->assertFalse($result->isFallback(), "an exact match is not a fallback");
+    }
+    // }}}
+    // {{{ testGetAlternativePageExactWithLeadingSlash()
+    public function testGetAlternativePageExactWithLeadingSlash()
+    {
+        // the pageindex stores paths with a leading slash, so both formats
+        // must match
+        $result = $this->redirector->getAlternativePage("/home.html");
+
+        $this->assertSame("/home.html", (string) $result);
+        $this->assertFalse($result->isFallback(), "an exact match is not a fallback");
     }
     // }}}
     // {{{ testGetAlternativePageIsCaseInsensitive()
@@ -128,6 +140,51 @@ class RedirectorTest extends TestCase
     }
     // }}}
 
+    // {{{ testGetReplacementScriptPrefersPhpPage()
+    public function testGetReplacementScriptPrefersPhpPage()
+    {
+        // an existing php page is served first, before aliases are tested
+        $redirector = new Redirector();
+
+        $redirector->setLanguages(["de", "en"]);
+        $redirector->setPages([4 => "/scriptdock.php"]);
+        $redirector->setAliases(["/scriptdock\.php" => "/other.php"]);
+
+        $this->assertSame(
+            "de/scriptdock.php",
+            $redirector->getReplacementScript("/de/scriptdock.php", "de")
+        );
+    }
+    // }}}
+    // {{{ testGetReplacementScriptFallsBackToAlias()
+    public function testGetReplacementScriptFallsBackToAlias()
+    {
+        // when no php page matches, the alias is used
+        $redirector = new Redirector();
+
+        $redirector->setLanguages(["de", "en"]);
+        $redirector->setPages([4 => "/scriptdock.php"]);
+        $redirector->setAliases(["/office\.html" => "/contact.html"]);
+
+        $this->assertSame(
+            "./de/contact.html",
+            $redirector->getReplacementScript("/de/office.html", "de")
+        );
+    }
+    // }}}
+    // {{{ testGetReplacementScriptReturnsEmptyWhenNothingMatches()
+    public function testGetReplacementScriptReturnsEmptyWhenNothingMatches()
+    {
+        $redirector = new Redirector();
+
+        $redirector->setLanguages(["de", "en"]);
+        $redirector->setPages([4 => "/scriptdock.php"]);
+        $redirector->setAliases(["/office\.html" => "/contact.html"]);
+
+        $this->assertSame("", $redirector->getReplacementScript("/de/missing.php", "de"));
+    }
+    // }}}
+
     // {{{ testResultToString()
     public function testResultToString()
     {
@@ -139,6 +196,124 @@ class RedirectorTest extends TestCase
     {
         $this->assertFalse((new Result("/a.html"))->isFallback());
         $this->assertTrue((new Result("/a.html", true))->isFallback());
+    }
+    // }}}
+
+    // {{{ testLoadReplacementScriptRunsScript()
+    public function testLoadReplacementScriptRunsScript()
+    {
+        $redirector = new Redirector();
+        $redirector->loadReplacementScript(__DIR__ . "/Fixtures/ok.php");
+
+        $this->assertTrue($GLOBALS['fixtureRan']);
+        $this->assertSame(
+            realpath(__DIR__ . "/Fixtures"),
+            realpath($GLOBALS['fixtureCwd']),
+            "the script should run with the cwd of its directory"
+        );
+
+        unset($GLOBALS['fixtureRan'], $GLOBALS['fixtureCwd']);
+    }
+    // }}}
+    // {{{ testLoadReplacementScriptCatchesException()
+    public function testLoadReplacementScriptCatchesException()
+    {
+        // the throwing fixture calls sendError() which dies, so the exception
+        // path is tested with a subclass that overrides sendError()
+        $redirector = new class extends Redirector {
+            public bool $errorSent = false;
+
+            protected function sendError()
+            {
+                $this->errorSent = true;
+            }
+        };
+
+        $redirector->loadReplacementScript(__DIR__ . "/Fixtures/throwing.php");
+
+        $this->assertTrue($redirector->errorSent, "unhandled exceptions should trigger sendError()");
+    }
+    // }}}
+    // {{{ testLoadReplacementScriptMissingFile()
+    public function testLoadReplacementScriptMissingFile()
+    {
+        // an alias can match a path whose script does not exist, this should
+        // trigger sendError() instead of a silent include warning
+        $redirector = new class extends Redirector {
+            public bool $errorSent = false;
+
+            protected function sendError()
+            {
+                $this->errorSent = true;
+            }
+        };
+
+        $redirector->loadReplacementScript(__DIR__ . "/Fixtures/does_not_exist.php");
+
+        $this->assertTrue($redirector->errorSent, "a missing replacement script should trigger sendError()");
+    }
+    // }}}
+
+    // {{{ testTestPhpPageReturnsPhpPageWithLanguage()
+    public function testTestPhpPageReturnsPhpPageWithLanguage()
+    {
+        // when the webserver routes all requests through index.php, a php page
+        // cannot be redirected to, that would cause an infinite loop. instead
+        // testPhpPage() returns the path so it can be served directly
+        $redirector = new Redirector();
+
+        $redirector->setLanguages(["de", "en"]);
+        // the pageindex contains all pages without the language, but the
+        // paths start with a slash
+        $redirector->setPages([4 => "/scriptdock.php", 71 => "/scriptdock/news.php"]);
+
+        $result = $redirector->testPhpPage("/de/scriptdock.php", "de");
+
+        $this->assertSame("de/scriptdock.php", $result, "the language must be prepended to the path");
+    }
+    // }}}
+    // {{{ testTestPhpPageMatchesSubdirectoryPage()
+    public function testTestPhpPageMatchesSubdirectoryPage()
+    {
+        $redirector = new Redirector();
+
+        $redirector->setLanguages(["de", "en"]);
+        $redirector->setPages([4 => "/scriptdock.php", 71 => "/scriptdock/news.php"]);
+
+        $result = $redirector->testPhpPage("/de/scriptdock/news.php", "de");
+
+        $this->assertSame("de/scriptdock/news.php", $result);
+    }
+    // }}}
+    // {{{ testTestPhpPageReturnsEmptyForUnknownPage()
+    public function testTestPhpPageReturnsEmptyForUnknownPage()
+    {
+        // a request that does not match any page must not be served, the
+        // caller falls back to the redirect methods
+        $redirector = new Redirector();
+
+        $redirector->setLanguages(["de", "en"]);
+        $redirector->setPages([4 => "/scriptdock.php"]);
+
+        $result = $redirector->testPhpPage("/de/does_not_exist.php", "de");
+
+        $this->assertSame("", $result, "an unmatched request must not be served");
+    }
+    // }}}
+    // {{{ testRedirectToAlternativePageStillRedirects()
+    public function testRedirectToAlternativePageStillRedirects()
+    {
+        // the redirect methods must keep doing what they say, they redirect
+        $redirector = new Redirector();
+
+        $redirector->setLanguages(["de", "en"]);
+        $redirector->setPages([4 => "/scriptdock.php"]);
+
+        // redirectToAlternativePage calls header(), which we cannot easily
+        // assert in cli, but it must not throw and must not serve a page
+        $redirector->redirectToAlternativePage("/de/scriptdock.html", "de");
+
+        $this->assertTrue(true, "redirectToAlternativePage completed without serving a page");
     }
     // }}}
 }

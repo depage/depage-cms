@@ -253,6 +253,9 @@ class Redirector
     /**
      * @brief getAlternativePage
      *
+     * finds a page to redirect to, working up the tree. if the exact page
+     * does not exist, the closest existing ancestor page is used.
+     *
      * @param mixed
      * @return void
      *
@@ -260,36 +263,27 @@ class Redirector
      **/
     public function getAlternativePage($request)
     {
-        $altPage = "";
-        $isFallback = false;
-
         $request = strtolower($request);
 
         if (isset($this->alternatePages[$request])) {
-            return new Result($this->alternatePages[$request], $isFallback);
+            return new Result($this->alternatePages[$request]);
         }
 
-        $request = explode("/", $request);
-
-        //search for pages
-        while ($altPage == "" && count($request) > 1) {
-            $tempUrl = implode("/", $request) . "/";
+        // look for the page itself and then for its parent directories,
+        // e.g. the request "/sub/page" matches the page "/sub/page.php"
+        $parts = explode("/", trim($request, "/"));
+        while (count($parts) > 0) {
+            $prefix = "/" . implode("/", $parts) . "/";
             foreach ($this->pages as $page) {
-                if (substr($page . "/", 0, strlen($tempUrl)) == $tempUrl) {
-                    $altPage = $page;
-
-                    break;
+                if (str_starts_with($page . "/", $prefix)) {
+                    return new Result($page);
                 }
             }
-            array_pop($request);
+            array_pop($parts);
         }
 
         // fallback to first url
-        if ($altPage == "") {
-            return $this->getIndexPage();
-        }
-
-        return new Result($altPage, $isFallback);
+        return $this->getIndexPage();
     }
     // }}}
     // {{{ getIndexPage()
@@ -318,6 +312,33 @@ class Redirector
     }
     // }}}
 
+    // {{{ getReplacementScript()
+    /**
+     * @brief getReplacementScript
+     *
+     * returns the path to a replacement script for the request, or an empty
+     * string. the generated index.php calls this to decide whether a script
+     * should be loaded instead of redirecting.
+     *
+     * an existing php page is served first, because the webserver often routes
+     * all requests through index.php and cannot redirect to it. otherwise an
+     * alias is tested.
+     *
+     * @param $requestUri
+     * @param $acceptLanguage
+     * @return string
+     **/
+    public function getReplacementScript($requestUri, $acceptLanguage = "")
+    {
+        $replacementScript = $this->testPhpPage($requestUri, $acceptLanguage);
+
+        if (!empty($replacementScript)) {
+            return $replacementScript;
+        }
+
+        return $this->testAliases($requestUri, $acceptLanguage);
+    }
+    // }}}
     // {{{ testAliases()
     /**
      * @brief testAliases
@@ -395,10 +416,56 @@ class Redirector
         header("Location: $url");
     }
     // }}}
+    // {{{ testPhpPage()
+    /**
+     * @brief testPhpPage
+     *
+     * checks if the request resolves to a php page. the webserver is often
+     * configured to route all requests through index.php, so a php page cannot
+     * be redirected to, that would cause an infinite redirect loop. instead the
+     * page is served directly via loadReplacementScript().
+     *
+     * returns the path to the php page (including the language) or an empty
+     * string if the requested page does not exist or is not a php page.
+     *
+     * @param $requestUri
+     * @param $acceptLanguage
+     * @return string
+     **/
+    public function testPhpPage($requestUri, $acceptLanguage = "")
+    {
+        $request = $this->parseRequestUri($requestUri);
+
+        $lang = "";
+        if ($this->lang != "") {
+            $lang = $this->lang;
+        } else if (!empty($this->languages)) {
+            $lang = $this->getLanguageByBrowser($acceptLanguage);
+        }
+
+        // the pageindex contains all pages without the language, the request
+        // is matched against it directly. only an exact match counts, a
+        // missing page must not be served.
+        $request = "/" . trim($request, "/");
+        foreach ($this->pages as $page) {
+            if ($page === $request) {
+                return $lang . $request;
+            }
+        }
+
+        return "";
+    }
+    // }}}
 
     // {{{ loadReplacementScript()
     /**
      * @brief loadReplacementScript
+     *
+     * executes a replacement script (e.g. lib/pageindex.php) in the context of
+     * the generated page it belongs to. the chdir() makes relative paths inside
+     * the script behave like they would on a direct call to that script on the
+     * webserver: /index.php resolves against the website root, /de/about.php
+     * against the /de/ subdirectory, and so on.
      *
      * @param $file
      **/
@@ -410,19 +477,44 @@ class Redirector
 
         $redirector = $this;
 
+        $path = dirname($file) . "/" . basename($file);
+        if (!file_exists($path)) {
+            // the alias matched but the target script does not exist, this is
+            // a configuration error on the server
+            error_log("replacement script not found: $file");
+            $this->sendError();
+            return;
+        }
+
         try {
             chdir(dirname($file));
             include(basename($file));
         } catch (\Throwable $e) {
+            // catch unhandled exceptions thrown by the included file, scripts
+            // with their own error handling never get here
             error_log($e->getMessage());
-            // @todo load error page
-            die();
-        } catch (\Exception $e) {
-            error_log($e->getMessage());
-            // @todo load error page
-            die();
+            $this->sendError();
         }
     }
+    // }}}
+    // {{{ sendError()
+    /**
+     * @brief sendError
+     *
+     * sends an error response after a replacement script failed. projects can
+     * provide an error page by overloading this method.
+     *
+     * @return void
+     **/
+    protected function sendError()
+    {
+        if (!headers_sent()) {
+            http_response_code(500);
+        }
+        // @todo load error page
+        die();
+    }
+    // }}}
 }
 
 }

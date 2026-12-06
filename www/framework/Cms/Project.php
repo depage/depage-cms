@@ -1488,7 +1488,7 @@ class Project extends \Depage\Entity\Entity
         }
 
         $i[] = "\$acceptLanguage = \$_SERVER['HTTP_ACCEPT_LANGUAGE'] ?? '';";
-        $i[] = "\$replacementScript = \$redirector->testAliases(\$_SERVER['REQUEST_URI'], \$acceptLanguage);";
+        $i[] = "\$replacementScript = \$redirector->getReplacementScript(\$_SERVER['REQUEST_URI'], \$acceptLanguage);";
         $i[] = "if (!empty(\$replacementScript)) {";
         $i[] = "    \$redirector->loadReplacementScript(\$replacementScript);";
         $i[] = "} else if (isset(\$_GET['notfound'])) {";
