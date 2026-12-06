@@ -25,7 +25,9 @@
         "depage/config": "dev-master",
         "depage/mediainfo": "dev-main",
         "depage/redirector": "dev-main",
-        "monolog/monolog": "^3.0"
+        "monolog/monolog": "^3.0",
+        "depage/intl": "dev-master",
+        "depage/entity": "dev-master"
     },
      "config": {
         "vendor-dir": "www/vendor"

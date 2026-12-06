@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "4fd660ef76a95973f2eadecae73fb213",
+    "content-hash": "f7a9b72baed12a24d99ea71c3130316c",
     "packages": [
         {
             "name": "chrome-php/wrench",
@@ -821,6 +821,62 @@
             },
             "time": "2015-06-03T00:00:00+00:00",
             "published-time": "2026-12-05T23:20:38+00:00"
+        },
+        {
+            "name": "depage/intl",
+            "version": "dev-master",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/depage/depage-intl.git",
+                "reference": "79c5f3bfd08724930fa9bcf9694be973fb7b368a"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/depage/depage-intl/zipball/79c5f3bfd08724930fa9bcf9694be973fb7b368a",
+                "reference": "79c5f3bfd08724930fa9bcf9694be973fb7b368a",
+                "shasum": ""
+            },
+            "require": {
+                "php": " >= 8.3"
+            },
+            "require-dev": {
+                "dealerdirect/phpcodesniffer-composer-installer": "^1.0",
+                "php-cs-fixer/shim": "^3.86",
+                "phpcompatibility/php-compatibility": "^9.3.5",
+                "phpunit/phpunit": "^12.5",
+                "squizlabs/php_codesniffer": "^3.13"
+            },
+            "default-branch": true,
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "Depage\\Intl\\": ""
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT",
+                "GPL-2.0"
+            ],
+            "authors": [
+                {
+                    "name": "Frank Hellenkamp",
+                    "homepage": "http://depage.net",
+                    "role": "Developer"
+                }
+            ],
+            "description": "depage-intl helper class to work with locales etc..",
+            "keywords": [
+                "intl",
+                "locale"
+            ],
+            "support": {
+                "email": "info@depage.net",
+                "issues": "https://github.com/depage/depage-intl/issues",
+                "source": "https://github.com/depage/depage-intl"
+            },
+            "time": "2019-05-09T00:00:00+00:00",
+            "published-time": "2026-12-05T23:20:48+00:00"
         },
         {
             "name": "depage/mail",
@@ -1880,12 +1936,14 @@
         "depage/cache": 20,
         "depage/config": 20,
         "depage/db": 20,
+        "depage/entity": 20,
         "depage/formatters": 20,
         "depage/fs": 20,
         "depage/graphics": 20,
         "depage/html": 20,
         "depage/htmlform": 20,
         "depage/http": 20,
+        "depage/intl": 20,
         "depage/mail": 20,
         "depage/mediainfo": 20,
         "depage/notifications": 20,
