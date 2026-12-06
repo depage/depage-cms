@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "17e0d8fa91b9778fe4c10d4ff3d55241",
+    "content-hash": "4fd660ef76a95973f2eadecae73fb213",
     "packages": [
         {
             "name": "chrome-php/wrench",
@@ -884,6 +884,71 @@
             "published-time": "2026-12-05T23:20:57+00:00"
         },
         {
+            "name": "depage/mediainfo",
+            "version": "dev-main",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/depage/depage-mediainfo.git",
+                "reference": "72a8f910e309a881d241db6aadeff62ad89e84aa"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/depage/depage-mediainfo/zipball/72a8f910e309a881d241db6aadeff62ad89e84aa",
+                "reference": "72a8f910e309a881d241db6aadeff62ad89e84aa",
+                "shasum": ""
+            },
+            "require": {
+                "ext-mbstring": "*",
+                "php": ">=8.3"
+            },
+            "require-dev": {
+                "dealerdirect/phpcodesniffer-composer-installer": "^1.0",
+                "php-cs-fixer/shim": "^3.86",
+                "phpcompatibility/php-compatibility": "^9.3.5",
+                "phpunit/phpunit": "^12.5",
+                "squizlabs/php_codesniffer": "^3.13"
+            },
+            "suggest": {
+                "depage/cache": "Caches the mediainfo results for media files, which take the longest to read",
+                "ext-exif": "Reads exif data from images",
+                "ext-ffprobe": "Reads the stream information of audio and video files"
+            },
+            "default-branch": true,
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "Depage\\MediaInfo\\": ""
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT",
+                "GPL-2.0"
+            ],
+            "authors": [
+                {
+                    "name": "Frank Hellenkamp",
+                    "homepage": "http://depage.net",
+                    "role": "Developer"
+                }
+            ],
+            "description": "depage-mediainfo reads metadata from images, audio and video files and analyzes media urls.",
+            "keywords": [
+                "IPTC",
+                "exif",
+                "media",
+                "mediainfo",
+                "url"
+            ],
+            "support": {
+                "email": "info@depage.net",
+                "issues": "https://github.com/depage/depage-mediainfo/issues",
+                "source": "https://github.com/depage/depage-mediainfo"
+            },
+            "time": "2026-12-06T00:00:00+00:00",
+            "published-time": "2026-12-06T21:15:03+00:00"
+        },
+        {
             "name": "depage/notifications",
             "version": "dev-master",
             "source": {
@@ -1004,6 +1069,64 @@
             },
             "time": "2026-12-05T23:01:58+00:00",
             "published-time": "2026-12-05T23:21:46+00:00"
+        },
+        {
+            "name": "depage/redirector",
+            "version": "dev-main",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/depage/depage-redirector.git",
+                "reference": "c7e80d45d4f5f6c5848e511e4ff79b73306eeb0f"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/depage/depage-redirector/zipball/c7e80d45d4f5f6c5848e511e4ff79b73306eeb0f",
+                "reference": "c7e80d45d4f5f6c5848e511e4ff79b73306eeb0f",
+                "shasum": ""
+            },
+            "require": {
+                "php": ">=8.3"
+            },
+            "require-dev": {
+                "dealerdirect/phpcodesniffer-composer-installer": "^1.0",
+                "php-cs-fixer/shim": "^3.86",
+                "phpcompatibility/php-compatibility": "^9.3.5",
+                "phpunit/phpunit": "^12.5",
+                "squizlabs/php_codesniffer": "^3.13"
+            },
+            "default-branch": true,
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "Depage\\Redirector\\": ""
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT",
+                "GPL-2.0"
+            ],
+            "authors": [
+                {
+                    "name": "Frank Hellenkamp",
+                    "homepage": "http://depage.net",
+                    "role": "Developer"
+                }
+            ],
+            "description": "depage-redirector decides how a published page is served, by redirecting to the right page or running a replacement script.",
+            "keywords": [
+                "locale",
+                "redirect",
+                "redirector",
+                "url"
+            ],
+            "support": {
+                "email": "info@depage.net",
+                "issues": "https://github.com/depage/depage-redirector/issues",
+                "source": "https://github.com/depage/depage-redirector"
+            },
+            "time": "2026-12-06T00:00:00+00:00",
+            "published-time": "2026-12-06T21:14:40+00:00"
         },
         {
             "name": "depage/router",
@@ -1764,8 +1887,10 @@
         "depage/htmlform": 20,
         "depage/http": 20,
         "depage/mail": 20,
+        "depage/mediainfo": 20,
         "depage/notifications": 20,
         "depage/publisher": 20,
+        "depage/redirector": 20,
         "depage/router": 20,
         "depage/search": 20,
         "depage/session": 20,
