@@ -74,7 +74,7 @@ class LogFactory
         $file = $options->file;
 
         if (empty($file)) {
-            $file = DEPAGE_PATH . "logs/depage.log";
+            $file = DEPAGE_LOGS_PATH . "depage.log";
         }
 
         $dir = dirname($file);

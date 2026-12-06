@@ -3,7 +3,7 @@
  *
  * Builds the javascript bundle for the cms interface:
  *
- *   src/js/main.js -> www/framework/Cms/js/interface.js
+ *   src/js/main.js -> public/assets/js/interface.js
  *
  * The output keeps the name and location that html.tpl expects, so no
  * php/template changes are needed. Run "bun run build" to build,
@@ -23,15 +23,19 @@ export default defineConfig({
         alias: {
             // the jquery-free htmlform module ships with the composer
             // package depage/htmlform
-            "@depage/htmlform": resolve(root, "www/vendor/depage/htmlform/src/htmlform.js"),
+            "@depage/htmlform": resolve(root, "vendor/depage/htmlform/src/htmlform.js"),
             // the jstree plugins do require("jstree")
             "jstree": resolve(root, "src/js/jstree/jstree.js"),
             // custom lodash build that ships with htmlform
-            "lodash": resolve(root, "www/vendor/depage/htmlform/lib/js/lodash.custom.min.js"),
+            "lodash": resolve(root, "vendor/depage/htmlform/lib/js/lodash.custom.min.js"),
         },
     },
+    // the repository has a public/ directory, but it is the docroot and not
+    // vite's static asset directory: without this vite would copy the whole
+    // docroot into the build output on every run
+    publicDir: false,
     build: {
-        outDir: "www/framework/Cms/js",
+        outDir: "public/assets/js",
         emptyOutDir: false,
         sourcemap: true,
         rollupOptions: {

@@ -3,7 +3,7 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "locale": "php www/framework/Cms/locale.php",
+    "locale": "php lib/Cms/locale.php",
     "build": "bun run locale && bun run build:js && bun run build:css",
     "build:js": "vite build",
     "build:css": "vite build --config vite.css.config.ts",

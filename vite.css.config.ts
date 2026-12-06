@@ -3,7 +3,7 @@
  *
  * Builds the css for the cms interface:
  *
- *   src/sass/interface.scss -> www/framework/Cms/css/interface.css
+ *   src/sass/interface.scss -> public/assets/css/interface.css
  *
  * Sass load paths are configured so that the scss files can import from
  * the htmlform vendor package without long
@@ -16,6 +16,10 @@ import { resolve } from "node:path";
 const root = fileURLToPath(new URL(".", import.meta.url));
 
 export default defineConfig({
+    // the repository has a public/ directory, but it is the docroot and not
+    // vite's static asset directory: without this vite would copy the whole
+    // docroot into the build output on every run
+    publicDir: false,
     // use relative urls in the css, the cms is not served from the
     // webserver root necessarily
     base: "./",
@@ -23,7 +27,7 @@ export default defineConfig({
         preprocessorOptions: {
             scss: {
                 loadPaths: [
-                    resolve(root, "www/vendor/depage/htmlform/src/sass"),
+                    resolve(root, "vendor/depage/htmlform/src/sass"),
                 ],
                 // silence warnings for legacy sass patterns used in the
                 // old stylesheets; migrating @import to @use, lighten/
@@ -38,7 +42,7 @@ export default defineConfig({
         },
     },
     build: {
-        outDir: "www/framework/Cms",
+        outDir: "public/assets",
         emptyOutDir: false,
         sourcemap: true,
         rollupOptions: {

@@ -1,7 +1,9 @@
 tags
 tags-cache
-www/cache/
-www/projects/
+
+# runtime directories of the installation, they live next to public/
+cache/
+projects/
 **/Tests/phpunit/
 **/Tests/Report/
 **/Tests/.phpunit.cache/
@@ -18,11 +20,15 @@ node_modules/
 .DS_Store
 
 # sourcemaps of built bundles
-www/framework/Cms/js/**/*.map
-www/framework/Cms/css/*.map
+public/assets/js/**/*.map
+public/assets/css/*.map
 
 # composer dependencies, installed by "composer install"
-www/vendor/
+/vendor/
+
+# the configuration holds credentials and is not part of the repository,
+# conf/dpconf.php is created from the template during setup
+/conf/dpconf.php
 
 # doxygen theme and generated documentation
 /Docs/depage-docu/

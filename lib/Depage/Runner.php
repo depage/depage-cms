@@ -26,6 +26,7 @@ namespace Depage\Depage;
 define("DEPAGE_FM_PATH", Runner::getDepageFrameworkPath()) ;
 define("DEPAGE_PATH", Runner::getDepagePath()) ;
 define("DEPAGE_CACHE_PATH", Runner::getDepageCachePath()) ;
+define("DEPAGE_LOGS_PATH", Runner::getLogsPath()) ;
 
 // register autoload function
 spl_autoload_register('Depage\Depage\Runner::autoload');
@@ -77,7 +78,7 @@ class Runner {
         if ($configFile != '') {
             $this->configFile = $configFile;
         } else {
-            $this->configFile = DEPAGE_PATH . "conf/dpconf.php";
+            $this->configFile = Runner::getConfigPath();
         }
 
         $this->conf = new \Depage\Config\Config();
@@ -276,11 +277,46 @@ class Runner {
         ];
     }
     // }}}
+    // {{{ getDepageFrameworkPath()
+    /**
+     * gets path of the depage code
+     *
+     * This is the directory the lib/ classes live in, resolved from this
+     * file, so it works no matter where the installation is. It is used
+     * for everything that belongs to the package itself: the locale
+     * files, the bundled stylesheets and the version file.
+     *
+     * It is deliberately not derived from the docroot: the code is not
+     * served, and in a composer installation it lives in vendor/ while
+     * the docroot is public/.
+     *
+     * @return  code path, with a trailing slash
+     */
+    static function getDepageFrameworkPath() {
+        static $path;
+
+        if (!isset($path)) {
+            // __DIR__ is <root>/lib/Depage, so the code root is one level up
+            $path = rtrim(dirname(__DIR__), "/") . "/";
+        }
+
+        return $path;
+    }
+    // }}}
     // {{{ getDepagePath()
     /**
-     * gets the path of the calles script
+     * gets the path of the depage installation
      *
-     * @return  path
+     * This is the writable part of the installation: conf/, logs/,
+     * cache/ and projects/ live here. It is separate from the docroot,
+     * which only holds the front controller, the assets and the project
+     * files that are served directly.
+     *
+     * In this repository the installation root is the repository root
+     * and the docroot is public/, so the installation root is one level
+     * above the directory index.php lives in.
+     *
+     * @return  installation path, with a trailing slash
      */
     static function getDepagePath() {
         static $path;
@@ -288,13 +324,22 @@ class Runner {
         if (!isset($path)) {
             if (php_sapi_name() == 'cli') {
                 list($options, $files) = self::getCliOptions();
-                $path = $options['dp-path'] . "/";
+                $path = rtrim($options['dp-path'], "/") . "/";
+            } elseif (isset($_SERVER['DEPAGE_PATH'])) {
+                $path = rtrim($_SERVER['DEPAGE_PATH'], "/") . "/";
             } else {
-                // http
+                // http: the docroot is public/, so the installation root is
+                // the parent of the docroot. dirname() drops the last
+                // component of a path, so a trailing slash is added first to
+                // make sure the docroot itself is what gets dropped.
                 if (getcwd() == "") {
-                    $path = dirname($_SERVER['SCRIPT_FILENAME']) . "/";
+                    // SCRIPT_FILENAME is a file: dirname() gives the docroot
+                    // and the installation root is one level above it
+                    $docroot = dirname(rtrim($_SERVER['SCRIPT_FILENAME'], "/"));
+                    $path = rtrim($docroot, "/") . "/../";
                 } else {
-                    $path = getcwd() . "/";
+                    // the working directory is the docroot
+                    $path = dirname(rtrim(getcwd(), "/") . "/") . "/";
                 }
             }
         }
@@ -302,17 +347,54 @@ class Runner {
         return $path;
     }
     // }}}
-    // {{{ getDepageFrameworkPath()
+    // {{{ getConfigPath()
     /**
-     * gets path of depage framework
+     * gets the path of the configuration file
      *
-     * @return  framework path
+     * The configuration holds database credentials, so it lives outside
+     * the docroot. It can be pointed at with the DEPAGE_CONF environment
+     * variable, otherwise conf/dpconf.php below the installation root is
+     * used.
+     *
+     * @return  path of the configuration file
      */
-    static function getDepageFrameworkPath() {
+    static function getConfigPath() {
         static $path;
 
         if (!isset($path)) {
-            $path = substr(__DIR__, 0, -6);
+            $conf = getenv("DEPAGE_CONF");
+
+            if (!empty($conf)) {
+                $path = $conf;
+            } else {
+                $path = self::getDepagePath() . "conf/dpconf.php";
+            }
+        }
+
+        return $path;
+    }
+    // }}}
+    // {{{ getLogsPath()
+    /**
+     * gets the path of the log directory
+     *
+     * The logs live outside the docroot as well. They can be pointed at
+     * with the DEPAGE_LOGS environment variable, otherwise logs/ below
+     * the installation root is used.
+     *
+     * @return  logs path, with a trailing slash
+     */
+    static function getLogsPath() {
+        static $path;
+
+        if (!isset($path)) {
+            $logs = getenv("DEPAGE_LOGS");
+
+            if (!empty($logs)) {
+                $path = rtrim($logs, "/") . "/";
+            } else {
+                $path = self::getDepagePath() . "logs/";
+            }
         }
 
         return $path;
@@ -320,9 +402,9 @@ class Runner {
     // }}}
     // {{{ getDepageCachePath()
     /**
-     * gets path of depage framework
+     * gets path of the cache directory
      *
-     * @return  framework path
+     * @return  cache path
      */
     static function getDepageCachePath() {
         static $path;

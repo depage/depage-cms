@@ -1,6 +1,6 @@
 <?php
 /**
- * @file    framework/Graphics/Ui/Graphics.php
+ * @file    lib/Graphics/Ui/Graphics.php
  * @brief   Interface for accessing graphics via URI
  *
  * This class lives in the depage-cms framework, not in the depage/graphics
@@ -8,12 +8,11 @@
  * bootstrap and not available to installed packages. The namespace is kept so
  * that the "handler" entries in the configuration keep working.
  *
- * Note that the package does ship a Ui/Graphics.php of its own, and composer
- * maps the Depage\Graphics\ prefix to it. Since www/index.php loads
- * vendor/autoload.php before framework/Depage/Runner.php registers the
- * framework autoloader, composer would win and this file would never be
- * reached. The "autoload.classmap" entry in composer.json is what makes the
- * framework copy authoritative; keep the two in sync.
+ * Note that the package maps the Depage\Graphics\ prefix to itself with psr-4.
+ * Since public/index.php loads vendor/autoload.php before lib/Depage/Runner.php
+ * registers the framework autoloader, composer would win and this file would
+ * never be reached. The "autoload.classmap" entry in composer.json is what
+ * makes the framework copy authoritative; keep the two in sync.
  *
  * @author  Frank Hellenkamp <jonas@depage.net>
  * @author  Sebastian Reinhold <sebastian@bitbernd.de>

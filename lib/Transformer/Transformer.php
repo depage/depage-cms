@@ -83,7 +83,10 @@ abstract class Transformer
         $this->xsltPath = "projects/{$this->project->name}/xslt/";
         $this->xmlPath = "projects/{$this->project->name}/xml/";
         $this->libPath = "projects/{$this->project->name}/lib/";
-        $this->addonsPath = "projects/{$this->project->name}/addons/";
+        // the addons are loaded with require_once, so the path has to be
+        // absolute: the cli entry points do not chdir into the docroot and
+        // would not find the addons with a relative path
+        $this->addonsPath = DEPAGE_PATH . "projects/{$this->project->name}/addons/";
 
         // get cache instance for templates
         $this->xsltCache = \Depage\Cache\Cache::factory("xslt");
@@ -178,7 +181,7 @@ abstract class Transformer
         $xslDOM = $this->getXsltTemplate($this->template, $subtype);
 
         if ($this->profiling) {
-            $file = "logs/xslt-profiling";
+            $file = DEPAGE_LOGS_PATH . "xslt-profiling";
             if ($subtype != "_") {
                 $file .= "-$subtype";
             }

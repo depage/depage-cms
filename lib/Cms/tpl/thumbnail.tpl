@@ -1,5 +1,5 @@
 <?php
-    $fallbackThumb = "framework/Cms/images/icon-page.svg";
+    $fallbackThumb = "assets/images/icon-page.svg";
     $thumbSrc = $fallbackThumb;
 
     if (!$this->file) {

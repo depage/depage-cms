@@ -44,7 +44,7 @@ class Log
         $this->options = $conf->getFromDefaults($this->defaults);
 
         if (empty($this->options->file)) {
-            $this->options->setConfig(['file' => DEPAGE_PATH . "logs/depage.log"]);
+            $this->options->setConfig(['file' => DEPAGE_LOGS_PATH . "depage.log"]);
         }
 
         $this->logger = LogFactory::factory(

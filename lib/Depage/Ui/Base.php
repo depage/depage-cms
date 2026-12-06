@@ -63,7 +63,7 @@ abstract class Base
         }
 
         $this->log = \Depage\Log\LogFactory::factory(
-            ['file' => DEPAGE_PATH . "logs/" . str_replace("\\", "_", get_class($this)) . ".log"],
+            ['file' => DEPAGE_LOGS_PATH . str_replace("\\", "_", get_class($this)) . ".log"],
             str_replace("\\", "_", get_class($this))
         );
     }

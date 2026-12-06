@@ -30,11 +30,11 @@
         "depage/entity": "dev-master"
     },
      "config": {
-        "vendor-dir": "www/vendor"
+        "vendor-dir": "vendor"
     },
     "autoload": {
         "classmap": [
-            "www/framework"
+            "lib"
         ]
     }
 }

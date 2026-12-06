@@ -519,7 +519,7 @@ class Project extends \Depage\Entity\Entity
      **/
     public function getProjectPath()
     {
-        return DEPAGE_PATH . "projects/{$this->name}/";
+        return DEPAGE_PATH . "public/projects/{$this->name}/";
     }
     // }}}
     // {{{ getPreviewPath()

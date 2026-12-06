@@ -22,7 +22,7 @@ class Application implements \Wrench\Application\DataHandlerInterface,
     // {{{ __construct
     function __construct() {
         $conf = new \Depage\Config\Config();
-        $conf->readConfig(__DIR__ . "/../../../conf/dpconf.php");
+        $conf->readConfig(\Depage\Depage\Runner::getConfigPath());
         $this->options = $conf->getFromDefaults($this->defaults);
 
         $this->log = \Depage\Log\LogFactory::factory([], "websocket-jstree");

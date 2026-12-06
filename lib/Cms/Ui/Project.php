@@ -341,7 +341,7 @@ class Project extends Base
         $h = new Html("publish.tpl", [
             'content' => new Html("box.tpl", [
                 'id' => "projects",
-                'icon' => "framework/Cms/images/icon_projects.gif",
+                'icon' => "assets/images/icon_projects.gif",
                 'class' => "box-publish",
                 'title' => $title,
                 'content' => [
@@ -401,7 +401,7 @@ class Project extends Base
             'previewUrl' => $previewUrl,
             'content' => new Html("box.tpl", [
                 'id' => "projects",
-                'icon' => "framework/Cms/images/icon_projects.gif",
+                'icon' => "assets/images/icon_projects.gif",
                 'class' => "box-publish",
                 'title' => $title,
                 'content' => [
@@ -448,7 +448,7 @@ class Project extends Base
             'previewUrl' => $previewUrl,
             'content' => new Html("box.tpl", [
                 'id' => "projects",
-                'icon' => "framework/Cms/images/icon_projects.gif",
+                'icon' => "assets/images/icon_projects.gif",
                 'class' => "box-publish",
                 'title' => $title,
                 'content' => [

@@ -1,5 +1,10 @@
 # rewriting rules for depage::cms
 #
+# this file belongs into the docroot, which is public/. the rules are
+# relative to it: projects/ and the graphics cache live below the
+# docroot, the code (lib/), the configuration (conf/) and the logs
+# (logs/) are outside of it and are never served.
+#
 # (c) 2003-2009 Frank Hellenkamp <jonas@depagecms.net>
 
 

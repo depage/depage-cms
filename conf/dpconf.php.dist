@@ -147,7 +147,7 @@ $conf = [
             'dsn' => 'mysql:dbname=depage-edit;host=aaf.mariadb',
             //'dsn' => 'mysql:dbname=depage-edit;host=mariadb',
             'user' => 'depagecms',
-            'password' => 'YLBD49g.!ega-6Pd1F!di0xAHqf.AKuK',
+            'password' => '',
             'prefix' => 'dp',
         ],
         'cache' => [

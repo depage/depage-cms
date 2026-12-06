@@ -1,8 +1,9 @@
 RM = rm -rf
-I18N = ~/Dev/depage-cms/www/framework/i18n.sh
+I18N = ~/Dev/depage-cms/lib/i18n.sh
 PHP = $(shell which php)
-VERSION = $(shell cat www/framework/Depage/version.txt)
+VERSION = $(shell cat lib/Depage/version.txt)
 
+# path of the deployment, the directory that holds public/, conf/ and logs/
 WWWPATH = /var/www/depage-cms/
 
 .PHONY: all min assets watch locale locale-php push pushdev pushlive doc clean tags run-taskrunner run-socketserver run-scheduler
@@ -10,7 +11,7 @@ WWWPATH = /var/www/depage-cms/
 all: locale min
 
 # build javascript and css bundles from src/js and src/sass
-# into www/framework/Cms/js and www/framework/Cms/css
+# into public/assets/js and public/assets/css
 min: assets
 
 assets:
@@ -20,11 +21,11 @@ watch:
 	bun run watch
 
 locale:
-	cd www/framework/ ; $(I18N)
-	php www/framework/Cms/locale.php
+	cd lib/ ; $(I18N)
+	php lib/Cms/locale.php
 	reload-php
 
-tags:  $(wildcard www/framework/**/*.php)
+tags:  $(wildcard lib/**/*.php)
 	phpctags -R -C tags-cache
 
 doc: Docs/html/de/index.html Docs/html/en/index.html
@@ -45,13 +46,13 @@ clean:
 	$(RM) Docs/depage-docu/ Docs/html/
 
 run-taskrunner:
-	cd $(WWWPATH) ; sudo -u _www $(PHP) -f framework/Tasks/TaskRunner.php -- --dp-path $(WWWPATH) --conf-url https://localhost/depage-cms/ --watch
+	cd $(WWWPATH) ; sudo -u _www $(PHP) -f lib/Tasks/TaskRunner.php -- --dp-path $(WWWPATH) --conf-url https://localhost/depage-cms/ --watch
 
 run-socketserver:
-	cd $(WWWPATH) ; sudo -u _www $(PHP) -f framework/WebSocket/Server.php -- --dp-path $(WWWPATH) --conf-url https://localhost/depage-cms/
+	cd $(WWWPATH) ; sudo -u _www $(PHP) -f lib/WebSocket/Server.php -- --dp-path $(WWWPATH) --conf-url https://localhost/depage-cms/
 
 run-scheduler:
-	cd $(WWWPATH) ; sudo -u _www $(PHP) -f framework/Cms/Scheduler.php  -- --dp-path $(WWWPATH) --conf-url https://localhost/depage-cms/
+	cd $(WWWPATH) ; sudo -u _www $(PHP) -f lib/Cms/Scheduler.php  -- --dp-path $(WWWPATH) --conf-url https://localhost/depage-cms/
 
 push: pushlive
 
@@ -63,7 +64,7 @@ pushlive: all
 	    --exclude '.DS_Store' \
 	    --exclude '.git' \
 	    --exclude 'cache/' \
-	    www/framework www/vendor www/conf www/index.php depagecms@aaf.servers.depage.net:/home/depagecms/www/net.depage.edit/
+	    lib public vendor conf depagecms@aaf.servers.depage.net:/home/depagecms/www/net.depage.edit/
 
 pushdev: all
 	rsync \
@@ -73,7 +74,7 @@ pushdev: all
 	    --exclude '.DS_Store' \
 	    --exclude '.git' \
 	    --exclude 'cache/' \
-	    www/framework www/vendor www/conf www/index.php depagecms@aaf.servers.depage.net:/home/depagecms/www/net.depage.editbeta/
+	    lib public vendor conf depagecms@aaf.servers.depage.net:/home/depagecms/www/net.depage.editbeta/
 
 pushminime: all
 	rsync \
@@ -82,4 +83,4 @@ pushminime: all
 	    --exclude '.DS_Store' \
 	    --exclude '.git' \
 	    --exclude 'cache/' \
-	    www/framework www/vendor www/conf www/index.php jonas@minime:/Tank/Test/www-depage/www/depagecms/net.depage.edit/
+	    lib public vendor conf jonas@minime:/Tank/Test/www-depage/www/depagecms/net.depage.edit/
