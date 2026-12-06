@@ -23,6 +23,8 @@
         "depage/notifications": "dev-master",
         "depage/tasks": "dev-master",
         "depage/config": "dev-master",
+        "depage/mediainfo": "dev-master",
+        "depage/redirector": "dev-master",
         "monolog/monolog": "^3.0"
     },
      "config": {

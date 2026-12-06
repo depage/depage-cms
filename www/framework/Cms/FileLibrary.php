@@ -80,7 +80,7 @@ class FileLibrary
 
         $this->rootPath = $this->project->getProjectPath() . "lib/";
         $this->fs = \Depage\Fs\Fs::factory($this->rootPath);
-        $this->mediainfo = new \Depage\Media\MediaInfo();
+        $this->mediainfo = new \Depage\MediaInfo\MediaInfo();
     }
     // }}}
 

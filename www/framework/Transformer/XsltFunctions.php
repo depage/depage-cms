@@ -141,7 +141,7 @@ class XsltFunctions
      * @return    $xml (xml) url info as xml string
      */
     public function urlinfo($url) {
-        $analyzer = new \Depage\Media\UrlAnalyzer();
+        $analyzer = new \Depage\MediaInfo\UrlAnalyzer();
         $info = $analyzer->analyze($url);
 
         return $info->toXml();

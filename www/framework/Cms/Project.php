@@ -1467,8 +1467,9 @@ class Project extends \Depage\Entity\Entity
 
         $i = [];
         $i[] = "<?php";
-        $i[] = substr(file_get_contents(__DIR__ . "/../Redirector/Redirector.php"), 5);
-        $i[] = substr(file_get_contents(__DIR__ . "/../Redirector/Result.php"), 5);
+        $redirectorPath = __DIR__ . "/../../vendor/depage/redirector/";
+        $i[] = substr(file_get_contents($redirectorPath . "Redirector.php"), 5);
+        $i[] = substr(file_get_contents($redirectorPath . "Result.php"), 5);
 
         $i[] = "namespace {";
 
