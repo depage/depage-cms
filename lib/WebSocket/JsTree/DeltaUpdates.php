@@ -129,22 +129,46 @@ class DeltaUpdates {
         if (empty($url)) {
             return;
         }
+
+        // sending the delta update is only a notification: the change itself
+        // is already recorded in the database, so a websocket problem must
+        // never break the request that made the change. otherwise the
+        // browser gets no answer at all and shows the tree in an old state
+        // even though the node was saved.
+        $client = null;
         try {
             $url = "$url/jstree";
-            $client = new \Wrench\Client($url, \DEPAGE_BASE);
+            // a short socket timeout keeps a down or unreachable websocket
+            // server from stalling the request that triggered the change
+            $client = new \Wrench\Client($url, \DEPAGE_BASE, [
+                "socket_options" => [
+                    "timeout_connect" => 1,
+                    "timeout_socket" => 1,
+                ],
+            ]);
 
             $connected = $client->connect();
 
             if ($connected) {
                 $client->sendData($this->encodedDeltaUpdate());
-                $client->disconnect();
-
-                $this->discardOldChanges();
             } else {
                 $this->log->warning("Failed to connect to $url for sending delta update.");
             }
-        } catch (\Wrench\Exception\SocketException | \Wrench\Exception\ConnectionException $e) {
+        } catch (\Throwable $e) {
             $this->log->error("Error sending delta update: " . $e->getMessage());
         }
+
+        if ($client !== null) {
+            try {
+                $client->disconnect();
+            } catch (\Throwable $e) {
+                $this->log->error("Error disconnecting delta update client: " . $e->getMessage());
+            }
+        }
+
+        // old changes are discarded even if the update could not be sent,
+        // the clients that missed it reload their part of the tree when the
+        // next update arrives
+        $this->discardOldChanges();
     }
 }

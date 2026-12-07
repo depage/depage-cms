@@ -10,7 +10,15 @@ require_once(__DIR__ . "/../Depage/Runner.php");
 
 $log = \Depage\Log\LogFactory::factory([], "websocket");
 
-$server = new \Wrench\Server('ws://0.0.0.0:8000/');
+$server = new \Wrench\Server('ws://0.0.0.0:8000/', [
+    // without a logger the wrench server swallows handshake and socket
+    // errors in a NullLogger, which makes a failing connection look like
+    // the browser is at fault
+    'logger' => $log,
+    // accepts both "jstree" and "<base path>/jstree", so a proxy in front
+    // may forward the request path unchanged
+    'connection_manager_class' => \Depage\WebSocket\Listener\PathConnectionManager::class,
+]);
 
 $originPolicy = new \Depage\WebSocket\Listener\OriginPolicy([
     'https://127.0.0.1',
