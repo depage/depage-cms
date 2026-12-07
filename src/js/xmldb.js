@@ -6,7 +6,7 @@
  * @author    Frank Hellenkamp [jonas@depage.net]
  */
 
-import $ from "jquery";
+import { postForm } from "./fetch-helpers.js";
 
 export function Xmldb(baseUrl, projectName, docName) {
     this.projectName = projectName;
@@ -201,28 +201,20 @@ Xmldb.prototype = {
     ajaxCall: function(operation, data, callback) {
         var url = this.postUrl + '/' +  operation + '/';
 
-        $.ajax({
-            async: true,
-            type: 'POST',
-            url: url,
-            data: data,
-            dataType: 'json',
-            error: function(xhr, status, errorThrown) {
+        postForm(url, data)
+            .then(function(result) {
+                if (callback) callback(result);
+            })
+            .catch(function(error) {
                 // log the pieces that actually help debugging: a parsererror
                 // only tells that the response was not valid json, the
                 // response text shows what the server sent instead
                 console.warn("xmldb: " + operation + " failed", {
-                    status: xhr.status,
-                    statusText: xhr.statusText,
-                    error: errorThrown,
-                    responseText: xhr.responseText,
-                    responseURL: xhr.responseURL,
+                    error: error.message,
                     url: url,
                     data: data,
                 });
-            },
-            success: callback
-        });
+            });
     },
     // }}}
 };

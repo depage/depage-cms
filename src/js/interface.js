@@ -8,6 +8,7 @@
 
 import { Xmldb as DepageXmldb } from "./xmldb.js";
 import { copyToClipboard } from "./clipboard.js";
+import { fetchText, fetchJson, postForm, apiPost, loadInto } from "./fetch-helpers.js";
 
 // jquery-free form enhancement (validation, autosave, richtext, selects)
 import DepageForm, { setup, setupForm } from "@depage/htmlform";
@@ -214,12 +215,14 @@ var depageCMS = (function() {
             setInterval(function() {
                 // renew csrfToken of login form for long open pages
                 $input.each(function() {
-                    $.get(window.location + "?ajax=true", function(data) {
+                    fetchText(window.location + "?ajax=true").then(function(data) {
                         var $new = $($.parseHTML(data)).find("#login-formCsrfToken");
 
                         if ($new.length == 1) {
                             $input.attr("value", $new.attr("value"));
                         }
+                    }).catch(function() {
+                        // ignore errors for background CSRF renewal
                     });
                 });
 
@@ -234,22 +237,19 @@ var depageCMS = (function() {
                 if ($input.length > 0) return;
 
                 // check if user is logged in
-                $.ajax({
-                    async: true,
-                    type: 'GET',
-                    url: baseUrl + "api/-/user/status/",
-                    success: function(data, status) {
-                        if (status == 'success' && !data.loggedin) {
-                            var unprotectedUrls = [
-                                'login',
-                                'logout'
-                            ];
-                            var action = window.location.toString().match(new RegExp(escapeRegExp(baseUrl) + "([^/]*)(/.*)?"));
-                            if (unprotectedUrls.indexOf(action[1]) == -1) {
-                                window.location = baseUrl + "login/?loggedOut&redirectTo=" + encodeURIComponent(window.location);
-                            }
+                fetchJson(baseUrl + "api/-/user/status/").then(function(data) {
+                    if (!data.loggedin) {
+                        var unprotectedUrls = [
+                            'login',
+                            'logout'
+                        ];
+                        var action = window.location.toString().match(new RegExp(escapeRegExp(baseUrl) + "([^/]*)(/.*)?"));
+                        if (unprotectedUrls.indexOf(action[1]) == -1) {
+                            window.location = baseUrl + "login/?loggedOut&redirectTo=" + encodeURIComponent(window.location);
                         }
                     }
+                }).catch(function() {
+                    // ignore errors for background login check
                 });
 
             }, checkTime);
@@ -1070,7 +1070,7 @@ var depageCMS = (function() {
                 var $fileContainer = $(".files .file-list ul.results");
 
                 loading = true;
-                $fileContainer.empty().load(url + "?ajax=true ul.results > *", function() {
+                loadInto($fileContainer, url + "?ajax=true", "ul.results > *", function() {
                     lastQuery = query;
                     loading = false;
                 });
@@ -1127,7 +1127,8 @@ var depageCMS = (function() {
 
                     var url = baseUrl + "project/" + projectName + "/colors/edit/" + nodeId + "/";
 
-                    $colorContainer.removeClass("loaded").load(url + "?ajax=true", function() {
+                    $colorContainer.removeClass("loaded");
+                    loadInto($colorContainer, url + "?ajax=true", null, function() {
                         $colorContainer.find("figure[data-name='unnamed_color']").addClass("selected");
                         $colorContainer.trigger("selectionChange.depage");
                     });
@@ -1362,12 +1363,13 @@ var depageCMS = (function() {
         // {{{ loadProjectDetails
         loadProjectDetails: function(url, $detail) {
             if (url) {
-                $.get(url)
-                    .done(function(data) {
-                        $detail.empty().html(data);
+                fetchText(url).then(function(data) {
+                    $detail.empty().html(data);
 
-                        localJS.setupAjaxContent();
-                    });
+                    localJS.setupAjaxContent();
+                }).catch(function() {
+                    // ignore project details load errors
+                });
             }
         },
         // }}}
@@ -1381,7 +1383,8 @@ var depageCMS = (function() {
             if (typeof jstreePages != 'undefined') {
                 jstreePages.destroy();
             }
-            $pageTreeContainer.removeClass("loaded").load(url + "?ajax=true", function() {
+            $pageTreeContainer.removeClass("loaded");
+            loadInto($pageTreeContainer, url + "?ajax=true", null, function() {
                 $pageTreeContainer.addClass("loaded");
                 $tree = $pageTreeContainer.children(".jstree-container");
 
@@ -1413,20 +1416,17 @@ var depageCMS = (function() {
                     .on("ready.jstree", function () {
                         var currentPageId = $pageTreeContainer.attr("data-selected-nodes");
                         if (currentPreviewUrl) {
-                            $.ajax({
-                                async: true,
-                                type: 'POST',
-                                url: baseUrl + "api/" + projectName + "/project/pageId/",
-                                data: { url: currentPreviewUrl },
-                                success: function(data) {
-                                    var node = jstreePages.get_node(data.pageId);
-                                    if (node) {
-                                        jstreePages.activate_node(node);
-                                        jstreePages.get_node(node, true)[0].scrollIntoView();
-                                    } else {
-                                        jstreePages.activate_node($tree.find("ul:first li:first")[0]);
-                                    }
+                            apiPost(baseUrl + "api/" + projectName + "/project/pageId/", { url: currentPreviewUrl }).then(function(data) {
+                                var node = jstreePages.get_node(data.pageId);
+                                if (node) {
+                                    jstreePages.activate_node(node);
+                                    jstreePages.get_node(node, true)[0].scrollIntoView();
+                                } else {
+                                    jstreePages.activate_node($tree.find("ul:first li:first")[0]);
                                 }
+                            }).catch(function() {
+                                // fallback to first node
+                                jstreePages.activate_node($tree.find("ul:first li:first")[0]);
                             });
 
                             return;
@@ -1471,7 +1471,8 @@ var depageCMS = (function() {
             if (typeof jstreePagedata != 'undefined') {
                 jstreePagedata.destroy();
             }
-            $pagedataTreeContainer.removeClass("loaded").load(url + "?ajax=true", function() {
+            $pagedataTreeContainer.removeClass("loaded");
+            loadInto($pagedataTreeContainer, url + "?ajax=true", null, function() {
                 $pagedataTreeContainer.addClass("loaded");
                 $tree = $pagedataTreeContainer.children(".jstree-container");
 
@@ -1557,7 +1558,8 @@ var depageCMS = (function() {
 
             $docPropertiesContainer.find("input[type='color']").spectrum("destroy");
 
-            $docPropertiesContainer.removeClass("loaded").empty().load(url + "?ajax=true", function() {
+            $docPropertiesContainer.removeClass("loaded").empty();
+            loadInto($docPropertiesContainer, url + "?ajax=true", null, function() {
                 $docPropertiesContainer.addClass("loaded");
                 var $form = $docPropertiesContainer.find('.depage-form');
                 var docRef = $form.data("docref");
@@ -1699,11 +1701,13 @@ var depageCMS = (function() {
                         // image changed -> update thumbnail
                         var thumbUrl = url + "thumbnail/" + encodeURIComponent($input[0].value) + "/?ajax=true";
 
-                        $.get(thumbUrl, function(data) {
+                        fetchText(thumbUrl).then(function(data) {
                             var $thumbNew = $(data).insertAfter($thumb.eq(0));
                             $thumb.remove();
 
                             $thumb = $thumbNew;
+                        }).catch(function() {
+                            // ignore thumbnail load errors
                         });
                     });
                     $button.on("click", function() {
@@ -1797,7 +1801,8 @@ var depageCMS = (function() {
             var url = baseUrl + "project/" + projectName + "/library/files/" + path + "/";
             var $fileContainer = $(".files .file-list");
 
-            $fileContainer.removeClass("loaded").empty().load(url + "?ajax=true", function() {
+            $fileContainer.removeClass("loaded").empty();
+            loadInto($fileContainer, url + "?ajax=true", null, function() {
                 localJS.setupFileList();
             });
         },
@@ -1828,7 +1833,7 @@ var depageCMS = (function() {
                 $(".layout").addClass("no-live-help");
             }, 10);
 
-            $dialogContent.load(url + "?ajax=true", function() {
+            loadInto($dialogContent, url + "?ajax=true", null, function() {
                 $dialogContainer.on("click", function() {
                     localJS.removeFileChooser();
                 });
@@ -2006,11 +2011,13 @@ var depageCMS = (function() {
                     title: locale.delete,
                     classes: 'default',
                     click: function(e) {
-                        $.post(url, {
+                        postForm(url, {
                             files: files
-                        }, function() {
+                        }).then(function() {
                             $files.parent().remove();
                             $fileContainer.trigger("selectionChange.depage");
+                        }).catch(function() {
+                            // ignore delete errors
                         });
 
                         return true;
@@ -2080,15 +2087,12 @@ var depageCMS = (function() {
                 $thumb.attr("data-center-x", centerX);
                 $thumb.attr("data-center-y", centerY);
 
-                $.ajax({
-                    async: true,
-                    type: 'POST',
-                    url: baseUrl + "api/" + projectName + "/library/set-image-center/",
-                    data: {
-                        fileId: fileId,
-                        centerX: centerX,
-                        centerY: centerY
-                    },
+                apiPost(baseUrl + "api/" + projectName + "/library/set-image-center/", {
+                    fileId: fileId,
+                    centerX: centerX,
+                    centerY: centerY
+                }).catch(function() {
+                    // ignore save errors
                 });
             };
 
@@ -2207,14 +2211,17 @@ var depageCMS = (function() {
             var colorschemeId = $colorContainer.children("ul").attr("data-colorschemeid");
             var url = baseUrl + "project/" + projectName + "/colors/addColor/";
 
-            $.post(url, {
+            postForm(url, {
                 colorType: colorType
-            }, function() {
+            }).then(function() {
                 var url = baseUrl + "project/" + projectName + "/colors/edit/" + colorschemeId + "/";
 
-                $colorContainer.removeClass("loaded").load(url + "?ajax=true", function() {
+                $colorContainer.removeClass("loaded");
+                loadInto($colorContainer, url + "?ajax=true", null, function() {
                     $colorContainer.trigger("selectionChange.depage");
                 });
+            }).catch(function() {
+                // ignore add color errors
             });
         },
         // }}}
@@ -2233,9 +2240,11 @@ var depageCMS = (function() {
         renameColor: function(nodeId, value) {
             var url = baseUrl + "project/" + projectName + "/colors/renameColor/";
 
-            $.post(url, {
+            postForm(url, {
                 id: nodeId,
                 name: value
+            }).catch(function() {
+                // ignore rename errors
             });
         },
         // }}}
@@ -2258,11 +2267,13 @@ var depageCMS = (function() {
                     title: locale.delete,
                     classes: 'default',
                     click: function(e) {
-                        $.post(url, {
+                        postForm(url, {
                             id: colorId
-                        }, function() {
+                        }).then(function() {
                             $colors.parent().remove();
                             $colorContainer.trigger("selectionChange.depage");
+                        }).catch(function() {
+                            // ignore delete errors
                         });
                     }
                 },
@@ -2284,14 +2295,16 @@ var depageCMS = (function() {
         addNewPost: function(projectName) {
             var url = baseUrl + "project/" + projectName + "/add-new-post/";
 
-            $.post(url, {
+            postForm(url, {
                 projectName: projectName
-            }, function(data) {
+            }).then(function(data) {
                 if (!data.pageId) return;
 
                 var url = baseUrl + "project/" + projectName + "/edit/" + data.pageId + "/";
 
                 window.location = url;
+            }).catch(function() {
+                // ignore add post errors
             });
         },
         // }}}
@@ -2347,46 +2360,45 @@ var depageCMS = (function() {
             var url = "overview/";
             var timeout = 5000;
 
-            $.ajax({
-                url: baseUrl + url.trim() + "?ajax=true",
-                success: function(responseText, textStatus, jqXHR) {
-                    if (!responseText) {
+            fetchText(baseUrl + url.trim() + "?ajax=true").then(function(responseText) {
+                if (!responseText) {
+                    return;
+                }
+                var $html = $(responseText);
+                var found = false;
+
+                // get children with ids and replace content
+                $html.filter("[id]").each( function() {
+                    var $el = $(this);
+                    var id = this.id;
+                    var newTimeout = $el.find("*[data-ajax-update-timeout]").data("ajax-update-timeout");
+
+                    if (newTimeout && newTimeout < timeout) {
+                        timeout = newTimeout;
+                    }
+                    var $target = $("#" + id);
+                    if ($target.length > 0) {
+                        $target.empty().append($el.children());
+                        found = true;
+                    }
+                });
+
+                // get script elements, skip the interface bundle itself:
+                // re-appending it would evaluate the module a second time
+                // and bind every handler twice
+                $html.filter("script").each(function() {
+                    var src = this.getAttribute("src") || "";
+
+                    if (/\/interface\.js(\?|$)/.test(src)) {
                         return;
                     }
-                    var $html = $(responseText);
-                    var found = false;
-
-                    // get children with ids and replace content
-                    $html.filter("[id]").each( function() {
-                        var $el = $(this);
-                        var id = this.id;
-                        var newTimeout = $el.find("*[data-ajax-update-timeout]").data("ajax-update-timeout");
-
-                        if (newTimeout && newTimeout < timeout) {
-                            timeout = newTimeout;
-                        }
-                        var $target = $("#" + id);
-                        if ($target.length > 0) {
-                            $target.empty().append($el.children());
-                            found = true;
-                        }
-                    });
-
-                    // get script elements, skip the interface bundle itself:
-                    // re-appending it would evaluate the module a second time
-                    // and bind every handler twice
-                    $html.filter("script").each(function() {
-                        var src = this.getAttribute("src") || "";
-
-                        if (/\/interface\.js(\?|$)/.test(src)) {
-                            return;
-                        }
-                        $body.append(this);
-                    });
-                    if (found) {
-                        setTimeout(localJS.updateAjaxContent, timeout);
-                    }
+                    $body.append(this);
+                });
+                if (found) {
+                    setTimeout(localJS.updateAjaxContent, timeout);
                 }
+            }).catch(function() {
+                // ignore errors for background content refresh
             });
         },
         // }}}
@@ -2501,7 +2513,7 @@ var depageCMS = (function() {
 
                             return;
                         }
-                        $.get(newUrl, function(data) {
+                        fetchText(newUrl).then(function(data) {
                             var loaded = $.parseHTML(data);
                             let forceReload = false;
                             let forceReloadReason = "";
@@ -2555,6 +2567,8 @@ var depageCMS = (function() {
                                 localJS.onPreviewUpdated();
                                 localJS.scrollCurrentDocPropertyIntoView();
                             }
+                        }).catch(function() {
+                            $previewFrame[0].contentWindow.location.reload();
                         });
                     } catch(error) {
                         $previewFrame[0].contentWindow.location.reload();
@@ -2574,7 +2588,7 @@ var depageCMS = (function() {
                 // add preview frame
                 var projectName = url.match(/project\/(.*)\/preview/)[1];
 
-                $.get(baseUrl + "project/" + projectName + "/edit/?ajax=true", function(data) {
+                fetchText(baseUrl + "project/" + projectName + "/edit/?ajax=true").then(function(data) {
                     var $result = $("<div></div>")
                         .html( data )
                         .find("div.preview")
@@ -2596,6 +2610,8 @@ var depageCMS = (function() {
                     } else {
                         $body.triggerHandler("switchLayout", "split");
                     }
+                }).catch(function() {
+                    // ignore edit view load errors
                 });
             }
         },
@@ -2764,23 +2780,19 @@ var depageCMS = (function() {
         // {{{ edit
         edit: function(pName, page) {
             if (jstreePages) {
-                $.ajax({
-                    async: true,
-                    type: 'POST',
-                    url: baseUrl + "api/" + pName + "/project/pageId/",
-                    data: { url: page },
-                    success: function(data, status) {
-                        var node = jstreePages.get_node(data.pageId);
-                        if (node) {
-                            jstreePages.activate_node(node);
-                            jstreePages.get_node(node, true)[0].scrollIntoView();
-                        }
-
-                        $body.triggerHandler("switchLayout", "split");
+                apiPost(baseUrl + "api/" + pName + "/project/pageId/", { url: page }).then(function(data) {
+                    var node = jstreePages.get_node(data.pageId);
+                    if (node) {
+                        jstreePages.activate_node(node);
+                        jstreePages.get_node(node, true)[0].scrollIntoView();
                     }
+
+                    $body.triggerHandler("switchLayout", "split");
+                }).catch(function() {
+                    $body.triggerHandler("switchLayout", "split");
                 });
             } else {
-                $.get(baseUrl + "project/" + pName + "/edit/?ajax=true", function(data) {
+                fetchText(baseUrl + "project/" + pName + "/edit/?ajax=true").then(function(data) {
                     var $result = $("<div></div>")
                         .html( data )
                         .find("div.edit")
@@ -2792,6 +2804,8 @@ var depageCMS = (function() {
                     localJS.setupTrees();
 
                     $body.triggerHandler("switchLayout", "split");
+                }).catch(function() {
+                    // ignore edit view load errors
                 });
             }
             if (typeof window.history != 'undefined') {
@@ -2885,11 +2899,8 @@ var depageCMS = (function() {
                                     title: locale.delete,
                                     classes: 'default',
                                     click: function(e) {
-                                        $.ajax({
-                                            async: true,
-                                            type: 'POST',
-                                            url: baseUrl + "api/-/task/delete/",
-                                            data: { taskId: taskId }
+                                        apiPost(baseUrl + "api/-/task/delete/", { taskId: taskId }).catch(function() {
+                                            // ignore task delete errors
                                         });
 
                                         return true;
@@ -2984,18 +2995,12 @@ var depageCMS = (function() {
         logout: function() {
             var logoutUrl = baseUrl + "logout/";
 
-            $.ajax({
-                type: "GET",
-                url: logoutUrl,
-                cache: false,
-                username: "logout",
-                password: "logout",
-                complete: function(XMLHttpRequest, textStatus) {
-                    window.location = baseUrl;
-                },
-                error: function() {
-                    window.location = logoutUrl;
-                }
+            fetch(logoutUrl, {
+                cache: "no-store"
+            }).finally(function() {
+                window.location = baseUrl;
+            }).catch(function() {
+                window.location = logoutUrl;
             });
         }
         // }}}
