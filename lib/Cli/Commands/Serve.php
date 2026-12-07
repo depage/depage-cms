@@ -137,19 +137,55 @@ class Serve extends Command
      *
      * builds the options that are passed to the process.
      *
+     * the scripts parse the command line themselves, so the arguments that
+     * were not consumed here are handed over unchanged. that includes the
+     * options of the process itself, such as "--watch" of the task runner,
+     * which would otherwise be dropped.
+     *
+     * the arguments are rebuilt rather than taken from the parsed options,
+     * because the base class reads the options it knows about into $this->args
+     * and an option of the process is not one of them.
+     *
      * @return string
      */
     protected function options()
     {
-        $options = [];
+        // the arguments this command was called with. they no longer contain
+        // the options of the installation, the dispatcher has taken those
+        // out, so they are added back: the scripts need them and parse the
+        // command line themselves.
+        $argv = [];
 
-        foreach (["dp-path", "conf-url"] as $name) {
+        foreach (\Depage\Cli\Application::globalOptions() as $name) {
             if (isset($this->args[$name]) && $this->args[$name] !== true) {
-                $options[] = "--" . $name . "=" . $this->args[$name];
+                $argv[] = "--$name";
+                $argv[] = $this->args[$name];
             }
         }
 
-        return implode(" ", array_map([$this, "quote"], $options));
+        // the command name and the name of the process are not passed on
+        $rest = $this->positional;
+        array_shift($rest);
+
+        foreach ($rest as $arg) {
+            $argv[] = $arg;
+        }
+
+        // anything that was read as a named option belongs to the process,
+        // for example "--watch" of the task runner
+        foreach ($this->args as $name => $value) {
+            if (in_array($name, \Depage\Cli\Application::globalOptions(), true)) {
+                continue;
+            }
+
+            $argv[] = $value === true ? "--$name" : "--$name=$value";
+        }
+
+        // the separator has to come first, so that the script reads its own
+        // options and not the ones of this command
+        array_unshift($argv, "--");
+
+        return implode(" ", array_map([$this, "quote"], $argv));
     }
     // }}}
 
