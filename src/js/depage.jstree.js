@@ -15,6 +15,7 @@ import "./locale.js";
 
 import $ from "jquery";
 import { Xmldb } from "./xmldb.js";
+import { copyToClipboard } from "./clipboard.js";
 
 // jstree core, plugins and helpers. The core must be evaluated first,
 // the plugins register themselves on $.jstree when they are loaded.
@@ -350,11 +351,339 @@ import "./jstree/vakata-jstree.js";
 
                         inst.paste(obj);
                     }
-                }
+                },
+                copyXml: {
+                    "label": locale.copyXml,
+                    "separator_before": true,
+                    "_disabled": function (data) {
+                        // only content nodes (sec:*) can be copied as xml
+                        return !base.isContentTree() || inst.getNodeType(inst.get_node(data.reference)).indexOf("sec:") !== 0;
+                    },
+                    "action": function (data) {
+                        var obj = inst.get_node(data.reference);
+
+                        base.copyNodeXml(obj);
+                    }
+                },
+                pasteXml: base.getPasteXmlMenuItem()
             };
 
             return defaultItems;
         };
+        // }}}
+
+        // {{{ getPasteXmlMenuItem
+        /**
+         * Build the "Paste XML" context menu item; used by the node context
+         * menu and by the create menu at the end of the tree
+         *
+         * @return object the context menu item
+         */
+        base.getPasteXmlMenuItem = function() {
+            return {
+                "label": locale.pasteXml,
+                "_disabled": function (data) {
+                    // only content trees, and only where a content node
+                    // (sec:*) may be placed
+                    return !base.isContentTree() || !base.canContainContentNode(jstree.get_node(data.reference));
+                },
+                "action": function (data) {
+                    var obj = jstree.get_node(data.reference);
+
+                    base.pasteNodeXml(obj);
+                }
+            };
+        };
+        // }}}
+
+        // {{{ getRootPasteXmlMenuItem
+        /**
+         * Build the "Paste XML" item for the create menu at the end of the
+         * tree, which pastes into the root node of the document
+         *
+         * @return object the context menu item
+         */
+        base.getRootPasteXmlMenuItem = function() {
+            return {
+                "label": locale.pasteXml,
+                "separator_before": true,
+                "_disabled": function () {
+                    return !base.isContentTree() || !base.canContainContentNode(jstree.get_node(base.$el));
+                },
+                "action": function () {
+                    base.pasteNodeXmlIntoRoot();
+                }
+            };
+        };
+        // }}}
+
+        // {{{ isContentTree
+        /**
+         * Whether the tree shows the content of a page or newsletter
+         * document; the pages, library and colors trees do not.
+         *
+         * @return bool
+         */
+        base.isContentTree = function() {
+            var docName = base.$el.data("docname");
+
+            return docName !== "pages" && docName !== "lib" && docName !== "colors";
+        };
+        // }}}
+
+        // {{{ canContainContentNode
+        /**
+         * Whether a content node (sec:*) may be placed in a node, checked
+         * against the validParents of the tree settings
+         *
+         * @param obj the target node
+         * @return bool
+         */
+        base.canContainContentNode = function(obj) {
+            var targetType = (obj.li_attr && typeof obj.li_attr.rel !== "undefined") ? obj.li_attr.rel : base.$el.attr("rel");
+            var settings;
+            try {
+                settings = JSON.parse(base.$el.attr("data-tree-settings"));
+            } catch (e) {
+                settings = {};
+            }
+
+            var validParents = (settings && settings.validParents) || {};
+            for (var name in validParents) {
+                if (name.indexOf("sec:") !== 0) continue;
+
+                var allowedParents = validParents[name] || [];
+                if (allowedParents.indexOf(targetType) !== -1 || allowedParents.indexOf('*') !== -1) {
+                    return true;
+                }
+            }
+
+            return false;
+        };
+        // }}}
+
+        // {{{ copyNodeXml
+        /**
+         * Copy the xml of a content node to the system clipboard
+         *
+         * @param obj the node to copy
+         */
+        base.copyNodeXml = function(obj) {
+            var nodeId = base.getNodeId(obj);
+
+            if (!nodeId) {
+                return;
+            }
+
+            xmldb.getNodeXml(nodeId, function(data) {
+                if (data.status && data.xml) {
+                    copyToClipboard(data.xml);
+                }
+            });
+        };
+        // }}}
+
+        // {{{ getNodeId
+        /**
+         * Get the xml node id of a tree node. The root node is not part of
+         * the tree model data, so its id is read from the tree element.
+         *
+         * @param obj the node
+         * @return string|bool the xml node id, false if the node has none
+         */
+        base.getNodeId = function(obj) {
+            if (obj && obj.data && obj.data.nodeId) {
+                return obj.data.nodeId;
+            }
+
+            if (!obj || !jstree || obj.id === $.jstree.root) {
+                // the root node (or no node at all)
+                return base.$el.attr("data-node-id") || false;
+            }
+
+            // fall back to the node id stored in the rendered list item
+            return jstree.get_node(obj, true).attr("data-node-id") || false;
+        };
+        // }}}
+
+        // {{{ pasteNodeXmlIntoRoot
+        /**
+         * Paste xml into the root node of the document
+         */
+        base.pasteNodeXmlIntoRoot = function() {
+            base.pasteNodeXml(jstree.get_node(base.$el));
+        };
+        // }}}
+
+        // {{{ pasteNodeXml
+        /**
+         * Paste xml from the system clipboard into a node
+         *
+         * @param obj the node to paste into
+         */
+        base.pasteNodeXml = function(obj) {
+            if (typeof navigator.clipboard !== 'undefined' && typeof navigator.clipboard.readText === 'function') {
+                navigator.clipboard.readText().then(function(text) {
+                    base.pasteNodeXmlText(obj, text);
+                }).catch(function() {
+                    base.askPasteNodeXml(obj);
+                });
+            } else {
+                base.askPasteNodeXml(obj);
+            }
+        };
+        // }}}
+
+        // {{{ askPasteNodeXml
+        /**
+         * Ask for the xml to paste in a dialogue, used as a fallback when
+         * the clipboard cannot be read
+         *
+         * @param obj the node to paste into
+         */
+        base.askPasteNodeXml = function(obj) {
+            var $body = $("body");
+            var $node = jstree.get_node(obj, true);
+            var pos = $node.length ? $node.offset() : { left: 0, top: 0 };
+
+            var $textarea = $('<textarea class="input paste-xml" />').attr("placeholder", "xml");
+
+            $body.depageShyDialogue({
+                ok: {
+                    title: locale.ok,
+                    classes: 'default',
+                    click: function(e) {
+                        base.pasteNodeXmlText(obj, $textarea.val());
+
+                        return true;
+                    }
+                },
+                cancel: {
+                    title: locale.cancel
+                }
+            },{
+                bind_el: false,
+                directionMarker: true,
+                actionActiveTimeout: 1000,
+                title: locale.pasteXml,
+                message: $textarea
+            });
+
+            $body.data("depage.shyDialogue").showDialogue(pos.left + 100, pos.top + 10);
+
+            // keep the dialogue's global enter handler from firing while
+            // the xml is edited in the textarea
+            $textarea.on("keyup", function(e) {
+                e.stopPropagation();
+            });
+
+            $textarea.on("keydown", function(e) {
+                if ((e.ctrlKey || e.metaKey) && e.which == 13) {
+                    $body.find(".depage-shy-dialogue a.button.default").click();
+
+                    return false;
+                }
+            });
+
+            setTimeout(function() {
+                $textarea.focus();
+            }, 150);
+        };
+        // }}}
+
+        // {{{ pasteNodeXmlText
+        /**
+         * Paste xml into a node
+         *
+         * @param obj the node to paste into
+         * @param xml the xml to paste
+         */
+        base.pasteNodeXmlText = function(obj, xml) {
+            var nodeId = base.getNodeId(obj);
+
+            if (!nodeId) {
+                return;
+            }
+
+            // validate on the client side before sending it to the server
+            var error = base.validatePasteXml(obj, xml);
+            if (error) {
+                $.depage.growl(locale.pasteXml, {
+                    message: error,
+                    backend: 'html'
+                });
+
+                return;
+            }
+
+            xmldb.pasteNodeXml(nodeId, xml, function(data) {
+                if (data.status) {
+                    nodeToActivate = data.id;
+                } else {
+                    $.depage.growl(locale.pasteXml, {
+                        message: data.error || locale.pasteXmlFailed,
+                        backend: 'html'
+                    });
+                }
+            });
+        };
+        // }}}
+
+        // {{{ validatePasteXml
+        /**
+         * Check the xml to paste on the client side: it must be well-formed
+         * and its root element must be an allowed child of the target node.
+         * The server validates the xml again.
+         *
+         * @param obj the node to paste into
+         * @param xml the xml to paste
+         * @return string|null the error message, or null if the xml can be
+         *         pasted
+         */
+        base.validatePasteXml = function(obj, xml) {
+            var doc;
+            try {
+                doc = new DOMParser().parseFromString(xml, "text/xml");
+            } catch (e) {
+                return locale.pasteXmlInvalid;
+            }
+
+            var root = doc.documentElement;
+            if (!root || root.nodeName === "parsererror" || doc.getElementsByTagName("parsererror").length > 0) {
+                return locale.pasteXmlInvalid;
+            }
+
+            // the type of the pasted node is the qualified name of its root
+            // element, e.g. "sec:article"
+            var pastedType = root.prefix ? root.prefix + ":" + root.localName : root.localName;
+
+            // only content nodes (sec:*) are pasted, like on the server
+            if (pastedType.indexOf("sec:") !== 0) {
+                return locale.pasteXmlNotAllowed;
+            }
+
+            // the type of the target node, like jstree.nodeTypes getNodeType()
+            var targetType = (obj.li_attr && typeof obj.li_attr.rel !== "undefined") ? obj.li_attr.rel : base.$el.attr("rel");
+
+            var settings;
+            try {
+                settings = JSON.parse(base.$el.attr("data-tree-settings"));
+            } catch (e) {
+                settings = {};
+            }
+
+            // the same check the create menu uses (jstree.nodeTypes
+            // checkTypes): the valid parents of the pasted node type
+            var validParents = (settings && settings.validParents) || {};
+            var allowedParents = validParents[pastedType] || validParents['*'] || [];
+
+            if (allowedParents.indexOf(targetType) === -1 && allowedParents.indexOf('*') === -1) {
+                return locale.pasteXmlNotAllowed;
+            }
+
+            return null;
+        };
+        // }}}
         // }}}
 
         // go!

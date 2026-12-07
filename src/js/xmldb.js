@@ -85,6 +85,21 @@ Xmldb.prototype = {
         }, success);
     },
     // }}}
+    // {{{ getNodeXml()
+    getNodeXml: function(nodeId, success) {
+        this.ajaxCall("getNodeXml", {
+            "id" : nodeId
+        }, success);
+    },
+    // }}}
+    // {{{ pasteNodeXml()
+    pasteNodeXml: function(targetId, xml, success) {
+        this.ajaxCall("pasteNodeXml", {
+            "target_id" : targetId,
+            "xml" : xml
+        }, success);
+    },
+    // }}}
     // {{{ moveNode()
     moveNode: function(nodeId, targetId, position, success) {
         this.ajaxCall("moveNode", {

@@ -487,6 +487,99 @@ class Tree extends Base {
     }
     // }}}
 
+    // {{{ getNodeXml
+    /**
+     * Get the xml of a content node for the clipboard
+     *
+     * @return \json
+     */
+    public function getNodeXml()
+    {
+        $status = false;
+        $xml = "";
+        $id = filter_input(INPUT_POST, 'id', FILTER_SANITIZE_NUMBER_INT);
+
+        // only content nodes (sec:*) are served, they are the only nodes
+        // displayed in the content tree
+        $nodeName = $this->doc->getNodeNameById($id);
+        if ($nodeName !== false && strpos($nodeName, "sec:") === 0) {
+            $subdoc = $this->doc->getSubdocByNodeId($id, false);
+            if ($subdoc instanceof \DOMDocument && $subdoc->documentElement != null) {
+                $xml = $subdoc->saveXML();
+                $status = $xml !== false;
+            }
+        }
+
+        return new \Depage\Json\Json(["status" => $status, "xml" => $xml]);
+    }
+    // }}}
+    // {{{ pasteNodeXml
+    /**
+     * Paste xml from the clipboard into a node
+     *
+     * @return \json
+     */
+    public function pasteNodeXml()
+    {
+        $status = false;
+        $error = "";
+        $id = false;
+        $target_id = filter_input(INPUT_POST, 'target_id', FILTER_SANITIZE_NUMBER_INT);
+        $xml = $_POST['xml'] ?? "";
+
+        if (trim($xml) === "") {
+            $error = _("The xml to paste is empty.");
+
+            return new \Depage\Json\Json(["status" => $status, "error" => $error]);
+        }
+
+        $doc = new \DOMDocument();
+        // LIBXML_NONET: do not load external entities
+        if (!$doc->loadXML($xml, LIBXML_NONET)) {
+            $error = _("The xml to paste is not valid.");
+
+            return new \Depage\Json\Json(["status" => $status, "error" => $error]);
+        }
+
+        $node = $doc->documentElement;
+        if (!$node instanceof \DomElement) {
+            $error = _("The xml to paste has no element node.");
+
+            return new \Depage\Json\Json(["status" => $status, "error" => $error]);
+        }
+
+        // only content nodes (sec:*) are pasted, they are the only nodes
+        // copied from the content tree
+        $nodeName = $node->prefix != '' ? $node->prefix . ':' . $node->localName : $node->localName;
+        if (strpos($nodeName, "sec:") !== 0) {
+            $error = _("The element is not allowed here.");
+
+            return new \Depage\Json\Json(["status" => $status, "error" => $error]);
+        }
+
+        // strip the database attributes, so no stale ids or change markers
+        // are copied with the node
+        $dbNs = new \Depage\XmlDb\XmlNs('db', 'http://cms.depagecms.net/ns/database');
+        foreach (["id", "lastchange", "lastchangeUid", "released"] as $attribute) {
+            \Depage\XmlDb\Document::removeNodeAttr($node, $dbNs, $attribute);
+        }
+
+        // addNode validates the node against the validParents of the
+        // doctype handler and runs the onAddNode hooks
+        $id = $this->doc->addNode($node, $target_id, -1);
+        if ($id === false) {
+            $error = _("The element is not allowed here.");
+
+            return new \Depage\Json\Json(["status" => $status, "error" => $error]);
+        }
+
+        $status = true;
+        $this->recordChange($this->docId, [$target_id]);
+
+        return new \Depage\Json\Json(["status" => $status, "id" => $id]);
+    }
+    // }}}
+
     // {{{ deleteNode
     /**
      * Remove Node

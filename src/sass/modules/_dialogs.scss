@@ -27,6 +27,11 @@
         padding: 6px;
         @include radius(4px);
     }
+    textarea {
+        width: 100%;
+        padding: 6px;
+        @include radius(4px);
+    }
     a.button {
         &:focus,
         &:hover {

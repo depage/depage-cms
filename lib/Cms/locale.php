@@ -27,6 +27,7 @@
             "close" => _("Close"),
             "copy" => _("Copy"),
             "copyUrl" => _("Copy URL to Clipboard"),
+            "copyXml" => _("Copy XML"),
             "create" => _("New"),
             "createNew" => _("Create new:"),
             "createNewAtEnd" => _("Create new element at the end"),
@@ -54,6 +55,10 @@
             "noCurrentTasks" => _("No current tasks."),
             "ok" => _("Ok"),
             "paste" => _("Paste"),
+            "pasteXml" => _("Paste XML"),
+            "pasteXmlFailed" => _("The xml could not be pasted."),
+            "pasteXmlInvalid" => _("The xml to paste is not valid."),
+            "pasteXmlNotAllowed" => _("The element is not allowed here."),
             "projectFilter" => _("Filter Projects"),
             "reload" => _("Reload"),
             "reloadHelp" => _("Reload page preview"),
@@ -74,6 +79,6 @@
 
     $javascript = "window.depageCMSlocale = " . json_encode($locales) . ";";
 
-    file_put_contents(__DIR__ . "/../../../src/js/locale.js", $javascript);
+    file_put_contents(__DIR__ . "/../../src/js/locale.js", $javascript);
 
 // vim:set ft=php sw=4 sts=4 fdm=marker et :

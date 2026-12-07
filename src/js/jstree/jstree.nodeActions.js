@@ -107,8 +107,16 @@
                         $button.on("click", function() {
                             var node = inst.get_node(el);
                             var nodesForSelf = inst.getAvailableNodesFor(node);
+                            var menu = inst.getCreateMenu(inst, nodesForSelf, inst.insertCallback(node, "last"));
+                            var tree = inst.element.data("depage.jstree");
 
-                            $.vakata.context.show($(this), false, inst.getCreateMenu(inst, nodesForSelf, inst.insertCallback(node, "last")));
+                            // allow pasting xml into the root node, which is
+                            // not rendered as a node of its own
+                            if (tree && typeof tree.getRootPasteXmlMenuItem === "function") {
+                                menu._pasteXml = tree.getRootPasteXmlMenuItem();
+                            }
+
+                            $.vakata.context.show($(this), false, menu);
                         });
                     }
                 });
