@@ -28,6 +28,12 @@ v2.8.0                   {#v2-8-0}
 - moved several internal dependencies (auth, router, htmlform, xmldb) to composer installation
 - added monit-compatible websocket endpoint `/monit` (ping/pong and close handshake), which is exempt from the websocket origin policy
 - added command line health check for the monit endpoint (`framework/WebSocket/Monit/Healthcheck.php`)
+- replaced internal log class with Monolog
+- moved internal modules to standalone composer packages (mediainfo, redirector)
+- added command line interface for maintenance tasks (`bin/depage`)
+- enhanced websocket server health check
+- moved graphics UI class into the framework
+- updated and enhanced autoloader for `www/framework`
 - fixed html packager wrapping content twice
 - added custom event when the partial preview is updated
 
@@ -36,13 +42,16 @@ v2.8.0                   {#v2-8-0}
 - enhanced saving of richtext in DocProperties
 - added existing color palette to color input
 - fixed stray enter keys in DocProperties and small display bugs
+- added "Copy XML" and "Paste XML" to document tree context menu
 
 **Development**
+- restructured entire project for composer-based dependency management
 - moved javascript and sass sources from `www/framework/Cms` to `src/`
 - moved javascript and sass build to bun/vite (`make assets`)
 - moved javascript libraries to npm and adapted interface to jQuery 3
 - converted shared javascript libraries to ES modules
 - removed unused comments module and old IE workarounds
+- added PHP-CS-Fixer configuration for consistent code style
 
 v2.7.1 / 24.09.2026      {#v2-7-1}
 -------------------

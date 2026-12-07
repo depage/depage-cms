@@ -28,6 +28,12 @@ v2.8.0                   {#v2-8-0}
 - mehrere interne Abhängigkeiten (Auth, Router, HtmlForm, XmlDb) auf Composer-Installation umgestellt
 - Monit-kompatibler WebSocket-Endpunkt `/monit` hinzugefügt (Ping/Pong- und Close-Handshake), für den die Origin-Policy umgangen wird
 - Health Check für den Monit-Endpunkt über die Kommandozeile hinzugefügt (`framework/WebSocket/Monit/Healthcheck.php`)
+- interne Log-Klasse durch Monolog ersetzt
+- interne Module auf eigenständige Composer-Pakete ausgelagert (mediainfo, redirector)
+- Kommandozeilen-Schnittstelle für Wartungsaufgaben hinzugefügt (`bin/depage`)
+- WebSocket-Server-Healthcheck verbessert
+- Grafik-UI-Klasse in das Framework verschoben
+- Autoloader für `www/framework` aktualisiert und verbessert
 - Fehler behoben, durch den der HTML-Packager Inhalte doppelt umschloss
 - Custom Event hinzugefügt, wenn das Teil-Preview aktualisiert wird
 
@@ -36,13 +42,16 @@ v2.8.0                   {#v2-8-0}
 - Speichern von RichText in DocProperties verbessert
 - bestehende Farbpalette im Farb-Editor hinzugefügt
 - Fehler mit überzähligen Enter-Zeichen in DocProperties und kleine Darstellungsfehler behoben
+- "XML kopieren" und "XML einfügen" zum Kontextmenü des Dokumentenbaums hinzugefügt
 
 **Entwicklung**
+- gesamtes Projekt für Composer-basiertes Dependency-Management umstrukturiert
 - JavaScript- und SASS-Quellen von `www/framework/Cms` nach `src/` verschoben
 - JavaScript- und SASS-Build auf bun/vite umgestellt (`make assets`)
 - JavaScript-Bibliotheken auf npm umgestellt und Interface an jQuery 3 angepasst
 - gemeinsame JavaScript-Bibliotheken in ES-Module umgewandelt
 - unbenutztes Comments-Modul und alte IE-Workarounds entfernt
+- PHP-CS-Fixer-Konfiguration für einheitlichen Code-Stil hinzugefügt
 
 v2.7.1 / 24.09.2026      {#v2-7-1}
 -------------------
