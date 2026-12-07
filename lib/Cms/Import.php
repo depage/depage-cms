@@ -49,7 +49,7 @@ class Import
      **/
     public static function factory($project, $pdo)
     {
-        $classFile = "projects/" . $project->name . "/import/Import.php";
+        $classFile = $project->getProjectPath() . "import/Import.php";
         if (file_exists($classFile)) {
             // import class from project directory
             $class = "\\Depage\\Cms\\Import\\" . ucfirst($project->name);
@@ -66,8 +66,10 @@ class Import
     {
         $this->projectName = $project->name;
 
-        $this->xsltPath = "projects/" . $this->projectName . "/xslt/";
-        $this->xmlPath = "projects/" . $this->projectName . "/xml/";
+        $projectPath = $project->getProjectPath();
+
+        $this->xsltPath = $projectPath . "xslt/";
+        $this->xmlPath = $projectPath . "xml/";
 
         $this->pdo = $pdo;
         $this->project = $project;
@@ -111,7 +113,7 @@ class Import
         $this->extractSettings();
         $this->extractNavigation();
 
-        $classFile = realpath("projects/" . $this->projectName . "/import/Import.php");
+        $classFile = realpath($this->project->getProjectPath() . "import/Import.php");
         if (file_exists($classFile)) {
             $initId = $task->addSubtask("init", "require_once(%s); \$import = %s;", [$classFile, $this]);
         } else {

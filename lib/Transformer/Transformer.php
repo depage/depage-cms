@@ -80,13 +80,19 @@ abstract class Transformer
         // set basic variables
         $this->fl = new \Depage\Cms\FileLibrary($this->project->getPdo(), $this->project);
 
-        $this->xsltPath = "projects/{$this->project->name}/xslt/";
-        $this->xmlPath = "projects/{$this->project->name}/xml/";
-        $this->libPath = "projects/{$this->project->name}/lib/";
+        // the project lives below the docroot (public/projects/) and the
+        // docroot is no longer the working directory of every entry point,
+        // so all paths are taken from the project class instead of being
+        // built relative to the current directory
+        $projectPath = $this->project->getProjectPath();
+
+        $this->xsltPath = $projectPath . "xslt/";
+        $this->xmlPath = $projectPath . "xml/";
+        $this->libPath = $projectPath . "lib/";
         // the addons are loaded with require_once, so the path has to be
         // absolute: the cli entry points do not chdir into the docroot and
         // would not find the addons with a relative path
-        $this->addonsPath = DEPAGE_PATH . "projects/{$this->project->name}/addons/";
+        $this->addonsPath = $projectPath . "addons/";
 
         // get cache instance for templates
         $this->xsltCache = \Depage\Cache\Cache::factory("xslt");
@@ -139,26 +145,91 @@ abstract class Transformer
         }
         if ($schema == "xslt") {
             // load interal stylesheets directly through xslt:// schema
-            $path = DEPAGE_FM_PATH . "/Cms/Xslt/" . substr($url, 6);
+            $path = DEPAGE_FM_PATH . "Cms/Xslt" . substr($url, 6);
 
             $schema = "file";
             $url = "file://" . $path;
         }
         if ($schema == "file") {
-            $path = realpath(substr($url, 7));
+            $path = substr($url, 7);
 
-            // allow symlinked paths outside?
-            /*
-            if (!str_starts_with($path, DEPAGE_FM_PATH)) {
+            // the project directories (public/projects/) are usually symlinks
+            // pointing to a repository outside of the docroot, and their
+            // subdirectories may be symlinked separately as well. a path is
+            // therefore accepted when it is either inside one of the allowed
+            // directories or when it is the resolved form of a file that is
+            // reachable through one of them
+            $realPath = realpath($path) ?: $path;
+            $allowedPaths = [
+                DEPAGE_FM_PATH,
+                DEPAGE_PATH . "cache/",
+                DEPAGE_PATH . "public/",
+            ];
+            if ($this->project) {
+                // the project path carries the lib/ directory with assets that
+                // stylesheets may reference
+                $allowedPaths[] = $this->project->getProjectPath();
+            }
+            if (!empty($this->libPath)) {
+                $allowedPaths[] = $this->libPath;
+            }
+
+            $allowed = false;
+            foreach ($allowedPaths as $allowedPath) {
+                if (str_starts_with($path, rtrim($allowedPath, "/") . "/")) {
+                    $allowed = true;
+                    break;
+                }
+            }
+            // libxml resolves symlinks before asking the loader, so a project
+            // file may arrive as the path in the repository it links to. such
+            // a file is accepted when it lives below a project directory
+            if (!$allowed) {
+                $allowed = $this->isInsideProject($realPath);
+            }
+            if (!$allowed) {
                 throw new \Exception("file $path outside of framework path");
             }
-            */
 
             if (!file_exists($path)) {
                 throw new \Exception("file $path does not exist");
             }
         }
         return $url;
+    }
+    // }}}
+    // {{{ isInsideProject()
+    /**
+     * checks whether a resolved file path belongs to a project
+     *
+     * the project directories are symlinks into a repository outside of the
+     * docroot, and every subdirectory may be a symlink of its own, so the
+     * resolved path is compared against the resolved subdirectories of the
+     * project
+     *
+     * @param string $realPath  resolved path of the requested file
+     *
+     * @return bool
+     **/
+    protected function isInsideProject($realPath)
+    {
+        if (!$this->project) {
+            return false;
+        }
+
+        $projectPath = $this->project->getProjectPath();
+        $realProjectPaths = [realpath($projectPath) ?: $projectPath];
+        foreach (glob($projectPath . "*", GLOB_ONLYDIR) ?: [] as $directory) {
+            $realProjectPaths[] = realpath($directory) ?: $directory;
+        }
+
+        foreach ($realProjectPaths as $realProjectPath) {
+            if (str_starts_with($realPath, rtrim($realProjectPath, "/") . "/")) {
+                return true;
+            }
+        }
+
+        return false;
     }
     // }}}
     // {{{ getXsltProc()
@@ -304,6 +375,11 @@ abstract class Transformer
         $n->setAttribute("href", rawurlencode(realpath(DEPAGE_FM_PATH . "/Cms/Xslt/functions.xsl")));
         $root->appendChild($n);
 
+        // xsl:include and xsl:import are only allowed as the first children
+        // of xsl:stylesheet, libxslt ignores them once a param or variable
+        // has been added, so the project includes have to come before them
+        $this->addXsltIncludes($doc, $files);
+
         // add basic paramaters and variables
         $params = [
             'currentLang' => null,
@@ -369,7 +445,6 @@ abstract class Transformer
             $n->setAttribute("select", $value);
             $root->appendChild($n);
         }
-        $this->addXsltIncludes($doc, $files);
 
         $xpath = new \DOMXPath($doc);
         $comments = $xpath->query("//comment()");
@@ -393,7 +468,7 @@ abstract class Transformer
 
         foreach ($files as $file) {
             $n = $doc->createElementNS("http://www.w3.org/1999/XSL/Transform", "xsl:include");
-            $n->setAttribute("href", rawurlencode(realpath($file)));
+            $n->setAttribute("href", rawurlencode($file));
             $root->appendChild($n);
         }
     }
@@ -416,7 +491,7 @@ abstract class Transformer
             throw new \Exception("page '{$urlPath}' does not exist");
         }
 
-        $this->savePath = "projects/" . $this->project->name . "/cache-" . $this->template . "-" . $this->lang . $this->currentPath;
+        $this->savePath = $this->project->getProjectPath() . "cache-" . $this->template . "-" . $this->lang . $this->currentPath;
 
         $content = $this->transformDoc($pageId, $pagedataId, $lang);
 
@@ -780,18 +855,41 @@ abstract class Transformer
     {
         $xmlnav = $this->getXmlNav();
 
-        if (!$xmlnav->getPageId($urlPath) && $this->routeHtmlThroughPhp) {
-            $urlPath = preg_replace("/\.html$/", ".php", $urlPath);
+        // the navigation urls keep the extension of the page's file_type.
+        // when html pages are routed through php they are requested as .php,
+        // so the lookup falls back to the stored .html url
+        $lookupPaths = [$urlPath];
+        if ($this->routeHtmlThroughPhp) {
+            $lookupPaths[] = preg_replace("/\.php$/", ".html", $urlPath);
+            $lookupPaths[] = preg_replace("/\.html$/", ".php", $urlPath);
         }
-        if (!$xmlnav->getPageId($urlPath) && !empty($this->aliases)) {
-            foreach ($this->aliases as $regex => $repl) {
-                $regex = "/" . str_replace("/", "\/", $regex) . "/";
-                $urlPath = preg_replace($regex, $repl, $urlPath);
+
+        foreach (array_unique($lookupPaths) as $lookupPath) {
+            if ($pageId = $xmlnav->getPageId($lookupPath)) {
+                break;
             }
         }
 
-        if ($pageId = $xmlnav->getPageId($urlPath)) {
+        if (!$pageId && !empty($this->aliases)) {
+            foreach ($this->aliases as $regex => $repl) {
+                $regex = "/" . str_replace("/", "\/", $regex) . "/";
+                $lookupPath = preg_replace($regex, $repl, $urlPath);
+                if ($pageId = $xmlnav->getPageId($lookupPath)) {
+                    break;
+                }
+            }
+        }
+
+        if ($pageId) {
             $docRef = $xmlnav->getPageDataId($pageId);
+
+            // a page whose html is routed through php has to be saved and
+            // served as php, otherwise the php code is printed instead of
+            // executed. the stored url is not rewritten because links and
+            // navigation still point at the .html url
+            if ($this->routeHtmlThroughPhp && $xmlnav->getFileType($pageId) == "html") {
+                $urlPath = preg_replace("/\.html$/", ".php", $urlPath);
+            }
 
             return [$pageId, $docRef, $urlPath];
         }

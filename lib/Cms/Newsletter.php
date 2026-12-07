@@ -45,7 +45,7 @@ class Newsletter
         $this->tableSubscribers = $this->pdo->prefix . "_proj_" . $this->project->name . "_newsletter_subscribers";
         $this->tableSent = $this->pdo->prefix . "_proj_" . $this->project->name . "_newsletter_sent";
 
-        $configFile = "projects/" . $this->project->name . "/xslt/newsletter/config.php";
+        $configFile = $this->project->getProjectPath() . "xslt/newsletter/config.php";
         if (file_exists($configFile)) {
             $this->conf = (object) include($configFile);
         } else {

@@ -260,7 +260,7 @@ class Project extends Base
      **/
     private function import()
     {
-        $importFile = "projects/{$this->project->name}/import/backup_full.xml";
+        $importFile = $this->project->getProjectPath() . "import/backup_full.xml";
 
         if (!file_exists($importFile)) {
             return "";
@@ -277,7 +277,7 @@ class Project extends Base
             // @todo move cleaning back into import task (double pdo connection?)
             $import->cleanDocs();
 
-            //$value = $import->importProject("projects/{$this->project->name}/import/backup_full.xml");
+            //$value = $import->importProject($importFile);
             //return;
 
             $task = $import->addImportTask("Import Project '{$this->project->name}'", $importFile);

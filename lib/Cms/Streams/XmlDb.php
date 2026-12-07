@@ -35,6 +35,10 @@ class XmlDb extends Base
             if ($data->documentElement->nodeName == "proj:pages_struct" && isset($this->transformer)) {
                 // add status attributes for page tree
                 $xmlnav = new \Depage\Cms\XmlNav();
+                // the transformer may route html pages through php, in which
+                // case the requested url (.php) differs from the stored one
+                // (.html) and both have to be taken into account
+                $xmlnav->routeHtmlThroughPhp = $this->transformer->routeHtmlThroughPhp;
                 $xmlnav->setPageXml($data);
 
                 // only add status attributes when transforming main page document

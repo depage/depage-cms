@@ -184,7 +184,7 @@ class XsltFunctions
      */
     public function includeUnparsed($path) {
         $xml = "";
-        $path = "projects/" . $this->transformer->project->name . "/lib" . substr($path, 8);
+        $path = $this->transformer->project->getProjectPath() . "lib" . substr($path, 8);
 
         $xml = "<text>";
         if (file_exists($path)) {

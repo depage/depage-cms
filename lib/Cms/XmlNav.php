@@ -303,6 +303,30 @@ class XmlNav {
         return $this->pagedataIdByPageId[$pageId] ?? false;
     }
     // }}}
+    // {{{ getFileType()
+    /**
+     * @brief getFileType
+     *
+     * returns the file_type of the page node, which is the extension its url
+     * is built from, or an empty string when the node has none
+     *
+     * the value is read from the navigation node instead of through
+     * getPageInfo(), which needs a database connection
+     *
+     * @param int $pageId
+     * @return string
+     **/
+    public function getFileType($pageId)
+    {
+        $docRef = $this->getDocRef($pageId);
+
+        if ($docRef === false || empty($this->nodeByDocRef[$docRef])) {
+            return "";
+        }
+
+        return $this->nodeByDocRef[$docRef]->getAttribute("file_type");
+    }
+    // }}}
     // {{{ getDocRef()
     /**
      * @brief getDocRef
@@ -445,8 +469,22 @@ class XmlNav {
 
         $xpath = new \DOMXpath($xml);
 
+        // the request url may carry the .php extension while the stored url
+        // keeps the extension of the page's file_type, so both variants are
+        // checked before falling back to the alternate extension
+        $urls = [$url];
+        if ($this->routeHtmlThroughPhp) {
+            $urls[] = preg_replace("/\.php$/", ".html", $url);
+        }
+
         $page = null;
-        $pages = $xpath->query("//pg:page[@url='{$url}'] | //pg:redirect[@url='{$url}']");
+        $pages = null;
+        foreach (array_unique($urls) as $lookupUrl) {
+            $pages = $xpath->query("//pg:page[@url='{$lookupUrl}'] | //pg:redirect[@url='{$lookupUrl}']");
+            if ($pages && $pages->length) {
+                break;
+            }
+        }
 
         if ($pages && $pages->length) {
             // a page has activeUrl
