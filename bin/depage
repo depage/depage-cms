@@ -1,0 +1,39 @@
+#!/usr/bin/env php
+<?php
+/**
+ * @file    bin/depage
+ *
+ * command line interface of depage-cms.
+ *
+ * usage:
+ *   depage <command> [options]
+ *   depage <command> --help
+ *
+ * the installation root and the url of the configuration are looked up the
+ * same way the front controller does it. they can be given explicitly with
+ * --dp-path and --conf-url, which is needed when the command is run from
+ * somewhere else than the docroot.
+ *
+ * copyright (c) 2026 Frank Hellenkamp [jonas@depage.net]
+ *
+ * @author    Frank Hellenkamp [jonas@depage.net]
+ */
+
+if (php_sapi_name() != 'cli') {
+    die("this is a command line tool.");
+}
+
+$root = dirname(__DIR__);
+
+require_once($root . "/vendor/autoload.php");
+
+use Depage\Cli\Application;
+
+// the runner defines the paths of the installation, they are needed by the
+// commands. it is loaded by the commands themselves and not here, so that
+// the help works without --dp-path.
+require_once($root . "/lib/Cli/Application.php");
+
+exit((new Application())->run(array_slice($_SERVER['argv'], 1)));
+
+/* vim:set ft=php sw=4 sts=4 fdm=marker et : */

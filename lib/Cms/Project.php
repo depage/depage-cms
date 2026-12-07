@@ -313,21 +313,35 @@ class Project extends \Depage\Entity\Entity
         $this->createProjectDir($projectPath . "xslt/");
         $this->createProjectDir($projectPath . "backups/");
 
-        $this->updateProjectSchema();
+        // a new project is set up from its templates, so the templates are
+        // written as well
+        $this->updateProjectSchema(true);
     }
     // }}}
     // {{{ updateProjectSchema()
     /**
      * @brief updateProjectSchema
      *
+     * updates the database schema of the project.
+     *
+     * $updateXmlTemplates also rewrites the xml templates of the project on
+     * disk, which adds the "pos" and "valid-parents" attributes to the root
+     * element. That is a change to source files and not only to the database,
+     * so it is not done by default: the maintenance commands only migrate the
+     * database unless it is asked for explicitly.
+     *
+     * @param bool $updateXmlTemplates also update the xml templates on disk
+     *
      * @return void
      **/
-    public function updateProjectSchema()
+    public function updateProjectSchema($updateXmlTemplates = false)
     {
         $projectName = $this->name;
 
-        foreach ($this->getXmlTemplates() as $t) {
-            $this->updateXmlTemplate($t);
+        if ($updateXmlTemplates) {
+            foreach ($this->getXmlTemplates() as $t) {
+                $this->updateXmlTemplate($t);
+            }
         }
 
         $xmldb = $this->getXmlDb();
@@ -1535,12 +1549,23 @@ class Project extends \Depage\Entity\Entity
      **/
     public function generateCss()
     {
-        $this->removeGeneratedCss();
-
         $xmlgetter = $this->getXmlGetter();
 
+        // the generated stylesheets are removed before they are written. that
+        // must only happen once the colors document is known to be usable,
+        // otherwise a project without one would end up without stylesheets
+        try {
+            $xml = $xmlgetter->getDocXml("colors");
+        } catch (\Throwable $e) {
+            throw new Exceptions\Project(
+                "the project has no usable 'colors' document."
+            );
+        }
+
+        $this->removeGeneratedCss();
+
         $transformer = \Depage\Transformer\Transformer::factory("pre", $xmlgetter, $this, "css");
-        $xml = $xmlgetter->getDocXml("colors");
+
         $xpath = new \DOMXPath($xml);
         $nodes = $xpath->query("//proj:colorscheme[@name != 'tree_name_color_global']/@name");
         $parameters = [

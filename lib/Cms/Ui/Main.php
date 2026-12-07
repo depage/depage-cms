@@ -382,33 +382,21 @@ class Main extends Base {
      **/
     public function setup()
     {
-        // add/update schema for authentication
-        \Depage\Auth\Auth::updateSchema($this->pdo);
-
-        \Depage\Tasks\Task::updateSchema($this->pdo);
-        \Depage\Cms\Project::updateSchema($this->pdo);
-        \Depage\Notifications\Notification::updateSchema($this->pdo);
-        \Depage\Search\Indexer::updateSchema($this->pdo);
-
         $this->authUser = $this->auth->enforce();
         if (!$this->authUser || !$this->authUser->canEditAllProjects()) {
             throw new \Depage\Auth\PermissionDeniedException("You are not allowed to update all projects.");
         }
 
-        $projects = \Depage\Cms\Project::loadAll($this->pdo, $this->xmldbCache);
+        $projects = \Depage\Cms\Setup::updateAll(
+            $this->pdo,
+            $this->xmldbCache,
+            null,
+            // the ui runs after a code update, where the templates of the
+            // projects may have changed as well
+            true
+        );
 
-        foreach ($projects as $project) {
-            $project->updateProjectSchema();
-
-            //$generator = new \Depage\Cms\Tasks\UpdateProjectGenerator($this->pdo, $project, $this->authUser->id);
-            //$task = $generator->createUpdater("updating projects");
-        }
-
-        if ($task) {
-            $task->begin();
-        }
-
-        return "updated scheduled";
+        return sprintf("updated %d projects", count($projects));
     }
     // }}}
     // {{{ info()

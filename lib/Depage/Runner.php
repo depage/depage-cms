@@ -88,6 +88,13 @@ class Runner {
             $this->conf->readConfig($this->configFile);
         }
 
+        // the environment wins over the configuration file, so that the
+        // installation can be pointed at another database without editing
+        // the configuration: the same variables are used by the test suites
+        // of the packages. it is applied to the configuration and not only
+        // to the options, because the cli entry points read $dp->conf.
+        $this->applyDbEnvironment();
+
         $this->options = $this->conf->getFromDefaults($this->defaults);
 
         // set default timezone from config
@@ -100,6 +107,53 @@ class Runner {
             $logOptions = $this->options->log->toArray();
         }
         $this->log = \Depage\Log\LogFactory::factory($logOptions, "depage");
+    }
+    // }}}
+    // {{{ applyDbEnvironment()
+    /**
+     * @brief applyDbEnvironment
+     *
+     * lets the environment override the database settings of the
+     * configuration file.
+     *
+     * the configuration file holds the credentials of the installation, and
+     * it is the file that is edited by hand. overwriting it to run a command
+     * against another database is error prone, so the variables are applied
+     * after the file has been read. DB_DSN, DB_USER and DB_PASSWD are the
+     * names the test suites of the packages already use.
+     *
+     * @return void
+     **/
+    protected function applyDbEnvironment()
+    {
+        $mapping = [
+            "DB_DSN" => "dsn",
+            "DB_USER" => "user",
+            "DB_PASSWD" => "password",
+            "DB_PASSWORD" => "password",
+            "DB_PREFIX" => "prefix",
+        ];
+
+        foreach ($mapping as $env => $option) {
+            $value = getenv($env);
+
+            if ($value === false || $value === "") {
+                continue;
+            }
+
+            $overrides[$option] = $value;
+        }
+
+        if (empty($overrides)) {
+            return;
+        }
+
+        // config objects are read only, the values are applied by merging
+        // them into the configuration
+        $db = $this->conf->db;
+        $values = $db instanceof \Depage\Config\Config ? $db->toArray() : [];
+
+        $this->conf->setConfig(["db" => array_merge($values, $overrides)]);
     }
     // }}}
     // {{{ destructor
@@ -219,7 +273,10 @@ class Runner {
                     echo("--dp-path        path to the root directory of the current depage installation\n");
                     echo("--conf-url       url which is used to select current configuration\n");
                     echo("                 if you don't set one the default configuration will be used\n");
-                    die();
+                    // this only runs for the command line interface. the help
+                    // that was asked for is not an error, but a command that
+                    // cannot determine the installation has failed
+                    exit($errorMsg != "" ? 1 : 0);
                 }
 
                 define("DEPAGE_CLI_URL", $options['conf-url']) ;

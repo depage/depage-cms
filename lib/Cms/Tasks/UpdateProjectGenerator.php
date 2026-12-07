@@ -155,7 +155,9 @@ class UpdateProjectGenerator
      **/
     public function updateProjectSchema()
     {
-        $this->project->updateProjectSchema();
+        // the updater is run after a code update, where the xml templates of
+        // the project may have changed as well
+        $this->project->updateProjectSchema(true);
     }
     // }}}
     // {{{ syncFileLibrary()

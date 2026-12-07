@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "f7a9b72baed12a24d99ea71c3130316c",
+    "content-hash": "afec826871acdb9fd92ff38325cac89f",
     "packages": [
         {
             "name": "chrome-php/wrench",
@@ -66,8 +66,7 @@
                 "issues": "https://github.com/chrome-php/wrench/issues",
                 "source": "https://github.com/chrome-php/wrench/tree/v1.10.0"
             },
-            "time": "2026-12-01T20:58:49+00:00",
-            "published-time": "2026-12-01T20:59:16+00:00"
+            "time": "2026-12-01T20:58:49+00:00"
         },
         {
             "name": "composer/ca-bundle",
@@ -139,8 +138,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-10-29T14:10:42+00:00",
-            "published-time": "2026-10-29T14:45:12+00:00"
+            "time": "2026-10-29T14:10:42+00:00"
         },
         {
             "name": "depage/auth",
@@ -204,8 +202,7 @@
                 "issues": "https://github.com/depage/depage-auth/issues",
                 "source": "https://github.com/depage/depage-auth"
             },
-            "time": "2014-10-16T00:00:00+00:00",
-            "published-time": "2026-12-05T23:16:28+00:00"
+            "time": "2014-10-16T00:00:00+00:00"
         },
         {
             "name": "depage/cache",
@@ -262,8 +259,7 @@
                 "issues": "https://github.com/depage/depage-cache/issues",
                 "source": "https://github.com/depage/depage-cache"
             },
-            "time": "2013-10-23T00:00:00+00:00",
-            "published-time": "2026-12-05T23:16:40+00:00"
+            "time": "2013-10-23T00:00:00+00:00"
         },
         {
             "name": "depage/config",
@@ -319,8 +315,7 @@
                 "issues": "https://github.com/depage/depage-config/issues",
                 "source": "https://github.com/depage/depage-config"
             },
-            "time": "2018-01-11T00:00:00+00:00",
-            "published-time": "2026-12-05T23:16:52+00:00"
+            "time": "2018-01-11T00:00:00+00:00"
         },
         {
             "name": "depage/db",
@@ -381,8 +376,7 @@
                 "issues": "https://github.com/depage/depage-db/issues",
                 "source": "https://github.com/depage/depage-db"
             },
-            "time": "2014-10-16T00:00:00+00:00",
-            "published-time": "2026-12-05T23:15:59+00:00"
+            "time": "2014-10-16T00:00:00+00:00"
         },
         {
             "name": "depage/entity",
@@ -438,8 +432,7 @@
                 "issues": "https://github.com/depage/depage-entity/issues",
                 "source": "https://github.com/depage/depage-entity"
             },
-            "time": "2014-10-16T00:00:00+00:00",
-            "published-time": "2026-12-05T23:17:14+00:00"
+            "time": "2014-10-16T00:00:00+00:00"
         },
         {
             "name": "depage/formatters",
@@ -491,8 +484,7 @@
                 "issues": "https://github.com/depage/depage-formatters/issues",
                 "source": "https://github.com/depage/depage-formatters"
             },
-            "time": "2016-04-08T00:00:00+00:00",
-            "published-time": "2026-12-05T23:16:09+00:00"
+            "time": "2016-04-08T00:00:00+00:00"
         },
         {
             "name": "depage/fs",
@@ -552,8 +544,7 @@
                 "issues": "https://github.com/depage/depage-fs/issues",
                 "source": "https://github.com/depage/depage-fs"
             },
-            "time": "2014-10-16T00:00:00+00:00",
-            "published-time": "2026-12-05T23:20:36+00:00"
+            "time": "2014-10-16T00:00:00+00:00"
         },
         {
             "name": "depage/graphics",
@@ -623,8 +614,7 @@
                 "issues": "https://github.com/depage/depage-graphics/issues",
                 "source": "https://github.com/depage/depage-graphics"
             },
-            "time": "2014-10-16T00:00:00+00:00",
-            "published-time": "2026-12-05T23:21:34+00:00"
+            "time": "2014-10-16T00:00:00+00:00"
         },
         {
             "name": "depage/html",
@@ -685,8 +675,7 @@
                 "issues": "https://github.com/depage/depage-html/issues",
                 "source": "https://github.com/depage/depage-html"
             },
-            "time": "2017-02-21T00:00:00+00:00",
-            "published-time": "2026-12-05T23:20:24+00:00"
+            "time": "2017-02-21T00:00:00+00:00"
         },
         {
             "name": "depage/htmlform",
@@ -757,8 +746,7 @@
                 "issues": "https://github.com/depage/depage-forms/issues",
                 "source": "https://github.com/depage/depage-forms"
             },
-            "time": "2018-01-20T00:00:00+00:00",
-            "published-time": "2026-12-05T23:17:39+00:00"
+            "time": "2018-01-20T00:00:00+00:00"
         },
         {
             "name": "depage/http",
@@ -819,8 +807,7 @@
                 "issues": "https://github.com/depage/depage-http/issues",
                 "source": "https://github.com/depage/depage-http"
             },
-            "time": "2015-06-03T00:00:00+00:00",
-            "published-time": "2026-12-05T23:20:38+00:00"
+            "time": "2015-06-03T00:00:00+00:00"
         },
         {
             "name": "depage/intl",
@@ -875,8 +862,7 @@
                 "issues": "https://github.com/depage/depage-intl/issues",
                 "source": "https://github.com/depage/depage-intl"
             },
-            "time": "2019-05-09T00:00:00+00:00",
-            "published-time": "2026-12-05T23:20:48+00:00"
+            "time": "2019-05-09T00:00:00+00:00"
         },
         {
             "name": "depage/mail",
@@ -936,8 +922,7 @@
                 "issues": "https://github.com/depage/depage-mail/issues",
                 "source": "https://github.com/depage/depage-mail"
             },
-            "time": "2014-10-16T00:00:00+00:00",
-            "published-time": "2026-12-05T23:20:57+00:00"
+            "time": "2014-10-16T00:00:00+00:00"
         },
         {
             "name": "depage/mediainfo",
@@ -1001,8 +986,7 @@
                 "issues": "https://github.com/depage/depage-mediainfo/issues",
                 "source": "https://github.com/depage/depage-mediainfo"
             },
-            "time": "2026-12-06T00:00:00+00:00",
-            "published-time": "2026-12-06T21:15:03+00:00"
+            "time": "2026-12-06T00:00:00+00:00"
         },
         {
             "name": "depage/notifications",
@@ -1065,8 +1049,7 @@
                 "issues": "https://github.com/depage/depage-notifications/issues",
                 "source": "https://github.com/depage/depage-notifications"
             },
-            "time": "2017-03-20T00:00:00+00:00",
-            "published-time": "2026-12-05T23:21:15+00:00"
+            "time": "2017-03-20T00:00:00+00:00"
         },
         {
             "name": "depage/publisher",
@@ -1123,8 +1106,7 @@
                 "issues": "https://github.com/depage/depage-publisher/issues",
                 "source": "https://github.com/depage/depage-publisher"
             },
-            "time": "2026-12-05T23:01:58+00:00",
-            "published-time": "2026-12-05T23:21:46+00:00"
+            "time": "2026-12-05T23:01:58+00:00"
         },
         {
             "name": "depage/redirector",
@@ -1181,8 +1163,7 @@
                 "issues": "https://github.com/depage/depage-redirector/issues",
                 "source": "https://github.com/depage/depage-redirector"
             },
-            "time": "2026-12-06T00:00:00+00:00",
-            "published-time": "2026-12-06T21:14:40+00:00"
+            "time": "2026-12-06T00:00:00+00:00"
         },
         {
             "name": "depage/router",
@@ -1238,8 +1219,7 @@
                 "issues": "https://github.com/depage/depage-router/issues",
                 "source": "https://github.com/depage/depage-router"
             },
-            "time": "2017-04-03T00:00:00+00:00",
-            "published-time": "2026-12-05T23:21:54+00:00"
+            "time": "2017-04-03T00:00:00+00:00"
         },
         {
             "name": "depage/search",
@@ -1297,8 +1277,7 @@
                 "issues": "https://github.com/depage/depage-search/issues",
                 "source": "https://github.com/depage/depage-search"
             },
-            "time": "2016-06-29T00:00:00+00:00",
-            "published-time": "2026-12-05T23:22:08+00:00"
+            "time": "2016-06-29T00:00:00+00:00"
         },
         {
             "name": "depage/session",
@@ -1354,8 +1333,7 @@
                 "issues": "https://github.com/depage/depage-session/issues",
                 "source": "https://github.com/depage/depage-session"
             },
-            "time": "2014-10-16T00:00:00+00:00",
-            "published-time": "2026-12-05T23:38:55+00:00"
+            "time": "2014-10-16T00:00:00+00:00"
         },
         {
             "name": "depage/tasks",
@@ -1420,8 +1398,7 @@
                 "issues": "https://github.com/depage/depage-tasks/issues",
                 "source": "https://github.com/depage/depage-tasks"
             },
-            "time": "2017-09-18T00:00:00+00:00",
-            "published-time": "2026-12-05T23:22:28+00:00"
+            "time": "2017-09-18T00:00:00+00:00"
         },
         {
             "name": "depage/xml",
@@ -1475,8 +1452,7 @@
                 "issues": "https://github.com/depage/depage-xml/issues",
                 "source": "https://github.com/depage/depage-xml"
             },
-            "time": "2014-12-25T00:00:00+00:00",
-            "published-time": "2026-12-05T23:22:47+00:00"
+            "time": "2014-12-25T00:00:00+00:00"
         },
         {
             "name": "depage/xmldb",
@@ -1537,8 +1513,7 @@
                 "issues": "https://github.com/depage/depage-xmldb/issues",
                 "source": "https://github.com/depage/depage-xmldb"
             },
-            "time": "2014-11-26T00:00:00+00:00",
-            "published-time": "2026-12-05T23:23:03+00:00"
+            "time": "2014-11-26T00:00:00+00:00"
         },
         {
             "name": "monolog/monolog",
@@ -1643,8 +1618,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-16T10:43:05+00:00",
-            "published-time": "2026-11-16T10:45:37+00:00"
+            "time": "2026-11-16T10:43:05+00:00"
         },
         {
             "name": "psr/log",
@@ -1694,8 +1668,7 @@
             "support": {
                 "source": "https://github.com/php-fig/log/tree/3.0.2"
             },
-            "time": "2024-09-11T13:17:53+00:00",
-            "published-time": "2024-09-11T13:21:14+00:00"
+            "time": "2024-09-11T13:17:53+00:00"
         },
         {
             "name": "symfony/polyfill-php80",
@@ -1779,8 +1752,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-09-25T15:50:05+00:00",
-            "published-time": "2026-09-30T10:23:35+00:00"
+            "time": "2026-09-25T15:50:05+00:00"
         },
         {
             "name": "symfony/polyfill-php84",
@@ -1860,8 +1832,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-09-23T22:01:09+00:00",
-            "published-time": "2026-09-30T10:23:33+00:00"
+            "time": "2026-09-23T22:01:09+00:00"
         },
         {
             "name": "ua-parser/uap-php",
@@ -1924,8 +1895,7 @@
                 "issues": "https://github.com/ua-parser/uap-php/issues",
                 "source": "https://github.com/ua-parser/uap-php/tree/v3.10.0"
             },
-            "time": "2025-07-17T15:43:24+00:00",
-            "published-time": "2025-07-17T15:44:46+00:00"
+            "time": "2025-07-17T15:43:24+00:00"
         }
     ],
     "packages-dev": [],
@@ -1960,5 +1930,5 @@
     "prefer-lowest": false,
     "platform": {},
     "platform-dev": {},
-    "plugin-api-version": "2.11.0"
+    "plugin-api-version": "2.6.0"
 }
