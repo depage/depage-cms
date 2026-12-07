@@ -199,15 +199,27 @@ Xmldb.prototype = {
 
     // {{{ ajaxCall()
     ajaxCall: function(operation, data, callback) {
+        var url = this.postUrl + '/' +  operation + '/';
+
         $.ajax({
             async: true,
             type: 'POST',
-            url: this.postUrl + '/' +  operation + '/',
+            url: url,
             data: data,
             dataType: 'json',
-            error: function(e) {
-                console.log("error");
-                console.log(e);
+            error: function(xhr, status, errorThrown) {
+                // log the pieces that actually help debugging: a parsererror
+                // only tells that the response was not valid json, the
+                // response text shows what the server sent instead
+                console.warn("xmldb: " + operation + " failed", {
+                    status: xhr.status,
+                    statusText: xhr.statusText,
+                    error: errorThrown,
+                    responseText: xhr.responseText,
+                    responseURL: xhr.responseURL,
+                    url: url,
+                    data: data,
+                });
             },
             success: callback
         });

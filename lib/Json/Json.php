@@ -48,6 +48,16 @@ class Json
             echo($e);
         }
 
+        // json_encode returns false for invalid utf-8 or non-finite numbers;
+        // an empty response would only surface as an opaque parse error in
+        // the browser, so send a valid error document instead
+        if ($json === false) {
+            $json = json_encode([
+                "status" => false,
+                "error" => "could not encode json: " . json_last_error_msg(),
+            ]);
+        }
+
         return $json;
     }
     // }}}

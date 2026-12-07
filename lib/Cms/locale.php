@@ -59,6 +59,7 @@
             "pasteXmlFailed" => _("The xml could not be pasted."),
             "pasteXmlInvalid" => _("The xml to paste is not valid."),
             "pasteXmlNotAllowed" => _("The element is not allowed here."),
+            "pasteXmlUseShortcut" => _("The browser does not allow reading the clipboard. Select the element and press Ctrl+V (Cmd+V on Mac) to paste instead."),
             "projectFilter" => _("Filter Projects"),
             "reload" => _("Reload"),
             "reloadHelp" => _("Reload page preview"),

@@ -110,10 +110,11 @@
                             var menu = inst.getCreateMenu(inst, nodesForSelf, inst.insertCallback(node, "last"));
                             var tree = inst.element.data("depage.jstree");
 
-                            // allow pasting xml into the root node, which is
-                            // not rendered as a node of its own
-                            if (tree && typeof tree.getRootPasteXmlMenuItem === "function") {
-                                menu._pasteXml = tree.getRootPasteXmlMenuItem();
+                            // allow pasting into the root node, which is not
+                            // rendered as a node of its own; only the content
+                            // trees offer that
+                            if (tree && typeof tree.getRootPasteXmlMenuItem === "function" && tree.isContentTree()) {
+                                menu._paste = tree.getRootPasteXmlMenuItem();
                             }
 
                             $.vakata.context.show($(this), false, menu);

@@ -64,6 +64,26 @@ class Tree extends Base {
             throw new \Depage\Cms\Exceptions\Project("not allowed");
         }
         $this->deltaUpdates = new \Depage\WebSocket\JsTree\DeltaUpdates($this->prefix, $this->pdo, $this->xmldb, $this->docId, $this->project);
+
+        // a fatal error is not caught by the error or exception handler of
+        // the runner and would leave the browser with an empty response,
+        // which only shows up as an opaque "parsererror"; send a json error
+        // instead so the client can report it
+        register_shutdown_function(function() {
+            $error = error_get_last();
+            if ($error === null || !in_array($error['type'], [E_ERROR, E_PARSE, E_CORE_ERROR, E_COMPILE_ERROR])) {
+                return;
+            }
+            if (headers_sent()) {
+                return;
+            }
+
+            header("Content-type: application/json; charset=UTF-8");
+            echo(json_encode([
+                "status" => false,
+                "error" => $error['message'] . " in " . $error['file'] . " on line " . $error['line'],
+            ]));
+        });
     }
     // }}}
 
@@ -230,11 +250,24 @@ class Tree extends Base {
     protected function parseDataNodes($str)
     {
         $dataNodes = [];
-        if (is_null($str)) {
+        if (is_null($str) || $str === "") {
+            return ['dataNodes' => $dataNodes];
+        }
+
+        // the value is posted as a single string, but a malformed request
+        // can send it as an array; normalize it instead of letting trim()
+        // fail with a type error
+        if (is_array($str)) {
+            $str = implode("", array_filter($str, "is_string"));
+        }
+        if (!is_string($str)) {
             return ['dataNodes' => $dataNodes];
         }
 
         $str = trim($str, " \r\n\t");
+        if ($str === "") {
+            return ['dataNodes' => $dataNodes];
+        }
 
         $doc = new \DOMDocument();
         $parsed = $doc->loadXML("<root xmlns:pg=\"http://cms.depagecms.net/ns/page\" xmlns:sec=\"http://cms.depagecms.net/ns/section\" xmlns:edit=\"http://cms.depagecms.net/ns/edit\">$str</root>");

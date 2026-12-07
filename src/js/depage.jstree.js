@@ -117,6 +117,80 @@ import "./jstree/vakata-jstree.js";
 
             // init the tree
             jstree = base.$el.jstree(base.options).jstree(true);
+
+            // cmd/ctrl-c and cmd/ctrl-v copy and paste the xml of the
+            // selected node while the tree has focus; namespaced per tree, so
+            // several trees do not stack handlers and destroy can remove it
+            var ns = "depagejstree" + (base.el.id || "");
+            $(document).on("keydown." + ns, base.onTreeKeydown);
+            base.$el.on("destroy.jstree", function() {
+                $(document).off("keydown." + ns, base.onTreeKeydown);
+            });
+        };
+        // }}}
+
+        // {{{ onTreeKeydown
+        /**
+         * Handle cmd/ctrl-c and cmd/ctrl-v while the tree has focus
+         *
+         * Only content trees are handled; in the other trees the browser's
+         * own copy and paste keep working as before.
+         *
+         * @param e the keydown event
+         */
+        base.onTreeKeydown = $.proxy(function(e) {
+            if (!base.isContentTree() || !base.hasFocus()) {
+                return;
+            }
+            if (!(e.ctrlKey || e.metaKey) || e.shiftKey || e.altKey) {
+                return;
+            }
+
+            // do not hijack the keys while the user types somewhere
+            var $target = $(e.target);
+            if ($target.is("input, textarea, select") || $target.closest("[contenteditable=true]").length > 0) {
+                return;
+            }
+
+            var key = (e.key || "").toLowerCase();
+            var node = jstree.get_selected(true)[0];
+
+            if (key === "c") {
+                if (!node || jstree.getNodeType(node).indexOf("sec:") !== 0) {
+                    return;
+                }
+
+                e.preventDefault();
+                base.copyNodeXml(node);
+            } else if (key === "v") {
+                if (!node) {
+                    // nothing selected, paste into the root of the document
+                    e.preventDefault();
+                    base.pasteNodeXmlIntoRoot();
+
+                    return;
+                }
+
+                e.preventDefault();
+                base.pasteNodeXml(node);
+            }
+        }, base);
+        // }}}
+
+        // {{{ hasFocus
+        /**
+         * Whether this tree is the one the user is currently working in
+         *
+         * @return bool
+         */
+        base.hasFocus = function() {
+            if (!base.$el || !base.$el.length) {
+                return false;
+            }
+
+            // the focus plugin marks the active tree, and the element has
+            // the browser focus while one of its anchors is active
+            return base.$el.hasClass("jstree-focus") || base.$el.is(":focus");
         };
         // }}}
 
@@ -316,23 +390,25 @@ import "./jstree/vakata-jstree.js";
                         inst.askDelete(obj);
                     }
                 },
-                cut: {
-                    "label": locale.cut,
-                    "separator_before": true,
+                copy: {
+                    "label": locale.copy,
+                    "_disabled": function (data) {
+                        if (!base.isContentTree()) {
+                            return false;
+                        }
+
+                        // in the content tree the xml clipboard is used, it
+                        // only holds content nodes
+                        return inst.getNodeType(inst.get_node(data.reference)).indexOf("sec:") !== 0;
+                    },
                     "action": function (data) {
                         var obj = inst.get_node(data.reference);
 
-                        if (inst.is_selected(obj)) {
-                            inst.cut(inst.get_top_selected());
-                        } else {
-                            inst.cut(obj);
+                        if (base.isContentTree()) {
+                            base.copyNodeXml(obj);
+
+                            return;
                         }
-                    }
-                },
-                copy: {
-                    "label": locale.copy,
-                    "action": function (data) {
-                        var obj = inst.get_node(data.reference);
 
                         if (inst.is_selected(obj)) {
                             inst.copy(inst.get_top_selected());
@@ -344,68 +420,61 @@ import "./jstree/vakata-jstree.js";
                 paste: {
                     "label": locale.paste,
                     "_disabled": function (data) {
+                        if (base.isContentTree()) {
+                            // the xml clipboard can be pasted where a content
+                            // node may be placed; pasting on the meta node
+                            // goes into the root
+                            return !base.canContainContentNode(base.resolvePasteTarget(inst.get_node(data.reference)));
+                        }
+
                         return !$.jstree.reference(data.reference).can_paste();
                     },
                     "action": function (data) {
                         var obj = inst.get_node(data.reference);
 
+                        if (base.isContentTree()) {
+                            base.pasteNodeXml(obj);
+
+                            return;
+                        }
+
                         inst.paste(obj);
                     }
-                },
-                copyXml: {
-                    "label": locale.copyXml,
+                }
+            };
+
+            // cutting goes through the tree's own buffer, which only the
+            // non-content trees still use for pasting
+            if (!base.isContentTree()) {
+                defaultItems.cut = {
+                    "label": locale.cut,
                     "separator_before": true,
-                    "_disabled": function (data) {
-                        // only content nodes (sec:*) can be copied as xml
-                        return !base.isContentTree() || inst.getNodeType(inst.get_node(data.reference)).indexOf("sec:") !== 0;
-                    },
                     "action": function (data) {
                         var obj = inst.get_node(data.reference);
 
-                        base.copyNodeXml(obj);
+                        if (inst.is_selected(obj)) {
+                            inst.cut(inst.get_top_selected());
+                        } else {
+                            inst.cut(obj);
+                        }
                     }
-                },
-                pasteXml: base.getPasteXmlMenuItem()
-            };
+                };
+            }
 
             return defaultItems;
         };
         // }}}
 
-        // {{{ getPasteXmlMenuItem
-        /**
-         * Build the "Paste XML" context menu item; used by the node context
-         * menu and by the create menu at the end of the tree
-         *
-         * @return object the context menu item
-         */
-        base.getPasteXmlMenuItem = function() {
-            return {
-                "label": locale.pasteXml,
-                "_disabled": function (data) {
-                    // only content trees, and only where a content node
-                    // (sec:*) may be placed
-                    return !base.isContentTree() || !base.canContainContentNode(jstree.get_node(data.reference));
-                },
-                "action": function (data) {
-                    var obj = jstree.get_node(data.reference);
-
-                    base.pasteNodeXml(obj);
-                }
-            };
-        };
-        // }}}
-
         // {{{ getRootPasteXmlMenuItem
         /**
-         * Build the "Paste XML" item for the create menu at the end of the
-         * tree, which pastes into the root node of the document
+         * Build the paste item for the create menu at the end of the tree,
+         * which pastes into the root node of the document
          *
          * @return object the context menu item
          */
         base.getRootPasteXmlMenuItem = function() {
             return {
-                "label": locale.pasteXml,
+                "label": locale.paste,
                 "separator_before": true,
                 "_disabled": function () {
                     return !base.isContentTree() || !base.canContainContentNode(jstree.get_node(base.$el));
@@ -517,77 +586,68 @@ import "./jstree/vakata-jstree.js";
 
         // {{{ pasteNodeXml
         /**
-         * Paste xml from the system clipboard into a node
+         * Paste the xml from the system clipboard into a node
+         *
+         * The async clipboard api only returns content that the browser
+         * itself copied, or that the user granted read access to. When the
+         * browser refuses the read (firefox and safari do for content from
+         * other applications) there is no way to ask the user for it in a
+         * non-technical way, so the change is pointed out through the
+         * keyboard shortcut instead.
          *
          * @param obj the node to paste into
          */
         base.pasteNodeXml = function(obj) {
-            if (typeof navigator.clipboard !== 'undefined' && typeof navigator.clipboard.readText === 'function') {
-                navigator.clipboard.readText().then(function(text) {
-                    base.pasteNodeXmlText(obj, text);
-                }).catch(function() {
-                    base.askPasteNodeXml(obj);
-                });
-            } else {
-                base.askPasteNodeXml(obj);
+            if (typeof navigator.clipboard === 'undefined' || typeof navigator.clipboard.readText !== 'function') {
+                base.showPasteNotAvailable();
+
+                return;
             }
+
+            var target = base.resolvePasteTarget(obj);
+
+            navigator.clipboard.readText().then(function(text) {
+                base.pasteNodeXmlText(target, text);
+            }).catch(function() {
+                base.showPasteNotAvailable();
+            });
         };
         // }}}
 
-        // {{{ askPasteNodeXml
+        // {{{ resolvePasteTarget
         /**
-         * Ask for the xml to paste in a dialogue, used as a fallback when
-         * the clipboard cannot be read
+         * Resolve the node a paste goes into. The meta node cannot contain
+         * anything and is selected first when the tree loads, so a paste
+         * that targets it goes into the root of the document instead.
          *
-         * @param obj the node to paste into
+         * @param obj the node the paste was invoked on
+         * @return the node to paste into
          */
-        base.askPasteNodeXml = function(obj) {
-            var $body = $("body");
-            var $node = jstree.get_node(obj, true);
-            var pos = $node.length ? $node.offset() : { left: 0, top: 0 };
+        base.resolvePasteTarget = function(obj) {
+            if (!obj || !jstree) {
+                return obj;
+            }
 
-            var $textarea = $('<textarea class="input paste-xml" />').attr("placeholder", "xml");
+            var node = jstree.get_node(obj);
 
-            $body.depageShyDialogue({
-                ok: {
-                    title: locale.ok,
-                    classes: 'default',
-                    click: function(e) {
-                        base.pasteNodeXmlText(obj, $textarea.val());
+            if (node && node.li_attr && node.li_attr.rel === "pg:meta") {
+                return jstree.get_node(base.$el);
+            }
 
-                        return true;
-                    }
-                },
-                cancel: {
-                    title: locale.cancel
-                }
-            },{
-                bind_el: false,
-                directionMarker: true,
-                actionActiveTimeout: 1000,
-                title: locale.pasteXml,
-                message: $textarea
+            return node || obj;
+        };
+        // }}}
+
+        // {{{ showPasteNotAvailable
+        /**
+         * Tell the user that the clipboard cannot be read by the browser and
+         * that the keyboard shortcut has to be used instead
+         */
+        base.showPasteNotAvailable = function() {
+            $.depage.growl(locale.paste, {
+                message: locale.pasteXmlUseShortcut,
+                backend: "html",
             });
-
-            $body.data("depage.shyDialogue").showDialogue(pos.left + 100, pos.top + 10);
-
-            // keep the dialogue's global enter handler from firing while
-            // the xml is edited in the textarea
-            $textarea.on("keyup", function(e) {
-                e.stopPropagation();
-            });
-
-            $textarea.on("keydown", function(e) {
-                if ((e.ctrlKey || e.metaKey) && e.which == 13) {
-                    $body.find(".depage-shy-dialogue a.button.default").click();
-
-                    return false;
-                }
-            });
-
-            setTimeout(function() {
-                $textarea.focus();
-            }, 150);
         };
         // }}}
 
@@ -608,7 +668,7 @@ import "./jstree/vakata-jstree.js";
             // validate on the client side before sending it to the server
             var error = base.validatePasteXml(obj, xml);
             if (error) {
-                $.depage.growl(locale.pasteXml, {
+                $.depage.growl(locale.paste, {
                     message: error,
                     backend: 'html'
                 });
@@ -620,7 +680,7 @@ import "./jstree/vakata-jstree.js";
                 if (data.status) {
                     nodeToActivate = data.id;
                 } else {
-                    $.depage.growl(locale.pasteXml, {
+                    $.depage.growl(locale.paste, {
                         message: data.error || locale.pasteXmlFailed,
                         backend: 'html'
                     });

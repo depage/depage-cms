@@ -2372,8 +2372,15 @@ var depageCMS = (function() {
                         }
                     });
 
-                    // get script elements
-                    $html.filter("script").each( function() {
+                    // get script elements, skip the interface bundle itself:
+                    // re-appending it would evaluate the module a second time
+                    // and bind every handler twice
+                    $html.filter("script").each(function() {
+                        var src = this.getAttribute("src") || "";
+
+                        if (/\/interface\.js(\?|$)/.test(src)) {
+                            return;
+                        }
                         $body.append(this);
                     });
                     if (found) {
@@ -3011,7 +3018,14 @@ $(document).ready(function() {
     // once: a second run would duplicate all toolbar elements and bind
     // every handler twice
     if (window.__depageCMSInitialized) {
-        console.warn("depage-cms: interface.js was evaluated more than once — skipping duplicate initialization");
+        var scripts = Array.prototype.map.call(
+            document.querySelectorAll('script[src*="interface.js"]'),
+            function(s) { return s.src; }
+        );
+        console.warn(
+            "depage-cms: interface.js was evaluated more than once — skipping duplicate initialization",
+            { module: import.meta.url, scriptTags: scripts }
+        );
 
         return;
     }
