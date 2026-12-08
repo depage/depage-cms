@@ -27,17 +27,6 @@
         ]); ?>>
         </div>
     </div>
-    <div class="colorprops">
-        <header class="info info-color-properties">
-            <h1><?php self::e(_("Color Properties")); ?></h1>
-        </header>
-        <div <?php self::attr([
-            'class' => "color-property scrollable-content",
-            'data-live-help' => _("Change you color here."),
-            'data-live-help-class' => "icon icon-colors",
-        ]); ?>>
-        </div>
-    </div>
 </div>
 <div <?php self::attr([
         'class' => "preview layout layout-right zoom100",

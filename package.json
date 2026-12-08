@@ -12,6 +12,7 @@
     "watch:css": "vite build --config vite.css.config.ts --watch"
   },
   "devDependencies": {
+    "@melloware/coloris": "^0.26.0",
     "@tiptap/core": "^3.32.2",
     "@tiptap/extension-heading": "^3.32.2",
     "@tiptap/extension-link": "^3.32.2",

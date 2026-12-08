@@ -28,6 +28,8 @@ export default defineConfig({
             scss: {
                 loadPaths: [
                     resolve(root, "vendor/depage/htmlform/src/sass"),
+                    // allow @import "@melloware/coloris/dist/coloris.css"
+                    resolve(root, "node_modules"),
                 ],
                 // silence warnings for legacy sass patterns used in the
                 // old stylesheets; migrating @import to @use, lighten/

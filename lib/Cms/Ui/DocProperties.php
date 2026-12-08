@@ -1064,6 +1064,7 @@ class DocProperties extends Base
         $fs = $this->getLangFieldset($node, $this->getLabelForNode($node, _("Color")));
         $fs->addColor("xmledit-$nodeId", [
             'label' => "",
+            'alpha' => true,
             'dataPath' => "//*[@db:id = '$nodeId']/@value",
             'dataAttr' => [
                 'palette' => json_encode($this->project->getColorPalette()),

@@ -12,9 +12,16 @@
                 'data-value' => $node->getAttribute("value"),
             ]); ?>>
                 <span <?php self::attr([
-                    'class' => "preview",
-                    'style' => "background-color: " . $node->getAttribute("value"),
-                ]); ?>></span>
+                    'class' => "color-picker",
+                    'style' => "color: " . $node->getAttribute("value"),
+                ]); ?>>
+                    <input <?php self::attr([
+                        'type' => "text",
+                        'class' => "color-value",
+                        'value' => $node->getAttribute("value"),
+                        'aria-label' => $node->getAttribute("name"),
+                    ]); ?>>
+                </span>
                 <figcaption>
                     <?php self::t($node->getAttribute("name")); ?>
                 </figcaption>

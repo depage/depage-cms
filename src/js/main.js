@@ -11,7 +11,7 @@
  * - shared libraries and depage jquery plugins from src/js/shared
  * - depage.jstree.js, which pulls in locale, xmldb, the jstree core
  *   and its plugins
- * - spectrum and interface.js itself
+ * - interface.js itself
  *
  * Form enhancement (validation, autosave, richtext, selects) comes from
  * the jquery-free "@depage/htmlform" module, imported by interface.js.
@@ -35,7 +35,6 @@ import "./shared/depage-jquery-plugins/depage-uploader.js";
 
 // {{{ cms interface
 import "./depage.jstree.js";
-import "./spectrum.js";
 
 import "./interface.js";
 // }}}

@@ -1,5 +1,9 @@
 @charset "utf-8";
 
+// color picker (Coloris) — compiled into interface.css so the template's
+// single stylesheet link covers it
+@import "@melloware/coloris/dist/coloris.css";
+
 @import "modules/_settings";
 
 @import "depage-sass-mixins/_base";
@@ -207,7 +211,6 @@ select,
 @import "modules/_trees.scss";
 @import "modules/_docProperties.scss";
 @import "modules/_fileLibrary.scss";
-@import "modules/_spectrum.scss";
 @import "modules/_colorSchemes.scss";
 @import "modules/_tables.scss";
 

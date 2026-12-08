@@ -1,21 +1,73 @@
+// {{{ coloris swatch
+// Coloris paints its colour swatch through the ::after pseudo element of the
+// .clr-field button using `background-color: currentColor`. The swatch colour
+// is carried on the .clr-field wrapper (set inline from the input value).
+// The depage-forms stylesheet sets `color: #000` on all inputs/buttons inside
+// a .depage-form with the same specificity but later in the cascade, which
+// would turn every swatch black. Keep the button inheriting the wrapper colour.
+.depage-form .clr-field button,
+.depage-form .clr-field input {
+    color: inherit;
+}
+// }}}
+
 // {{{ div.color
 figure.thumb.color {
     width: 100%;
     height: $thumbSizeSmall * 0.5;
+    padding: 3px 6px;
 
-    .preview {
+    .color-picker {
         display: block;
+        position: relative;
+        float: left;
         width: $thumbSizeSmall * 0.5 - 8px;
         height: $thumbSizeSmall * 0.5 - 8px;
-        @include radius(4px);
-        float: left;
         margin-right: 10px;
+
+        // Coloris wraps the input in .clr-field and paints its preview button
+        // from the current `color`. The input stays the click target (it opens
+        // the picker), the button is a decorative overlay.
+        .clr-field {
+            display: block;
+            width: 100%;
+            height: 100%;
+            @include radius(4px);
+
+            input {
+                width: 100%;
+                height: 100%;
+                padding: 0;
+                border: 0;
+                color: transparent;
+                cursor: pointer;
+                @include radius(4px);
+            }
+            button {
+                width: 100%;
+                height: 100%;
+                @include radius(4px);
+            }
+            button:after {
+                @include radius(4px);
+            }
+        }
     }
     figcaption {
         text-align: left;
         line-height: $thumbSizeSmall * 0.5 - 8px;
         margin: 0;
         font-size: $fSizeM;
+        cursor: text;
+
+        &.editing {
+            cursor: auto;
+
+            input {
+                width: 100%;
+                box-sizing: border-box;
+            }
+        }
     }
 }
 // }}}
@@ -23,33 +75,17 @@ figure.thumb.color {
 // {{{ .colorschemes
 .colorschemes {
     .trees,
-    .colorscheme,
-    .colorprops {
+    .colorscheme {
         @extend %scrollY;
     }
     .trees {
         width: $treeWidth;
         max-width: 100%;
     }
-    .colorscheme,
-    .colorprops {
+    .colorscheme {
         display: flex;
         flex-direction: column;
         flex: 1 1 auto;
-    }
-    .colorscheme.color-selected {
-        bottom: 50%;
-    }
-    .colorprops {
-        display: none;
-    }
-    .colorscheme.color-selected + .colorprops {
-        display: block;
-        top: auto;
-        height: 50%;
-        bottom: 0;
-        border-top: 1px solid $borderColor;
-        background: $backgroundLighterColor;
     }
 }
 // }}}
@@ -68,46 +104,6 @@ figure.thumb.color {
                 }
             }
         }
-    }
-}
-// }}}
-// {{{ .colorschemes .color-property
-.colorschemes .color-property {
-    padding: 15px;
-
-    .sp-cf {
-        max-width: $treeWidth;
-    }
-    @media screen and (min-width: 1340px) {
-        .sp-picker-container {
-            padding-bottom: 100px;
-        }
-        .sp-cf {
-            vertical-align: top;
-            max-width: $treeWidth - 30px;
-            margin-right: 15px;
-            display: inline-block;
-        }
-        .sp-initial {
-            float: none;
-        }
-    }
-    .sp-initial {
-        margin-top: 10px;
-
-        @media screen and (max-width: 1340px) {
-            display: none;
-        }
-    }
-    .sp-palette,
-    .sp-palette-row {
-        max-width: 100% !important;
-    }
-    .sp-container.sp-buttons-disabled .sp-button-container {
-        display: none !important;
-    }
-    .sp-container.sp-palette-buttons-disabled .sp-palette-button-container {
-        display: none !important;
     }
 }
 // }}}

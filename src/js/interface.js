@@ -13,6 +13,89 @@ import { fetchText, fetchJson, postForm, apiPost, loadInto } from "./fetch-helpe
 // jquery-free form enhancement (validation, autosave, richtext, selects)
 import DepageForm, { setup, setupForm } from "@depage/htmlform";
 
+// color picker (replaces the old bundled spectrum/tinycolor); the coloris
+// stylesheet is compiled into interface.css via src/sass/interface.scss
+import Coloris from "@melloware/coloris";
+
+// build the picker dialog once; Coloris() itself only binds fields
+Coloris.init();
+
+// bind Coloris to a single input element with per-field options. Coloris
+// keeps its theme/format/alpha/swatches as globals, so instead of calling
+// Coloris({el: ...}) for every field (which would let the last bound field
+// win for all of them), we register a virtual instance keyed on a unique
+// selector. The instance is applied when the picker opens for that field.
+var colorisFieldCounter = 0;
+var colorisInstances = [];
+var pruneColorisInstances = function() {
+    var keep = [];
+    colorisInstances.forEach(function(entry) {
+        if (entry.element.isConnected) {
+            keep.push(entry);
+        } else {
+            Coloris.removeInstance(entry.selector);
+        }
+    });
+    colorisInstances = keep;
+};
+var bindColorPicker = function(field, options) {
+    pruneColorisInstances();
+
+    var instanceOptions = {
+        alpha: options.alpha === true,
+        swatches: Array.isArray(options.swatches) ? options.swatches : [],
+    };
+
+    // drop a stale instance if this element was bound before
+    if (field.dataset.colorisId) {
+        var stale = "[data-coloris-id='" + field.dataset.colorisId + "']";
+        Coloris.removeInstance(stale);
+        colorisInstances = colorisInstances.filter(function(entry) {
+            return entry.selector !== stale;
+        });
+    }
+
+    colorisFieldCounter++;
+    var selector = "[data-coloris-id='clr-" + colorisFieldCounter + "']";
+    field.setAttribute("data-coloris-id", "clr-" + colorisFieldCounter);
+    Coloris.setInstance(selector, instanceOptions);
+    colorisInstances.push({
+        element: field,
+        selector: selector,
+    });
+
+    Coloris({
+        el: field,
+        theme: "polaroid",
+        format: "hex",
+    });
+
+    // Coloris paints the swatch from the current `color` of the .clr-field
+    // wrapper (set from the input value at wrap time). Sync it explicitly so
+    // the swatch always reflects the stored value, even if the value was
+    // (re)assigned after wrapping or lacked a leading "#".
+    var syncSwatch = function() {
+        var wrapper = field.closest(".clr-field");
+        if (!wrapper) return;
+
+        var value = field.value.trim();
+        if (value !== "" && value[0] !== "#") {
+            value = "#" + value;
+        }
+        wrapper.style.color = value;
+    };
+    // Coloris() wraps the field asynchronously via DOMReady; retry after the
+    // wrapping has happened as well as synchronously (when the document is
+    // already loaded, e.g. for content fetched over ajax).
+    syncSwatch();
+    Coloris.ready(syncSwatch);
+    if (window.requestAnimationFrame) {
+        window.requestAnimationFrame(syncSwatch);
+    }
+    field.addEventListener("input", syncSwatch);
+    field.addEventListener("change", syncSwatch);
+};
+
 // use TipTap (ProseMirror) as the richtext backend: schema-driven with
 // native table editing support. Set to "squire" to switch back to the
 // previous editor — both backends stay available.
@@ -1107,7 +1190,6 @@ var depageCMS = (function() {
         setupColorSchemes: function() {
             var $colorTreeContainer = $(".tree.colors .jstree-container");
             var $colorContainer = $(".colorscheme .color-list");
-            var $colorProps = $(".color-property");
 
             var $toolbar = $("<span class=\"toolbar-colors\"></span>").appendTo("#toolbarmain .tree-actions");
             localJS.addToolbarButton($toolbar, locale.create, "icon-create", localJS.addColor);
@@ -1121,7 +1203,6 @@ var depageCMS = (function() {
                     }
                     if (data.node.li_attr.rel != "proj:colorscheme") {
                         $colorContainer.empty();
-                        $colorProps.empty();
                         return;
                     }
 
@@ -1130,6 +1211,7 @@ var depageCMS = (function() {
                     $colorContainer.removeClass("loaded");
                     loadInto($colorContainer, url + "?ajax=true", null, function() {
                         $colorContainer.find("figure[data-name='unnamed_color']").addClass("selected");
+                        localJS.setupColorList();
                         $colorContainer.trigger("selectionChange.depage");
                     });
 
@@ -1162,7 +1244,6 @@ var depageCMS = (function() {
                         $colorContainer.parent().removeClass("color-selected");
                         $deleteButton.addClass("disabled");
                     }
-                    localJS.setupColorProperties($color);
                 })
                 .on("click", function() {
                     $colorContainer.addClass("focus");
@@ -1181,23 +1262,35 @@ var depageCMS = (function() {
 
                     $colorContainer.trigger("selectionChange.depage");
                 })
-                .on("changeColorValue.spectrum", "figure", function() {
+                .on("dblclick", "figcaption", function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+
+                    localJS.editColorName($(this).closest("figure"));
+                })
+                .on("changeColorValue", "figure", function() {
                     var $color = $(this);
                     var nodeId = $color.attr("data-nodeid");
                     var value = $color.attr("data-value");
 
-                    $color.children(".preview")
-                        .css("backgroundColor", value);
+                    // coloris paints the swatch from the current `color`
+                    $color.find(".color-picker")
+                        .css("color", value);
+                    $color.find(".color-value")
+                        .attr("value", value);
 
                     localJS.saveColor(nodeId, value);
                 })
-                .on("changeColorName.spectrum", "figure", function() {
+                .on("changeColorName", "figure", function() {
                     var $color = $(this);
                     var nodeId = $color.attr("data-nodeid");
                     var value = $color.attr("data-name");
 
                     $color.children("figcaption")
                         .text(value);
+
+                    $color.find(".color-value")
+                        .attr("aria-label", value);
 
                     localJS.renameColor(nodeId, value);
                 })
@@ -1221,141 +1314,64 @@ var depageCMS = (function() {
                 });
         },
         // }}}
-        // {{{ setupColorProperties
-        setupColorProperties: function($color) {
-            var $colorProps = $(".color-property").empty();
+        // {{{ setupColorList
+        setupColorList: function() {
+            var $colorContainer = $(".colorscheme .color-list");
+            var palette = JSON.parse($colorContainer.find("ul").attr("data-palette"));
+            if (!Array.isArray(palette)) {
+                palette = [];
+            }
 
-            if (!$color || $color.length == 0) return;
+            $colorContainer.find("figure .color-picker input.color-value").each(function() {
+                var $input = $(this);
 
-            var $input,
-                $nameInput,
-                $r, $g, $b,
-                $h, $s, $v;
+                bindColorPicker(this, {
+                    alpha: true,
+                    swatches: palette,
+                });
 
-            $input = $("<input />")
-                .attr("value", $color.attr("data-value"))
-                .on("move.spectrum", function(e, color) {
-                    var hex = color.toHexString();
-                    var rgb = color.toRgb();
-                    var hsv = color.toHsv();
+                $input.on("change", function() {
+                    var value = this.value;
 
-                    $r[0].value = rgb.r;
-                    $g[0].value = rgb.g;
-                    $b[0].value = rgb.b;
-
-                    $h[0].value = Math.round(hsv.h);
-                    $s[0].value = Math.round(hsv.s * 100);
-                    $v[0].value = Math.round(hsv.v * 100);
-
-                    $color.attr("data-value", hex);
-                    $color.trigger("changeColorValue.spectrum");
-                })
-                .appendTo($colorProps);
-
-
-            var p = JSON.parse($(".color-list ul").attr("data-palette"));
-            $input.spectrum({
-                flat: true,
-                preferredFormat: "hex",
-                showButtons: false,
-                showInitial: true,
-                showInput: true,
-                showPalette: true,
-                showSelectionPalette: false,
-                palette: p
+                    $input.closest("figure").attr("data-value", value);
+                    $input.closest("figure").trigger("changeColorValue");
+                });
             });
+        },
+        // }}}
+        // {{{ editColorName
+        editColorName: function($color) {
+            var $figcaption = $color.children("figcaption");
+            if ($figcaption.find("input").length > 0) return;
 
-            var rgb = $input.spectrum("get").toRgb();
-            var hsv = $input.spectrum("get").toHsv();
-            var setFromRgbInputs = function() {
-                // use rgb presentation to parse to catch errors
-                var c1 = $input.spectrum("get");
-                var c2 = tinycolor("rgb(" + $r[0].value + "," + $g[0].value + "," + $b[0].value + ")");
-
-                if (c2.isValid()) {
-                    // set new color
-                    $input.spectrum("set", c2);
-                } else {
-                    // reset color
-                    c2 = c1;
-                }
-                if (!tinycolor.equals(c1, c2)) {
-                    $input.trigger("move.spectrum", c2);
-                }
-            };
-            var setFromHsvInputs = function() {
-                // use hsv presentation to parse to catch errors
-                var c1 = $input.spectrum("get");
-                var c2 = tinycolor("hsv(" + $h[0].value + "," + ($s[0].value / 100) + "," + ($v[0].value / 100) + ")");
-
-                if (c2.isValid()) {
-                    // set new color
-                    $input.spectrum("set", c2);
-                } else {
-                    // reset color
-                    c2 = c1;
-                }
-                if (!tinycolor.equals(c1, c2)) {
-                    $input.trigger("move.spectrum", c2);
-                }
-            };
-
-            $r = $("<input />")
-                .attr("placeholder", "Red")
-                .attr("value", rgb.r);
-            $g = $("<input />")
-                .attr("placeholder", "Green")
-                .attr("value", rgb.g);
-            $b = $("<input />")
-                .attr("placeholder", "Blue")
-                .attr("value", rgb.b);
-            $h = $("<input />")
-                .attr("min", 0).attr("max", 360)
-                .attr("placeholder", "Hue")
-                .attr("value", Math.round(hsv.h));
-            $s = $("<input />")
-                .attr("placeholder", "Saturation")
-                .attr("min", 0).attr("max", 100)
-                .attr("value", Math.round(hsv.s * 100));
-            $v = $("<input />")
-                .attr("placeholder", "Brightness")
-                .attr("min", 0).attr("max", 100)
-                .attr("value", Math.round(hsv.v * 100));
-
-            $().add($r).add($g).add($b).add($h).add($s).add($v)
-                .attr("class", "sp-input sp-color-value")
-                .attr("type", "number")
-                .appendTo(".sp-input-container");
-
-            $().add($r).add($g).add($b)
-                .attr("min", 0).attr("max", 255)
-                .on("paste blur change", function(e) {
-                    setFromRgbInputs(this);
-                })
-                .on("keydown", function(e) {
-                    if (e.keyCode == 13) {
-                        setFromRgbInputs(this);
-                    }
-                });
-            $().add($h).add($s).add($v)
-                .on("paste blur change", function(e) {
-                    setFromHsvInputs(this);
-                })
-                .on("keydown", function(e) {
-                    if (e.keyCode == 13) {
-                        setFromHsvInputs(this);
-                    }
-                });
-
-            $nameInput = $("<input />")
-                .attr("class", "sp-input")
+            var value = $color.attr("data-name");
+            var $input = $("<input />")
                 .attr("type", "text")
-                .attr("value", $color.attr("data-name"))
-                .on("change", function(e) {
-                    $color.attr("data-name", this.value);
-                    $color.trigger("changeColorName.spectrum");
+                .attr("class", "color-name")
+                .val(value)
+                .on("keydown", function(e) {
+                    if (e.keyCode == 13) {
+                        $(this).blur();
+                    } else if (e.keyCode == 27) {
+                        // cancel: restore original value
+                        $input.data("canceled", true);
+                        $(this).blur();
+                    }
                 })
-                .prependTo(".sp-input-container");
+                .on("blur", function() {
+                    var newValue = $input.data("canceled") ? value : this.value;
+
+                    $input.remove();
+                    $figcaption.removeClass("editing").text(value);
+                    if (newValue != value) {
+                        $color.attr("data-name", newValue);
+                        $color.trigger("changeColorName");
+                    }
+                });
+
+            $figcaption.addClass("editing").empty().append($input);
+            $input[0].focus();
+            $input[0].select();
         },
         // }}}
 
@@ -1556,8 +1572,8 @@ var depageCMS = (function() {
             var url = baseUrl + "project/" + projectName + "/doc-properties/" + docref + "/" + nodeId + "/";
             var xmldbPages = new DepageXmldb(baseUrl, projectName, "pages");
 
-            $docPropertiesContainer.find("input[type='color']").spectrum("destroy");
-
+            // Coloris binds to the input elements directly and needs no
+            // teardown; the container is emptied below and reloaded fresh
             $docPropertiesContainer.removeClass("loaded").empty();
             loadInto($docPropertiesContainer, url + "?ajax=true", null, function() {
                 $docPropertiesContainer.addClass("loaded");
@@ -1753,18 +1769,20 @@ var depageCMS = (function() {
 
                     localJS.chooseImageCenter($thumb, $input);
                 });
-                $form.find("input[type='color']").each(function() {
+                // match both the native color input (opaque colors) and the
+                // text input used for colors with transparency
+                $form.find(".input-color input").each(function() {
                     let $input = $(this);
                     let palette = $input.parents(".input-color").data("palette");
+                    // data-palette is a json encoded array of color values
+                    if (!Array.isArray(palette)) {
+                        palette = [];
+                    }
+                    let alpha = $input.data("alpha") === true || $input.attr("data-alpha") === "true";
 
-                    $input.spectrum({
-                        preferredFormat: "hex",
-                        showButtons: false,
-                        showInitial: true,
-                        showInput: true,
-                        showPalette: palette.length > 0,
-                        showSelectionPalette: false,
-                        palette: [palette],
+                    bindColorPicker($input[0], {
+                        alpha: alpha,
+                        swatches: palette,
                     });
                 });
                 $form[0].addEventListener("depageForm.autosaved", function() {
@@ -2218,6 +2236,7 @@ var depageCMS = (function() {
 
                 $colorContainer.removeClass("loaded");
                 loadInto($colorContainer, url + "?ajax=true", null, function() {
+                    localJS.setupColorList();
                     $colorContainer.trigger("selectionChange.depage");
                 });
             }).catch(function() {

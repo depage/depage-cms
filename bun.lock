@@ -8,6 +8,7 @@
         "vue": "^3.5.44",
       },
       "devDependencies": {
+        "@melloware/coloris": "^0.26.0",
         "@tiptap/core": "^3.32.2",
         "@tiptap/extension-heading": "^3.32.2",
         "@tiptap/extension-link": "^3.32.2",
@@ -41,6 +42,8 @@
     "@babel/types": ["@babel/types@7.29.8", "", { "dependencies": { "@babel/helper-string-parser": "^7.29.7", "@babel/helper-validator-identifier": "^7.29.7" } }, "sha512-Vj1jF3cPfxg7OAfoI7QnVKLoILlm2JF9pnVHrX8qx7AHMiYWT+NDAA7jChlNgRS4WTLc/fD1lXLmPixluj+3Gg=="],
 
     "@jridgewell/sourcemap-codec": ["@jridgewell/sourcemap-codec@1.6.0", "", {}, "sha512-T7jf+5zgsZHwNJ4lvQ7/aezbyk0nNX+zJVWpmHA7VYsEx7a7qr5Rg5IbtJFqkgze5Y2sruq1RUY8Q837Od7iFw=="],
+
+    "@melloware/coloris": ["@melloware/coloris@0.26.0", "", {}, "sha512-QaBugLv5cpYzFsNtWoaO+FeeS/9LpraWp05K67Xj3Y5E+7CC98MccnjPLEV3+9+U/90Ior2OAreMa8qpeusV9A=="],
 
     "@orchidjs/sifter": ["@orchidjs/sifter@1.1.0", "", { "dependencies": { "@orchidjs/unicode-variants": "^1.1.2" } }, "sha512-mYwHCfr736cIWWdhhSZvDbf90AKt2xyrJspKFC3qyIJG1LtrJeJunYEqCGG4Aq2ijENbc4WkOjszcvNaIAS/pQ=="],
 

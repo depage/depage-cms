@@ -694,12 +694,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/depage/depage-forms.git",
-                "reference": "9e7f60f71f862480c66cec7f8ffa5b4f9cb461b7"
+                "reference": "8e025bb848397336e3e0f064ee87cc543a6e72b6"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/depage/depage-forms/zipball/9e7f60f71f862480c66cec7f8ffa5b4f9cb461b7",
-                "reference": "9e7f60f71f862480c66cec7f8ffa5b4f9cb461b7",
+                "url": "https://api.github.com/repos/depage/depage-forms/zipball/8e025bb848397336e3e0f064ee87cc543a6e72b6",
+                "reference": "8e025bb848397336e3e0f064ee87cc543a6e72b6",
                 "shasum": ""
             },
             "require": {
@@ -758,7 +758,7 @@
                 "source": "https://github.com/depage/depage-forms"
             },
             "time": "2018-01-20T00:00:00+00:00",
-            "published-time": "2026-12-07T16:44:09+00:00"
+            "published-time": "2026-12-08T12:50:40+00:00"
         },
         {
             "name": "depage/http",
