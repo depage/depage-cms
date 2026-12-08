@@ -36,6 +36,8 @@ v2.8.0                   {#v2-8-0}
 - Autoloader für `www/framework` aktualisiert und verbessert
 - Fehler behoben, durch den der HTML-Packager Inhalte doppelt umschloss
 - Custom Event hinzugefügt, wenn das Teil-Preview aktualisiert wird
+- Composer-Abhängigkeiten aktualisiert
+- Fehler im WebSocket-Server behoben
 
 **Frontend**
 - RichText-Bearbeitung auf das Tiptap-Backend umgestellt
@@ -43,6 +45,7 @@ v2.8.0                   {#v2-8-0}
 - bestehende Farbpalette im Farb-Editor hinzugefügt
 - Fehler mit überzähligen Enter-Zeichen in DocProperties und kleine Darstellungsfehler behoben
 - "XML kopieren" und "XML einfügen" zum Kontextmenü des Dokumentenbaums hinzugefügt
+- Kopier- und Einfügefunktion über die System-Zwischenablage für Dokumentbäume hinzugefügt
 
 **Entwicklung**
 - gesamtes Projekt für Composer-basiertes Dependency-Management umstrukturiert
@@ -52,6 +55,7 @@ v2.8.0                   {#v2-8-0}
 - gemeinsame JavaScript-Bibliotheken in ES-Module umgewandelt
 - unbenutztes Comments-Modul und alte IE-Workarounds entfernt
 - PHP-CS-Fixer-Konfiguration für einheitlichen Code-Stil hinzugefügt
+- jQuery-Ajax-Aufrufe durch die native Fetch-API ersetzt
 
 v2.7.1 / 24.09.2026      {#v2-7-1}
 -------------------

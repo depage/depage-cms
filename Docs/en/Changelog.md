@@ -36,6 +36,8 @@ v2.8.0                   {#v2-8-0}
 - updated and enhanced autoloader for `www/framework`
 - fixed html packager wrapping content twice
 - added custom event when the partial preview is updated
+- updated composer dependencies
+- fixed bug in websocket server
 
 **Frontend**
 - switched richtext editing to the tiptap backend
@@ -43,6 +45,7 @@ v2.8.0                   {#v2-8-0}
 - added existing color palette to color input
 - fixed stray enter keys in DocProperties and small display bugs
 - added "Copy XML" and "Paste XML" to document tree context menu
+- added copy and paste support through system clipboard for document trees
 
 **Development**
 - restructured entire project for composer-based dependency management
@@ -52,6 +55,7 @@ v2.8.0                   {#v2-8-0}
 - converted shared javascript libraries to ES modules
 - removed unused comments module and old IE workarounds
 - added PHP-CS-Fixer configuration for consistent code style
+- replaced jQuery ajax calls with native fetch API
 
 v2.7.1 / 24.09.2026      {#v2-7-1}
 -------------------
