@@ -205,9 +205,11 @@ class Preview extends \Depage\Depage\Ui\Base
         }
 
         $transformer = \Depage\Transformer\Transformer::factory($this->previewType, $xmlGetter, $this->project, $this->template, $transformCache);
-        $transformer->routeHtmlThroughPhp = true;
 
         $projectConfig = $this->project->getProjectConfig();
+        if (isset($projectConfig->routeHtmlThroughPhp)) {
+            $transformer->routeHtmlThroughPhp = $projectConfig->routeHtmlThroughPhp;
+        }
         if (isset($projectConfig->aliases)) {
             $transformer->registerAliases($projectConfig->aliases);
         }
