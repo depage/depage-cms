@@ -875,6 +875,7 @@ abstract class Transformer
                 $regex = "/" . str_replace("/", "\/", $regex) . "/";
                 $lookupPath = preg_replace($regex, $repl, $urlPath);
                 if ($pageId = $xmlnav->getPageId($lookupPath)) {
+                    $urlPath = $lookupPath;
                     break;
                 }
             }
