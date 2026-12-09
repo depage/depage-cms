@@ -1190,12 +1190,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/depage/depage-router.git",
-                "reference": "d648138ea671e5010d052d4e5ac5b6ee3c7c50e8"
+                "reference": "98bb4daa420802ad5f71a7a367c811db5e8ed0ae"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/depage/depage-router/zipball/d648138ea671e5010d052d4e5ac5b6ee3c7c50e8",
-                "reference": "d648138ea671e5010d052d4e5ac5b6ee3c7c50e8",
+                "url": "https://api.github.com/repos/depage/depage-router/zipball/98bb4daa420802ad5f71a7a367c811db5e8ed0ae",
+                "reference": "98bb4daa420802ad5f71a7a367c811db5e8ed0ae",
                 "shasum": ""
             },
             "require": {
@@ -1239,7 +1239,7 @@
                 "source": "https://github.com/depage/depage-router"
             },
             "time": "2017-04-03T00:00:00+00:00",
-            "published-time": "2026-12-05T23:21:54+00:00"
+            "published-time": "2026-12-09T10:51:56+00:00"
         },
         {
             "name": "depage/search",
