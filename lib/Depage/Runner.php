@@ -678,7 +678,7 @@ class Runner {
         ini_set("zlib.output_compression", "On");
 
         // setup handler class
-        if (class_exists($handler, true)) {
+        if (!empty($handler) && class_exists($handler, true)) {
             $this->handler = $handler::_factory($this->conf);
             $this->handler->_run();
         } else {
