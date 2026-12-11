@@ -25,6 +25,7 @@ class Application
         "updateschema" => Commands\UpdateSchema::class,
         "project" => Commands\Project::class,
         "serve" => Commands\Serve::class,
+        "healthcheck" => Commands\Healthcheck::class,
     ];
 
     /** @var array options that describe the installation and may be given before the command */
