@@ -14,6 +14,11 @@
  *         'level' => "warning",
  *     ),
  *
+ * when no level is given, the environment decides it: in the production
+ * environment only errors and critical messages are logged, in every other
+ * environment everything is. an explicit level always wins over the
+ * environment default.
+ *
  * copyright (c) 2026 Frank Hellenkamp [jonas@depage.net]
  *
  * @author    Frank Hellenkamp [jonas@depage.net]
@@ -35,9 +40,58 @@ class LogFactory
     );
     // }}}
 
+    // {{{ envLevel
+    /**
+     * @brief envLevel
+     *
+     * the default log level depends on the environment: in production only
+     * errors and critical messages are logged, in development everything is.
+     *
+     * the environment is read from the configuration of the installation, so
+     * that the same code logs verbosely on a development machine and quietly
+     * on a production server. the result is cached, because the configuration
+     * is read once and does not change during a request.
+     *
+     * @return string the default log level for this environment
+     */
+    protected static function envLevel()
+    {
+        static $level = null;
+
+        if ($level === null) {
+            $level = self::$defaults['level'];
+
+            try {
+                // the configuration is read the same way the runner reads it,
+                // so that the url the process runs with selects the section of
+                // the configuration, including its environment
+                $configFile = \Depage\Depage\Runner::getConfigPath();
+
+                if (file_exists($configFile)) {
+                    $conf = new \Depage\Config\Config();
+                    $conf->readConfig($configFile);
+
+                    if (($conf->env ?? null) === "production") {
+                        $level = "error";
+                    }
+                }
+            } catch (\Throwable $e) {
+                // a configuration that cannot be read falls back to the
+                // default, logging is never the reason a request fails
+            }
+        }
+
+        return $level;
+    }
+    // }}}
+
     // {{{ factory()
     /**
      * builds a logger for the given channel
+     *
+     * the level defaults to the one of the environment, see envLevel(). an
+     * explicit "level" in the options wins over it, so that a configuration
+     * can always be more verbose than the environment default.
      *
      * @param   $options (array) named options for the logger
      * @param   $channel (string) name of the channel, used to identify the
@@ -48,7 +102,15 @@ class LogFactory
     public static function factory($options = array(), $channel = "depage")
     {
         $conf = new \Depage\Config\Config($options);
-        $options = $conf->getFromDefaults(self::$defaults);
+
+        // an explicit level in the options wins, otherwise the environment
+        // decides the default
+        $defaults = self::$defaults;
+        if (!isset($conf->level) || $conf->level === null) {
+            $defaults['level'] = self::envLevel();
+        }
+
+        $options = $conf->getFromDefaults($defaults);
 
         $logger = new Logger($channel);
 
