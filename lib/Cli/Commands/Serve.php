@@ -27,7 +27,21 @@ class Serve extends Command
         "taskrunner" => "runs the queued tasks",
         "scheduler" => "schedules the recurring tasks",
         "all" => "runs all three, the output is interleaved",
+        "--quiet, -q" => "suppress all output, useful when started from cron",
     ];
+
+    // {{{ quiet
+    /**
+     * @brief quiet
+     *
+     * whether the output of the command and of the processes is suppressed.
+     * this is set by --quiet or -q, so that a process started from cron does
+     * not add output to the cron mail.
+     *
+     * @var bool
+     */
+    protected $quiet = false;
+    // }}}
 
     // {{{ scripts
     /**
@@ -75,6 +89,21 @@ class Serve extends Command
             return 1;
         }
 
+        // --quiet is read as a named option, but -q is not one the base class
+        // knows about, so it ends up as a positional argument. it is taken out
+        // here so it is not passed on to the process.
+        $quiet = isset($this->args["quiet"]);
+
+        foreach ($this->positional as $key => $arg) {
+            if ($arg === "-q" || $arg === "--quiet") {
+                $quiet = true;
+                unset($this->positional[$key]);
+            }
+        }
+
+        $this->positional = array_values($this->positional);
+        $this->quiet = $quiet;
+
         $names = $what === "all"
             ? array_keys($this->scripts)
             : [$what];
@@ -121,11 +150,20 @@ class Serve extends Command
             return 1;
         }
 
-        $this->say("starting $name");
+        if (!$this->quiet) {
+            $this->say("starting $name");
+        }
 
         // passthru keeps the output of the process, and the exit status is
-        // needed to report a crashed process
-        passthru($this->quote("php") . " " . $this->quote($script) . " " . $this->options(), $status);
+        // needed to report a crashed process. in quiet mode the output is
+        // discarded, but the exit status is kept the same way.
+        $command = $this->quote("php") . " " . $this->quote($script) . " " . $this->options();
+
+        if ($this->quiet) {
+            exec($command . " > /dev/null 2>&1", $output, $status);
+        } else {
+            passthru($command, $status);
+        }
 
         return (int) $status;
     }
@@ -172,9 +210,12 @@ class Serve extends Command
         }
 
         // anything that was read as a named option belongs to the process,
-        // for example "--watch" of the task runner
+        // for example "--watch" of the task runner. quiet is an option of this
+        // command only and the processes do not know it.
+        $skip = array_merge(\Depage\Cli\Application::globalOptions(), ["quiet"]);
+
         foreach ($this->args as $name => $value) {
-            if (in_array($name, \Depage\Cli\Application::globalOptions(), true)) {
+            if (in_array($name, $skip, true)) {
                 continue;
             }
 
