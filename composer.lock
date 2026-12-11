@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "afec826871acdb9fd92ff38325cac89f",
+    "content-hash": "e5758e70d14aa36c4f45143c9c08bd43",
     "packages": [
         {
             "name": "chrome-php/wrench",
@@ -71,16 +71,16 @@
         },
         {
             "name": "composer/ca-bundle",
-            "version": "1.6.1",
+            "version": "1.6.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/composer/ca-bundle.git",
-                "reference": "0c64479fae6952ba4cf021a72c0ac530394c91d4"
+                "reference": "5bb2520e8dd254a7c1fc89f5bc33cc549d01d9b1"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/composer/ca-bundle/zipball/0c64479fae6952ba4cf021a72c0ac530394c91d4",
-                "reference": "0c64479fae6952ba4cf021a72c0ac530394c91d4",
+                "url": "https://api.github.com/repos/composer/ca-bundle/zipball/5bb2520e8dd254a7c1fc89f5bc33cc549d01d9b1",
+                "reference": "5bb2520e8dd254a7c1fc89f5bc33cc549d01d9b1",
                 "shasum": ""
             },
             "require": {
@@ -127,7 +127,7 @@
             "support": {
                 "irc": "irc://irc.freenode.org/composer",
                 "issues": "https://github.com/composer/ca-bundle/issues",
-                "source": "https://github.com/composer/ca-bundle/tree/1.6.1"
+                "source": "https://github.com/composer/ca-bundle/tree/1.6.2"
             },
             "funding": [
                 {
@@ -139,28 +139,28 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-10-29T14:10:42+00:00",
-            "published-time": "2026-10-29T14:45:12+00:00"
+            "time": "2026-12-09T15:07:32+00:00",
+            "published-time": "2026-12-09T15:08:58+00:00"
         },
         {
             "name": "depage/auth",
-            "version": "dev-master",
+            "version": "dev-main",
             "source": {
                 "type": "git",
                 "url": "https://github.com/depage/depage-auth.git",
-                "reference": "bac38698a86a4a18cd10fbbcf9b4e484d8e8546d"
+                "reference": "3ba274c451b39d8b66b9310a3cd2a5456ddcdacd"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/depage/depage-auth/zipball/bac38698a86a4a18cd10fbbcf9b4e484d8e8546d",
-                "reference": "bac38698a86a4a18cd10fbbcf9b4e484d8e8546d",
+                "url": "https://api.github.com/repos/depage/depage-auth/zipball/3ba274c451b39d8b66b9310a3cd2a5456ddcdacd",
+                "reference": "3ba274c451b39d8b66b9310a3cd2a5456ddcdacd",
                 "shasum": ""
             },
             "require": {
-                "depage/db": "dev-master",
-                "depage/entity": "dev-master",
-                "depage/http": "dev-master",
-                "depage/session": "dev-master",
+                "depage/db": "dev-main",
+                "depage/entity": "dev-main",
+                "depage/http": "dev-main",
+                "depage/session": "dev-main",
                 "ext-mbstring": "*",
                 "php": ">=8.3"
             },
@@ -205,11 +205,11 @@
                 "source": "https://github.com/depage/depage-auth"
             },
             "time": "2014-10-16T00:00:00+00:00",
-            "published-time": "2026-12-05T23:16:28+00:00"
+            "published-time": "2026-12-11T10:33:11+00:00"
         },
         {
             "name": "depage/cache",
-            "version": "dev-master",
+            "version": "dev-main",
             "source": {
                 "type": "git",
                 "url": "https://github.com/depage/depage-cache.git",
@@ -232,7 +232,6 @@
                 "phpunit/phpunit": "^12.5",
                 "squizlabs/php_codesniffer": "^3.13"
             },
-            "default-branch": true,
             "type": "library",
             "autoload": {
                 "psr-4": {
@@ -263,11 +262,11 @@
                 "source": "https://github.com/depage/depage-cache"
             },
             "time": "2013-10-23T00:00:00+00:00",
-            "published-time": "2026-12-05T23:16:40+00:00"
+            "published-time": "2026-12-11T10:12:25+00:00"
         },
         {
             "name": "depage/config",
-            "version": "dev-master",
+            "version": "dev-main",
             "source": {
                 "type": "git",
                 "url": "https://github.com/depage/depage-config.git",
@@ -289,7 +288,6 @@
                 "phpunit/phpunit": "^12.5",
                 "squizlabs/php_codesniffer": "^3.13"
             },
-            "default-branch": true,
             "type": "library",
             "autoload": {
                 "psr-4": {
@@ -320,11 +318,11 @@
                 "source": "https://github.com/depage/depage-config"
             },
             "time": "2018-01-11T00:00:00+00:00",
-            "published-time": "2026-12-05T23:16:52+00:00"
+            "published-time": "2026-12-11T10:14:16+00:00"
         },
         {
             "name": "depage/db",
-            "version": "dev-master",
+            "version": "dev-main",
             "source": {
                 "type": "git",
                 "url": "https://github.com/depage/depage-db.git",
@@ -347,7 +345,6 @@
                 "phpunit/phpunit": "^12.5",
                 "squizlabs/php_codesniffer": "^3.13"
             },
-            "default-branch": true,
             "type": "library",
             "autoload": {
                 "psr-4": {
@@ -382,11 +379,11 @@
                 "source": "https://github.com/depage/depage-db"
             },
             "time": "2014-10-16T00:00:00+00:00",
-            "published-time": "2026-12-05T23:15:59+00:00"
+            "published-time": "2026-12-11T10:14:47+00:00"
         },
         {
             "name": "depage/entity",
-            "version": "dev-master",
+            "version": "dev-main",
             "source": {
                 "type": "git",
                 "url": "https://github.com/depage/depage-entity.git",
@@ -408,7 +405,6 @@
                 "phpunit/phpunit": "^12.5",
                 "squizlabs/php_codesniffer": "^3.13"
             },
-            "default-branch": true,
             "type": "library",
             "autoload": {
                 "psr-4": {
@@ -439,11 +435,11 @@
                 "source": "https://github.com/depage/depage-entity"
             },
             "time": "2014-10-16T00:00:00+00:00",
-            "published-time": "2026-12-05T23:17:14+00:00"
+            "published-time": "2026-12-11T10:15:16+00:00"
         },
         {
             "name": "depage/formatters",
-            "version": "dev-master",
+            "version": "dev-main",
             "source": {
                 "type": "git",
                 "url": "https://github.com/depage/depage-formatters.git",
@@ -466,7 +462,6 @@
                 "phpunit/phpunit": "^12.5",
                 "squizlabs/php_codesniffer": "^3.13"
             },
-            "default-branch": true,
             "type": "library",
             "autoload": {
                 "psr-4": {
@@ -492,11 +487,11 @@
                 "source": "https://github.com/depage/depage-formatters"
             },
             "time": "2016-04-08T00:00:00+00:00",
-            "published-time": "2026-12-05T23:16:09+00:00"
+            "published-time": "2026-12-11T10:15:28+00:00"
         },
         {
             "name": "depage/fs",
-            "version": "dev-master",
+            "version": "dev-main",
             "source": {
                 "type": "git",
                 "url": "https://github.com/depage/depage-fs.git",
@@ -518,7 +513,6 @@
                 "phpunit/phpunit": "^12.5",
                 "squizlabs/php_codesniffer": "^3.13.3"
             },
-            "default-branch": true,
             "type": "library",
             "autoload": {
                 "psr-4": {
@@ -553,11 +547,11 @@
                 "source": "https://github.com/depage/depage-fs"
             },
             "time": "2014-10-16T00:00:00+00:00",
-            "published-time": "2026-12-05T23:20:36+00:00"
+            "published-time": "2026-12-11T10:15:57+00:00"
         },
         {
             "name": "depage/graphics",
-            "version": "dev-master",
+            "version": "dev-main",
             "source": {
                 "type": "git",
                 "url": "https://github.com/depage/depage-graphics.git",
@@ -581,7 +575,6 @@
                 "phpunit/phpunit": "^12.5",
                 "squizlabs/php_codesniffer": "^3.13"
             },
-            "default-branch": true,
             "type": "library",
             "autoload": {
                 "psr-4": {
@@ -624,24 +617,24 @@
                 "source": "https://github.com/depage/depage-graphics"
             },
             "time": "2014-10-16T00:00:00+00:00",
-            "published-time": "2026-12-05T23:21:34+00:00"
+            "published-time": "2026-12-11T10:16:06+00:00"
         },
         {
             "name": "depage/html",
-            "version": "dev-master",
+            "version": "dev-main",
             "source": {
                 "type": "git",
                 "url": "https://github.com/depage/depage-html.git",
-                "reference": "008478427cdf1a24a2a3e79b38630699e417fde8"
+                "reference": "07a6fe29a12460333981e43cdc3ca3b76fbaa1a5"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/depage/depage-html/zipball/008478427cdf1a24a2a3e79b38630699e417fde8",
-                "reference": "008478427cdf1a24a2a3e79b38630699e417fde8",
+                "url": "https://api.github.com/repos/depage/depage-html/zipball/07a6fe29a12460333981e43cdc3ca3b76fbaa1a5",
+                "reference": "07a6fe29a12460333981e43cdc3ca3b76fbaa1a5",
                 "shasum": ""
             },
             "require": {
-                "depage/formatters": "dev-master",
+                "depage/formatters": "dev-main",
                 "ext-mbstring": "*",
                 "php": ">=8.3",
                 "symfony/polyfill-php84": "^1.38"
@@ -686,11 +679,11 @@
                 "source": "https://github.com/depage/depage-html"
             },
             "time": "2017-02-21T00:00:00+00:00",
-            "published-time": "2026-12-05T23:20:24+00:00"
+            "published-time": "2026-12-11T10:35:32+00:00"
         },
         {
             "name": "depage/htmlform",
-            "version": "dev-master",
+            "version": "dev-main",
             "source": {
                 "type": "git",
                 "url": "https://github.com/depage/depage-forms.git",
@@ -716,7 +709,6 @@
             "suggest": {
                 "gregwar/captcha": "Needed to generate the Captcha element"
             },
-            "default-branch": true,
             "type": "library",
             "autoload": {
                 "psr-4": {
@@ -758,11 +750,11 @@
                 "source": "https://github.com/depage/depage-forms"
             },
             "time": "2018-01-20T00:00:00+00:00",
-            "published-time": "2026-12-08T12:50:40+00:00"
+            "published-time": "2026-12-11T10:15:41+00:00"
         },
         {
             "name": "depage/http",
-            "version": "dev-master",
+            "version": "dev-main",
             "source": {
                 "type": "git",
                 "url": "https://github.com/depage/depage-http.git",
@@ -785,7 +777,6 @@
                 "phpunit/phpunit": "^12.5",
                 "squizlabs/php_codesniffer": "^3.13"
             },
-            "default-branch": true,
             "type": "library",
             "autoload": {
                 "psr-4": {
@@ -820,11 +811,11 @@
                 "source": "https://github.com/depage/depage-http"
             },
             "time": "2015-06-03T00:00:00+00:00",
-            "published-time": "2026-12-05T23:20:38+00:00"
+            "published-time": "2026-12-11T10:16:23+00:00"
         },
         {
             "name": "depage/intl",
-            "version": "dev-master",
+            "version": "dev-main",
             "source": {
                 "type": "git",
                 "url": "https://github.com/depage/depage-intl.git",
@@ -846,7 +837,6 @@
                 "phpunit/phpunit": "^12.5",
                 "squizlabs/php_codesniffer": "^3.13"
             },
-            "default-branch": true,
             "type": "library",
             "autoload": {
                 "psr-4": {
@@ -876,11 +866,11 @@
                 "source": "https://github.com/depage/depage-intl"
             },
             "time": "2019-05-09T00:00:00+00:00",
-            "published-time": "2026-12-05T23:20:48+00:00"
+            "published-time": "2026-12-11T10:16:33+00:00"
         },
         {
             "name": "depage/mail",
-            "version": "dev-master",
+            "version": "dev-main",
             "source": {
                 "type": "git",
                 "url": "https://github.com/depage/depage-mail.git",
@@ -907,7 +897,6 @@
             "suggest": {
                 "depage/tasks": "Needed by sendLater(), which queues the mail as a background task"
             },
-            "default-branch": true,
             "type": "library",
             "autoload": {
                 "psr-4": {
@@ -937,7 +926,7 @@
                 "source": "https://github.com/depage/depage-mail"
             },
             "time": "2014-10-16T00:00:00+00:00",
-            "published-time": "2026-12-05T23:20:57+00:00"
+            "published-time": "2026-12-11T10:16:42+00:00"
         },
         {
             "name": "depage/mediainfo",
@@ -1006,26 +995,26 @@
         },
         {
             "name": "depage/notifications",
-            "version": "dev-master",
+            "version": "dev-main",
             "source": {
                 "type": "git",
                 "url": "https://github.com/depage/depage-notifications.git",
-                "reference": "386ab575b02abec67b8f8eea2391d3aab4b89477"
+                "reference": "bfdf8dfe727a539ab0c195315696236ecc66dda9"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/depage/depage-notifications/zipball/386ab575b02abec67b8f8eea2391d3aab4b89477",
-                "reference": "386ab575b02abec67b8f8eea2391d3aab4b89477",
+                "url": "https://api.github.com/repos/depage/depage-notifications/zipball/bfdf8dfe727a539ab0c195315696236ecc66dda9",
+                "reference": "bfdf8dfe727a539ab0c195315696236ecc66dda9",
                 "shasum": ""
             },
             "require": {
-                "depage/db": "dev-master",
-                "depage/entity": "dev-master",
+                "depage/db": "dev-main",
+                "depage/entity": "dev-main",
                 "php": ">=8.3"
             },
             "require-dev": {
                 "dealerdirect/phpcodesniffer-composer-installer": "^1.0",
-                "depage/tasks": "dev-master",
+                "depage/tasks": "dev-main",
                 "php-cs-fixer/shim": "^3.86",
                 "phpcompatibility/php-compatibility": "^9.3.5",
                 "phpunit/phpunit": "^12.5",
@@ -1066,25 +1055,25 @@
                 "source": "https://github.com/depage/depage-notifications"
             },
             "time": "2017-03-20T00:00:00+00:00",
-            "published-time": "2026-12-05T23:21:15+00:00"
+            "published-time": "2026-12-11T10:37:35+00:00"
         },
         {
             "name": "depage/publisher",
-            "version": "dev-master",
+            "version": "dev-main",
             "source": {
                 "type": "git",
                 "url": "https://github.com/depage/depage-publisher.git",
-                "reference": "09baaccf1b701b456f4f923aed7233fa4db34e93"
+                "reference": "cc10969691601c3dc969198223036ac3e7b566d2"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/depage/depage-publisher/zipball/09baaccf1b701b456f4f923aed7233fa4db34e93",
-                "reference": "09baaccf1b701b456f4f923aed7233fa4db34e93",
+                "url": "https://api.github.com/repos/depage/depage-publisher/zipball/cc10969691601c3dc969198223036ac3e7b566d2",
+                "reference": "cc10969691601c3dc969198223036ac3e7b566d2",
                 "shasum": ""
             },
             "require": {
-                "depage/db": "dev-master",
-                "depage/fs": "dev-master",
+                "depage/db": "dev-main",
+                "depage/fs": "dev-main",
                 "php": ">=8.3"
             },
             "require-dev": {
@@ -1123,8 +1112,8 @@
                 "issues": "https://github.com/depage/depage-publisher/issues",
                 "source": "https://github.com/depage/depage-publisher"
             },
-            "time": "2026-12-05T23:01:58+00:00",
-            "published-time": "2026-12-05T23:21:46+00:00"
+            "time": "2026-12-11T10:36:34+00:00",
+            "published-time": "2026-12-11T10:36:43+00:00"
         },
         {
             "name": "depage/redirector",
@@ -1186,20 +1175,20 @@
         },
         {
             "name": "depage/router",
-            "version": "dev-master",
+            "version": "dev-main",
             "source": {
                 "type": "git",
                 "url": "https://github.com/depage/depage-router.git",
-                "reference": "98bb4daa420802ad5f71a7a367c811db5e8ed0ae"
+                "reference": "2845fe71f80d35ca1e42e431ec55f814ce869147"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/depage/depage-router/zipball/98bb4daa420802ad5f71a7a367c811db5e8ed0ae",
-                "reference": "98bb4daa420802ad5f71a7a367c811db5e8ed0ae",
+                "url": "https://api.github.com/repos/depage/depage-router/zipball/2845fe71f80d35ca1e42e431ec55f814ce869147",
+                "reference": "2845fe71f80d35ca1e42e431ec55f814ce869147",
                 "shasum": ""
             },
             "require": {
-                "depage/http": "dev-master",
+                "depage/http": "dev-main",
                 "php": " >= 5.3"
             },
             "require-dev": {
@@ -1239,26 +1228,26 @@
                 "source": "https://github.com/depage/depage-router"
             },
             "time": "2017-04-03T00:00:00+00:00",
-            "published-time": "2026-12-09T10:51:56+00:00"
+            "published-time": "2026-12-11T10:36:15+00:00"
         },
         {
             "name": "depage/search",
-            "version": "dev-master",
+            "version": "dev-main",
             "source": {
                 "type": "git",
                 "url": "https://github.com/depage/depage-search.git",
-                "reference": "5fdabafa0e7852385ea2f40d6a7521233dd270c8"
+                "reference": "8eeb69e281eb97010fa8d5ffb51f45ce3d6dd42d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/depage/depage-search/zipball/5fdabafa0e7852385ea2f40d6a7521233dd270c8",
-                "reference": "5fdabafa0e7852385ea2f40d6a7521233dd270c8",
+                "url": "https://api.github.com/repos/depage/depage-search/zipball/8eeb69e281eb97010fa8d5ffb51f45ce3d6dd42d",
+                "reference": "8eeb69e281eb97010fa8d5ffb51f45ce3d6dd42d",
                 "shasum": ""
             },
             "require": {
-                "depage/db": "dev-master",
-                "depage/html": "dev-master",
-                "depage/http": "dev-master",
+                "depage/db": "dev-main",
+                "depage/html": "dev-main",
+                "depage/http": "dev-main",
                 "ext-mbstring": "*",
                 "php": ">=8.3"
             },
@@ -1298,25 +1287,25 @@
                 "source": "https://github.com/depage/depage-search"
             },
             "time": "2016-06-29T00:00:00+00:00",
-            "published-time": "2026-12-05T23:22:08+00:00"
+            "published-time": "2026-12-11T10:37:14+00:00"
         },
         {
             "name": "depage/session",
-            "version": "dev-master",
+            "version": "dev-main",
             "source": {
                 "type": "git",
                 "url": "https://github.com/depage/depage-session.git",
-                "reference": "f9018a07b54214b8fcdd0e1b997d232719800b10"
+                "reference": "076c11932876da3e7923917000a0972dcb9eb52f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/depage/depage-session/zipball/f9018a07b54214b8fcdd0e1b997d232719800b10",
-                "reference": "f9018a07b54214b8fcdd0e1b997d232719800b10",
+                "url": "https://api.github.com/repos/depage/depage-session/zipball/076c11932876da3e7923917000a0972dcb9eb52f",
+                "reference": "076c11932876da3e7923917000a0972dcb9eb52f",
                 "shasum": ""
             },
             "require": {
-                "depage/db": "dev-master",
-                "depage/http": "dev-master",
+                "depage/db": "dev-main",
+                "depage/http": "dev-main",
                 "php": ">=8.3"
             },
             "require-dev": {
@@ -1355,24 +1344,24 @@
                 "source": "https://github.com/depage/depage-session"
             },
             "time": "2014-10-16T00:00:00+00:00",
-            "published-time": "2026-12-05T23:38:55+00:00"
+            "published-time": "2026-12-11T10:35:52+00:00"
         },
         {
             "name": "depage/tasks",
-            "version": "dev-master",
+            "version": "dev-main",
             "source": {
                 "type": "git",
                 "url": "https://github.com/depage/depage-tasks.git",
-                "reference": "04616314a6be6027ea293350a12c65a9418256df"
+                "reference": "583ff999a34659afc746de84b9b84215793be7a0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/depage/depage-tasks/zipball/04616314a6be6027ea293350a12c65a9418256df",
-                "reference": "04616314a6be6027ea293350a12c65a9418256df",
+                "url": "https://api.github.com/repos/depage/depage-tasks/zipball/583ff999a34659afc746de84b9b84215793be7a0",
+                "reference": "583ff999a34659afc746de84b9b84215793be7a0",
                 "shasum": ""
             },
             "require": {
-                "depage/db": "dev-master",
+                "depage/db": "dev-main",
                 "ext-mbstring": "*",
                 "php": ">=8.3"
             },
@@ -1421,11 +1410,11 @@
                 "source": "https://github.com/depage/depage-tasks"
             },
             "time": "2017-09-18T00:00:00+00:00",
-            "published-time": "2026-12-05T23:22:28+00:00"
+            "published-time": "2026-12-11T10:37:51+00:00"
         },
         {
             "name": "depage/xml",
-            "version": "dev-master",
+            "version": "dev-main",
             "source": {
                 "type": "git",
                 "url": "https://github.com/depage/depage-xml.git",
@@ -1447,7 +1436,6 @@
                 "phpunit/phpunit": "^12.5",
                 "squizlabs/php_codesniffer": "^3.13"
             },
-            "default-branch": true,
             "type": "library",
             "autoload": {
                 "psr-4": {
@@ -1476,11 +1464,11 @@
                 "source": "https://github.com/depage/depage-xml"
             },
             "time": "2014-12-25T00:00:00+00:00",
-            "published-time": "2026-12-05T23:22:47+00:00"
+            "published-time": "2026-12-11T10:18:04+00:00"
         },
         {
             "name": "depage/xmldb",
-            "version": "dev-master",
+            "version": "dev-main",
             "source": {
                 "type": "git",
                 "url": "https://github.com/depage/depage-xmldb.git",
@@ -1505,7 +1493,6 @@
                 "phpunit/phpunit": "^12.5",
                 "squizlabs/php_codesniffer": "^3.13"
             },
-            "default-branch": true,
             "type": "library",
             "autoload": {
                 "psr-4": {
@@ -1538,7 +1525,7 @@
                 "source": "https://github.com/depage/depage-xmldb"
             },
             "time": "2014-11-26T00:00:00+00:00",
-            "published-time": "2026-12-05T23:23:03+00:00"
+            "published-time": "2026-12-11T10:18:14+00:00"
         },
         {
             "name": "monolog/monolog",
