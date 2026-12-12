@@ -74,6 +74,11 @@ class Runner {
         $this->log = \Depage\Log\LogFactory::factory([], "depage");
 
         set_error_handler(array($this, "handlePhpError"));
+        // uncaught exceptions are logged and handed to the current handler,
+        // otherwise they end in the php error log as a fatal error only,
+        // which leaves the browser with a blank page and no trace in the
+        // depage logs
+        set_exception_handler(array($this, "handleException"));
 
         if ($configFile != '') {
             $this->configFile = $configFile;
@@ -708,7 +713,7 @@ class Runner {
             'line' => $error->line,
         ]);
 
-        if (isset($this->handler) && is_callable($this->handler, "error")) {
+        if (isset($this->handler) && is_callable([$this->handler, "error"])) {
             $this->handler->error($error, $this->options->env);
         }
 
@@ -732,14 +737,25 @@ class Runner {
             'backtrace' => debug_backtrace(),
         );
 
+        // log before anything else, a handler that fails to show the error
+        // must not take the log entry with it
         $this->log->critical("Unhandled Exception: {$error->msg} in '{$error->file}' on line {$error->line}", [
             'exception' => $exception,
             'file' => $error->file,
             'line' => $error->line,
         ]);
 
-        if (isset($this->handler) && is_callable($this->handler, "error")) {
-            $this->handler->error($error, $this->options->env);
+        try {
+            if (isset($this->handler) && is_callable([$this->handler, "error"])) {
+                $content = $this->handler->error($error, $this->options->env);
+                if ($content !== null && $content !== "") {
+                    \Depage\Depage\Runner::sendContent($content);
+                }
+            }
+        } catch (\Throwable $e) {
+            // the handler itself failed, so the error can only be reported
+            // with a plain message
+            $this->log->error("Error handler failed: {$e->getMessage()} in '{$e->getFile()}' on line {$e->getLine()}");
         }
     }
 

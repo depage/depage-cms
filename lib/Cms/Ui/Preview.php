@@ -165,6 +165,8 @@ class Preview extends \Depage\Depage\Ui\Base
      */
     public function error($error, $env)
     {
+        $this->logError($error);
+
         $content = parent::error($error, $env);
 
         $h = new Html("html.tpl", [
@@ -183,6 +185,54 @@ class Preview extends \Depage\Depage\Ui\Base
     }
     // }}}
 
+    // {{{ logError
+    /**
+     * writes an error to the per-class log file
+     *
+     * the errors of the preview ui end in the error box of the page, which
+     * the user can close or reload without a trace left behind. the same
+     * information is written to logs/Depage_Cms_Ui_Preview.log, so that a
+     * failing preview can be analysed afterwards.
+     *
+     * @param   $error (mixed) error message or error object built by
+     *                      Depage\Depage\Ui\Base::_run()
+     *
+     * @return  null
+     */
+    protected function logError($error)
+    {
+        if (is_string($error)) {
+            $this->log->error($error);
+
+            return;
+        }
+
+        $context = [];
+        if ($error->file ?? null) {
+            $context['file'] = $error->file;
+            $context['line'] = $error->line ?? null;
+        }
+        if ($error->exception ?? null) {
+            // monolog writes the stack trace of the exception into the
+            // context, which is more useful than the message alone
+            $context['exception'] = $error->exception;
+        }
+
+        $message = ($error->msg ?? "Error");
+        if ($error->file ?? null) {
+            $message .= " in '{$error->file}' on line {$error->line}";
+        }
+
+        // the request that lead to the error, so that log entries of the
+        // preview ui can be matched with the pages the editors saw
+        $request = $this->urlPath ?? ($_SERVER['REQUEST_URI'] ?? "");
+        if ($request !== "") {
+            $context['url'] = $request;
+        }
+
+        $this->log->error($message, $context);
+    }
+    // }}}
     // {{{ preview
     /**
      * @return  null
@@ -220,7 +270,7 @@ class Preview extends \Depage\Depage\Ui\Base
             $newsletter = \Depage\Cms\Newsletter::loadByName($this->pdo, $this->project, $newsletterName);
 
             if ($newsletter === false) {
-                return $this->error("Newsletter not found", $this->options->env);
+                return $this->error("Newsletter not found: {$urlPath}", $this->options->env);
             }
             $html = $newsletter->transform($this->previewType, $lang);
         } else {
