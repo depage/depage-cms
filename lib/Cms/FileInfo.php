@@ -103,14 +103,18 @@ class FileInfo
         $node->setAttribute("dirname", 'lib/' . dirname($this->fullname));
         $node->setAttribute("fullpath", 'lib/' . $this->fullname);
         $node->setAttribute("extension", $this->ext);
-        $node->setAttribute("isImage", strpos($this->mime, "image/") === 0);
-        $node->setAttribute("isAudio", strpos($this->mime, "audio/") === 0);
-        $node->setAttribute("isVideo", strpos($this->mime, "video/") === 0);
+        $node->setAttribute("isImage", strpos((string) $this->mime, "image/") === 0);
+        $node->setAttribute("isAudio", strpos((string) $this->mime, "audio/") === 0);
+        $node->setAttribute("isVideo", strpos((string) $this->mime, "video/") === 0);
         $node->setAttribute("tag_title", $this->title);
         $node->setAttribute("tag_album", $this->album);
         $node->setAttribute("tag_artist", $this->artist);
-        $node->setAttribute("filemtime", $this->lastmod->getTimestamp());
-        $node->setAttribute("date", $this->lastmod->format("Y-m-d H:i:s"));
+        // lastmod is set for every stored file, but a record with a broken
+        // date should not end the transform: an empty timestamp is valid xml
+        $filemtime = $this->lastmod instanceof \DateTime ? $this->lastmod->getTimestamp() : "";
+        $date = $this->lastmod instanceof \DateTime ? $this->lastmod->format("Y-m-d H:i:s") : "";
+        $node->setAttribute("filemtime", $filemtime);
+        $node->setAttribute("date", $date);
         $node->setAttribute("duration", number_format($this->duration ?? -1, 5));
         $node->setAttribute("displayAspectRatio", number_format($this->displayAspectRatio ?? -1, 5));
 

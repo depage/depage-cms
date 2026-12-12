@@ -214,7 +214,9 @@ class FileLibrary
             $fdate = filemtime($fpath);
             if (!isset($oldFiles[$fname])) {
                 $this->updateFileInfo(null, $folderId, $fname, $fpath);
-            } else if ($oldFiles[$fname]->filesize != $fsize || $oldFiles[$fname]->lastmod->getTimestamp() != $fdate) {
+            } else if ($oldFiles[$fname]->filesize != $fsize
+                || ($oldFiles[$fname]->lastmod instanceof \DateTime && $oldFiles[$fname]->lastmod->getTimestamp() != $fdate)
+            ) {
                 $this->updateFileInfo($oldFiles[$fname]->id, $folderId, $fname, $fpath);
             }
             if (isset($oldFiles[$fname])) {
@@ -707,7 +709,7 @@ class FileLibrary
             "SELECT f.* FROM {$this->tableFiles} AS f
             WHERE folder=:folderId
             ORDER BY filename ASC",
-        [\PDO::MYSQL_ATTR_USE_BUFFERED_QUERY => false]);
+        \Depage\Db\Pdo::unbuffered());
 
         $query->execute([
             'folderId' => $folderId,
@@ -735,7 +737,7 @@ class FileLibrary
 
         $query = $this->pdo->prepare(
             "SELECT DISTINCT f.folder FROM {$this->tableFiles} AS f",
-        [\PDO::MYSQL_ATTR_USE_BUFFERED_QUERY => false]);
+        \Depage\Db\Pdo::unbuffered());
 
         $query->execute();
 
@@ -811,7 +813,7 @@ class FileLibrary
             WHERE {$where}
             ORDER BY filename ASC
             LIMIT :limit",
-        [\PDO::MYSQL_ATTR_USE_BUFFERED_QUERY => false]);
+        \Depage\Db\Pdo::unbuffered());
 
         $query->execute($params);
 
