@@ -30,12 +30,20 @@
         "depage/intl": "dev-main",
         "depage/entity": "dev-main"
     },
-     "config": {
+    "require-dev": {
+        "phpunit/phpunit": "^12.5"
+    },
+    "config": {
         "vendor-dir": "vendor"
     },
     "autoload": {
         "classmap": [
             "lib"
+        ]
+    },
+    "autoload-dev": {
+        "classmap": [
+            "Tests"
         ]
     },
     "bin": [
