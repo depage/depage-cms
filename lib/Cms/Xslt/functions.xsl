@@ -314,9 +314,47 @@
     <!-- }}} -->
     <!-- {{{ dp:transformDoc() -->
     <!--
-        dp:transformDoc(pageid, xpath)
+        dp:transformDoc(docId, lang, subtype)
+
+        the subdocument is loaded through the transformed:// stream with
+        document() instead of a php callback.
+
+        a php function that returns a DOMDocument hands libxslt a node-set
+        that was not built by libxslt itself. on some libxml2 builds (seen
+        with 2.16 on macOS) evaluating an xpath expression over that node-set
+        crashes in php_dom_xpath_callback_dispatch with a null pointer
+        dereference, which killed the whole worker. document() uses the normal
+        loader and returns a regular node-set instead.
+
+        document() also caches its result per url, so a subdocument that is
+        needed several times in one page (the navigation in header and footer,
+        repeated teasers) is only transformed once.
+
+        the old php callback variant is still available as
+        dp:transformDocFunc().
     -->
     <func:function name="dp:transformDoc">
+        <xsl:param name="docId" />
+        <xsl:param name="lang" select="$currentLang"/>
+        <xsl:param name="subtype" select="''" />
+
+        <xsl:variable name="encDocId" select="php:function('Depage\Cms\Xslt\FuncDelegate::urlencode', string($docId))" />
+        <xsl:variable name="encLang" select="php:function('Depage\Cms\Xslt\FuncDelegate::urlencode', string($lang))" />
+        <xsl:variable name="encSubtype" select="php:function('Depage\Cms\Xslt\FuncDelegate::urlencode', string($subtype))" />
+
+        <func:result select="document(concat('transformed://', $encDocId, '/', $encLang, '/', $encSubtype))" />
+    </func:function>
+    <!-- }}} -->
+    <!-- {{{ dp:transformDocFunc() -->
+    <!--
+        dp:transformDocFunc(docId, lang, subtype)
+
+        the subdocument is requested through a php callback that returns a
+        DOMDocument. kept for projects and pages that still call it, but it
+        crashes libxslt on some libxml2 builds (see dp:transformDoc()) and
+        should be replaced by dp:transformDoc().
+    -->
+    <func:function name="dp:transformDocFunc">
         <xsl:param name="docId" />
         <xsl:param name="lang" select="$currentLang"/>
         <xsl:param name="subtype" select="''" />
@@ -435,7 +473,7 @@
     <!-- }}} -->
     <!-- {{{ dp:replaceEmailChars() -->
     <!--
-        dp:urlencode(url)
+        dp:replaceEmailChars(url)
 
         @todo define these automatically
     -->
@@ -546,8 +584,39 @@
     <!--
         dp:fileinfo(libref)
 
+        the file info is loaded through the fileinfo:// stream with document()
+        instead of a php callback.
+
+        a php function that returns a DOMDocument hands libxslt a node-set
+        that was not built by libxslt itself. on some libxml2 builds (seen
+        with 2.16 on macOS) evaluating an xpath expression over that node-set
+        crashes in php_dom_xpath_callback_dispatch with a null pointer
+        dereference, which killed the whole worker. document() uses the normal
+        loader and returns a regular node-set instead.
+
+        document() also caches its result per url, so repeated lookups of the
+        same reference are resolved only once per transform.
+
+        the old php callback variant is still available as dp:fileinfoFunc().
     -->
     <func:function name="dp:fileinfo">
+        <xsl:param name="path" />
+        <xsl:param name="extended" select="true()" />
+
+        <xsl:variable name="ref" select="php:function('Depage\Cms\Xslt\FuncDelegate::urlencode', string($path))" />
+        <func:result select="document(concat('fileinfo://', $ref, '/', string($extended)))" />
+    </func:function>
+    <!-- }}} -->
+    <!-- {{{ dp:fileinfoFunc() -->
+    <!--
+        dp:fileinfoFunc(libref)
+
+        the file info is requested through a php callback that returns a
+        DOMDocument. kept for projects and pages that still call it, but it
+        crashes libxslt on some libxml2 builds (see dp:fileinfo()) and should
+        be replaced by dp:fileinfo().
+    -->
+    <func:function name="dp:fileinfoFunc">
         <xsl:param name="path" />
         <xsl:param name="extended" select="true()" />
 
@@ -650,9 +719,13 @@
             </xsl:for-each>
         </xsl:variable>
 
-        <func:result>
-            <xsl:value-of select="normalize-space($srcset)" />
-        </func:result>
+        <!-- the srcset is computed into a variable first and only the variable
+             is selected here. an <func:result> with element content evaluates
+             its expressions inside libexslt's result handler, and php's xpath
+             callback dispatcher crashes when a php:function is evaluated at
+             that point (SIGSEGV in php_dom_xpath_callback_dispatch). keeping
+             the evaluation out of the result element avoids that path. -->
+        <func:result select="normalize-space($srcset)" />
     </func:function>
     <!-- }}} -->
 

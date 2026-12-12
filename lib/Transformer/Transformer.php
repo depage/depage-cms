@@ -140,6 +140,8 @@ abstract class Transformer
             "libref",
             "libid",
             "pageref",
+            "fileinfo",
+            "transformed",
         ])) {
             throw new \Exception("schema $schema not allowed in xsl transform for '$url'");
         }
@@ -542,11 +544,28 @@ abstract class Transformer
 
         $xsltProc->setParameter("", $params);
 
-        $content = $xsltProc->transformToXml($pageXml);
+        $content = $this->runTransform($xsltProc, $pageXml, [
+            "pagedataId" => $pagedataId,
+            "pageId" => $pageId,
+            "lang" => $lang,
+        ]);
+
         $messages = $this->handleLibXmlErrors();
 
         if (!$content) {
-            $error = "Could not transform the XML document:\n" . implode("\n", $messages);
+            // a failing transform often gives no libxml message (libxslt
+            // aborts without one when a php callback misbehaves or a stream
+            // cannot be opened). the last php callback names the part of the
+            // template that was being evaluated, so record it with the
+            // failure.
+            $this->logTransformFailure($pageId, $pagedataId, $lang, $messages);
+
+            $error = "Could not transform the XML document";
+            if ($messages) {
+                $error .= ":\n" . implode("\n", $messages);
+            } else {
+                $error .= " (no libxml messages, see logs/depage.log)";
+            }
 
             throw new \Exception($error);
         }
@@ -555,8 +574,10 @@ abstract class Transformer
         $this->useAbsolutePaths = $oldUseAbsolutePath;
         $this->useBaseUrl = $oldUseBaseUrl;
 
+
         $cleaner = new \Depage\Html\Cleaner();
         $content = $cleaner->clean($content);
+
 
         if (!is_null($this->transformCache)) {
             $this->transformCache->set($pagedataId, $this->getUsedDocuments(), $content, $templateName, $id);
@@ -584,11 +605,20 @@ abstract class Transformer
 
         $xsltProc->setParameter("", $parameters);
 
-        $content = $xsltProc->transformToXml($xml);
+        $content = $this->runTransform($xsltProc, $xml, [
+            "template" => $this->template,
+        ]);
         $messages = $this->handleLibXmlErrors();
 
         if (!$content) {
-            $error = "Could not transform the XML document:\n" . implode("\n", $messages);
+            $this->logTransformFailure("?", "?", $this->lang, $messages);
+
+            $error = "Could not transform the XML document";
+            if ($messages) {
+                $error .= ":\n" . implode("\n", $messages);
+            } else {
+                $error .= " (no libxml messages, see logs/depage.log)";
+            }
 
             throw new \Exception($error);
         }
@@ -651,6 +681,9 @@ abstract class Transformer
         $xsltProc = $this->getXsltProc($subtype);
 
         $xsltProc->setParameter("", $params);
+
+        $this->registerTransformShutdownLogger();
+        $this->logTransform(["docId" => $docId, "subtype" => $subtype]);
 
         $content = $xsltProc->transformToDoc($pageXml);
         $messages = $this->handleLibXmlErrors();
@@ -776,6 +809,11 @@ abstract class Transformer
          */
         $funcClass = new XsltFunctions($this, $this->fl);
 
+        // the xmldb stream keeps the documents it loaded for the lifetime of
+        // the transform, so the cache is cleared before the streams are set
+        // up for a new transform
+        \Depage\Cms\Streams\XmlDb::resetDocuments();
+
         // register stream to get documents from xmldb
         \Depage\Cms\Streams\XmlDb::registerStream("xmldb", [
             "xmldb" => $this->xmlGetter,
@@ -794,6 +832,20 @@ abstract class Transformer
             "funcClass" => $funcClass,
         ]);
         \Depage\Cms\Streams\Libref::registerStream("libid", [
+            "transformer" => $this,
+            "funcClass" => $funcClass,
+        ]);
+
+        // register stream to get file info through document() instead of a
+        // php callback (see Depage\Cms\Streams\Fileinfo)
+        \Depage\Cms\Streams\Fileinfo::registerStream("fileinfo", [
+            "transformer" => $this,
+            "funcClass" => $funcClass,
+        ]);
+
+        // register stream to get transformed subdocuments through document()
+        // instead of a php callback (see Depage\Cms\Streams\Transformed)
+        \Depage\Cms\Streams\Transformed::registerStream("transformed", [
             "transformer" => $this,
             "funcClass" => $funcClass,
         ]);
@@ -938,6 +990,152 @@ abstract class Transformer
         libxml_clear_errors();
 
         return $messages;
+    }
+    // }}}
+
+    // {{{ logTransformFailure()
+    /**
+     * @brief logTransformFailure
+     *
+     * logs a failed xslt transform with the information needed to find the
+     * cause: the page, the template, the language and the libxml messages.
+     *
+     * libxslt sometimes fails without reporting any message, which used to
+     * leave only an empty "Could not transform the XML document" in the
+     * browser. the entry in the log always names the document that failed.
+     *
+     * @param   $pageId, $pagedataId (int) ids of the page and its data
+     * @param   $lang (string) language of the transform
+     * @param   $messages (array) libxml messages, may be empty
+     *
+     * @return  null
+     */
+    protected function logTransformFailure($pageId, $pagedataId, $lang, array $messages)
+    {
+        $reason = count($messages) ? implode(" | ", $messages) : "no libxml messages";
+
+        // a transform can end with false and no libxml message when a php
+        // callback cannot be dispatched or a stream cannot be opened. record
+        // the state known at this point so the cause is visible in the log.
+        $hints = [];
+        if (!count($messages)) {
+            $hints[] = "registered php callbacks: " . count(\Depage\Cms\Xslt\FuncDelegate::registeredNames());
+            $hints[] = "last php callback: " . (\Depage\Cms\Xslt\FuncDelegate::lastCalled() ?: "-");
+            $hints[] = "Transformer class loaded: " . (class_exists("Depage\\Transformer\\Transformer", false) ? "yes" : "no");
+            $hints[] = "XsltFunctions class loaded: " . (class_exists("Depage\\Transformer\\XsltFunctions", false) ? "yes" : "no");
+        }
+
+        $this->log->error(
+            "transform failed for page {$pageId} (pagedata {$pagedataId}, template '{$this->template}', type '{$this->previewType}', lang '{$lang}'): "
+                . $reason . ($hints ? " [" . implode("; ", $hints) . "]" : ""),
+            [
+                "pageId" => $pageId,
+                "pagedataId" => $pagedataId,
+                "template" => $this->template,
+                "previewType" => $this->previewType,
+                "lang" => $lang,
+                "path" => $this->currentPath,
+            ]
+        );
+    }
+    // }}}
+    // {{{ runTransform()
+    /**
+     * @brief runTransform
+     *
+     * runs the xslt transformation and logs what was transformed, so that a
+     * failing preview can be traced back to the document and the template
+     * that caused it. the libxslt internals can also fail hard, for example
+     * on a malformed document or a stylesheet that recurses too deep, and
+     * then the script ends without an exception; the shutdown function
+     * registered here logs those cases as well.
+     *
+     * @param   $xsltProc (object) the xslt processor with the imported
+     *                    stylesheet
+     * @param   $pageXml (object) the document to transform
+     * @param   $context (array) information about the current transform,
+     *                    written to the log
+     *
+     * @return  string|false the transformed document, false on failure
+     */
+    protected function runTransform($xsltProc, $pageXml, $context = [])
+    {
+        $this->registerTransformShutdownLogger();
+
+        $this->logTransform($context);
+
+        return $xsltProc->transformToXml($pageXml);;
+    }
+    // }}}
+
+    // {{{ logTransform()
+    /**
+     * @brief logTransform
+     *
+     * writes the context of the current transform to the log, so that the
+     * entry can be matched with the page and the template that were used.
+     *
+     * @param   $context (array) information about the current transform
+     *
+     * @return  null
+     */
+    protected function logTransform($context)
+    {
+        $parts = [];
+        foreach ($context as $key => $value) {
+            if ($value === null || $value === "") {
+                continue;
+            }
+            $parts[] = "{$key}={$value}";
+        }
+
+        $this->log->debug(
+            "transform: " . implode(" ", $parts) .
+            " (template: {$this->template}, previewType: {$this->previewType}, lang: {$this->lang})"
+        );
+    }
+    // }}}
+
+    // {{{ registerTransformShutdownLogger()
+    /**
+     * @brief registerTransformShutdownLogger
+     *
+     * registers a shutdown function that logs a fatal error of the current
+     * request. a hard failure inside libxslt, for example a segmentation
+     * fault or an out of memory condition, ends the script without an
+     * exception, so neither the error handler of the runner nor the error
+     * method of the ui handler is called and the failure would stay
+     * invisible. the shutdown function runs in that case and writes the
+     * error to the log.
+     *
+     * the function is registered once per request, the guard keeps the
+     * shutdown function list from growing over many transforms.
+     *
+     * @return  null
+     */
+    protected function registerTransformShutdownLogger()
+    {
+        static $registered = false;
+
+        if ($registered) {
+            return;
+        }
+        $registered = true;
+
+        register_shutdown_function(function () {
+            $error = error_get_last();
+
+            // only fatal errors end the script without an exception, the
+            // other types are handled by the error handler of the runner
+            if ($error === null || !in_array($error['type'], [E_ERROR, E_PARSE, E_CORE_ERROR, E_COMPILE_ERROR, E_USER_ERROR])) {
+                return;
+            }
+
+            $log = \Depage\Log\LogFactory::factory([], "transformer");
+            $log->critical(
+                "Fatal error during transform: {$error['message']} in '{$error['file']}' on line {$error['line']}"
+            );
+        });
     }
     // }}}
 
