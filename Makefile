@@ -6,9 +6,16 @@ VERSION = $(shell cat lib/Depage/version.txt)
 # path of the deployment, the directory that holds public/, conf/ and logs/
 WWWPATH = /var/www/depage-cms/
 
-.PHONY: all min assets watch locale locale-php push pushdev pushlive doc clean tags run-taskrunner run-socketserver run-scheduler
+.PHONY: all min assets watch locale locale-php push pushdev pushlive doc clean tags run-taskrunner run-socketserver run-scheduler test
 
 all: locale min
+
+# run the phpunit suite (unit tests, no database needed)
+test: vendor/bin/phpunit
+	vendor/bin/phpunit --configuration Tests/PhpUnit.xml Tests/
+
+vendor/bin/phpunit: composer.json
+	composer install
 
 # build javascript and css bundles from src/js and src/sass
 # into public/assets/js and public/assets/css
@@ -44,6 +51,7 @@ Docs/html/de/index.html: Docs/de/Doxyfile Docs/de/*.md Docs/de/DoxygenLayout.xml
 
 clean:
 	$(RM) Docs/depage-docu/ Docs/html/
+	$(RM) .phpunit.cache
 
 run-taskrunner:
 	cd $(WWWPATH) ; sudo -u _www $(PHP) -f lib/Tasks/TaskRunner.php -- --dp-path $(WWWPATH) --conf-url https://localhost/depage-cms/ --watch
