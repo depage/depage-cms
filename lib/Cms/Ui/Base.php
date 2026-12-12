@@ -165,7 +165,7 @@ class Base extends \Depage\Depage\Ui\Base
     // {{{ toolbar
     protected function toolbar()
     {
-        if ($this->authUser = $this->auth->enforceLazy()) {
+        if (!empty($this->auth) && $this->authUser = $this->auth->enforceLazy()) {
             $project = "";
             if (!empty($this->projectName)) {
                 $project = $this->getProject($this->projectName);
