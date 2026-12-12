@@ -687,12 +687,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/depage/depage-forms.git",
-                "reference": "8e025bb848397336e3e0f064ee87cc543a6e72b6"
+                "reference": "d9c5552b71b1b0b3a00e79c990d794f633fc1ffd"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/depage/depage-forms/zipball/8e025bb848397336e3e0f064ee87cc543a6e72b6",
-                "reference": "8e025bb848397336e3e0f064ee87cc543a6e72b6",
+                "url": "https://api.github.com/repos/depage/depage-forms/zipball/d9c5552b71b1b0b3a00e79c990d794f633fc1ffd",
+                "reference": "d9c5552b71b1b0b3a00e79c990d794f633fc1ffd",
                 "shasum": ""
             },
             "require": {
@@ -709,6 +709,7 @@
             "suggest": {
                 "gregwar/captcha": "Needed to generate the Captcha element"
             },
+            "default-branch": true,
             "type": "library",
             "autoload": {
                 "psr-4": {
@@ -750,7 +751,7 @@
                 "source": "https://github.com/depage/depage-forms"
             },
             "time": "2018-01-20T00:00:00+00:00",
-            "published-time": "2026-12-11T10:15:41+00:00"
+            "published-time": "2026-12-12T08:26:29+00:00"
         },
         {
             "name": "depage/http",
@@ -1236,12 +1237,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/depage/depage-search.git",
-                "reference": "8eeb69e281eb97010fa8d5ffb51f45ce3d6dd42d"
+                "reference": "7faa86cdca5129f9ef376fe0f434be4dc334957c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/depage/depage-search/zipball/8eeb69e281eb97010fa8d5ffb51f45ce3d6dd42d",
-                "reference": "8eeb69e281eb97010fa8d5ffb51f45ce3d6dd42d",
+                "url": "https://api.github.com/repos/depage/depage-search/zipball/7faa86cdca5129f9ef376fe0f434be4dc334957c",
+                "reference": "7faa86cdca5129f9ef376fe0f434be4dc334957c",
                 "shasum": ""
             },
             "require": {
@@ -1287,7 +1288,7 @@
                 "source": "https://github.com/depage/depage-search"
             },
             "time": "2016-06-29T00:00:00+00:00",
-            "published-time": "2026-12-11T10:37:14+00:00"
+            "published-time": "2026-12-11T15:24:45+00:00"
         },
         {
             "name": "depage/session",
