@@ -7,6 +7,42 @@ class XmlDb extends Base
     protected static $parameters = [];
     protected $xmldb = null;
 
+    // {{{ documents cache
+    /**
+     * documents that were already loaded through this stream
+     *
+     * a transform asks for the same xmldb document several times, e.g. the
+     * pages document from dp:getPageNode() and from the navigation in the
+     * templates. the xmldb document cache would still load and rebuild the
+     * document on every request, and every load walks the tree and runs the
+     * doctype handler, so the serialized result is kept for the lifetime of
+     * the stream, which is the transform.
+     *
+     * the key contains the document name and the xpath, so a partial load
+     * through getDocXmlXpath() is cached separately from the whole document.
+     * the used documents are still registered on every open, so the
+     * transform cache knows the dependencies.
+     *
+     * @var array
+     */
+    protected static $documents = [];
+    // }}}
+
+    // {{{ resetDocuments()
+    /**
+     * forgets the cached documents
+     *
+     * registered by the transformer before the streams are set up, so that
+     * a new transform never sees documents from a previous one.
+     *
+     * @return null
+     */
+    public static function resetDocuments()
+    {
+        self::$documents = [];
+    }
+    // }}}
+
     // {{{ stream_open()
     public function stream_open($path, $mode, $options, &$opened_path)
     {
@@ -15,6 +51,19 @@ class XmlDb extends Base
         $url = parse_url($path);
         $docName = $url['host'] ?? '';
         $xpath = isset($url['path']) ? substr($url['path'], 1) : '';
+        $cacheKey = $docName . "\0" . $xpath;
+
+        if (isset(self::$documents[$cacheKey])) {
+            [, $serialized] = self::$documents[$cacheKey];
+
+            if (isset($this->transformer)) {
+                $this->transformer->addToUsedDocuments(self::$documents[$cacheKey][0]);
+            }
+
+            $this->data = $serialized;
+
+            return true;
+        }
 
         if (!empty($docName) && $docId = $this->xmldb->docExists($docName)) {
             if (!empty($xpath)) {
@@ -47,6 +96,8 @@ class XmlDb extends Base
                 }
             }
             $this->data = $data->saveXML();
+
+            self::$documents[$cacheKey] = [$docId, $this->data];
 
             return true;
         } else {

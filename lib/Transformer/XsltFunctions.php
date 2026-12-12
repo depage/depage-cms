@@ -23,8 +23,26 @@ class XsltFunctions
      * @brief fl
      **/
     protected $fl;
+
+    // {{{ memo
+    /**
+     * per-transform memo for the xsl callbacks
+     *
+     * the same reference is often resolved several times while one page is
+     * transformed (the same image in a list, the same css file in the head,
+     * ...). every call goes through the php/xsl callback bridge, which is
+     * slow and, in some php versions, fragile, so the answers of the pure
+     * lookup functions are kept for the lifetime of the transform.
+     *
+     * the entries are keyed by the function and its arguments, the instance
+     * is created per transform by the transformer, so nothing leaks between
+     * requests.
+     *
+     * @var array
+     **/
+    protected $memo = [];
     // }}}
-    // {{{ __construct()
+    // {{{ __construct()
     /**
      * @brief __construct
      *
@@ -48,6 +66,11 @@ class XsltFunctions
      **/
     public function getLibRef($path, $absolute = false)
     {
+        $memoKey = "getLibRef\0{$path}\0" . (int) $absolute . "\0" . (int) $this->transformer->useAbsolutePaths . (int) $this->transformer->useBaseUrl . "\0" . $this->transformer->currentPath;
+        if (array_key_exists($memoKey, $this->memo)) {
+            return $this->memo[$memoKey];
+        }
+
         $p = $this->fl->toLibref($path);
 
         if ($p) $path = $p;
@@ -67,7 +90,7 @@ class XsltFunctions
             $path = $url->getRelativePathTo($path);
         }
 
-        return $path;
+        return $this->memo[$memoKey] = $path;
     }
     // }}}
     // {{{ getPageRef()
@@ -82,6 +105,12 @@ class XsltFunctions
         if ($lang === null) {
             $lang = $this->transformer->lang;
         }
+
+        $memoKey = "getPageRef\0{$pageId}\0{$lang}\0" . (int) $absolute . "\0" . (int) $this->transformer->useAbsolutePaths . (int) $this->transformer->useBaseUrl . "\0" . $this->transformer->currentPath;
+        if (array_key_exists($memoKey, $this->memo)) {
+            return $this->memo[$memoKey];
+        }
+
         $path = "";
 
         $xmlnav = $this->transformer->getXmlNav();
@@ -103,12 +132,18 @@ class XsltFunctions
             //$path = preg_replace("/\.php$/", ".html", $path);
         }
 
-        return $path;
+        return $this->memo[$memoKey] = $path;
     }
     // }}}
     // {{{ fileinfo
     /**
      * gets fileinfo for libref path
+     *
+     * the result is always a valid <file> element: a lookup that fails, a
+     * database error or a broken file record are reported as
+     * exists="false" instead of ending the xslt transform, so that a single
+     * broken file cannot take the whole page down. the error is logged, so
+     * that the failing reference can be found afterwards.
      *
      * @public
      *
@@ -117,17 +152,90 @@ class XsltFunctions
      * @return    $xml (xml) file info as xml string
      */
     public function fileinfo($path, $extended = "true") {
-        $info = $this->fl->getFileInfoByRef($path);
-
-        if (!$info) {
-            $xml = "<file exists=\"false\" />";
-            $doc = new \DOMDocument();
-            $doc->loadXML($xml);
-
-            return $doc;
+        $memoKey = "fileinfo\0{$path}\0{$extended}";
+        // the memo stores the serialized document, not the object: libxslt
+        // takes ownership of the nodes it receives, so handing the same
+        // DOMDocument to the transform twice is a use-after-free. parsing a
+        // new document from the cached string keeps the memoisation without
+        // sharing nodes.
+        if (isset($this->memo[$memoKey])) {
+            return $this->documentFromString($this->memo[$memoKey]);
         }
 
-        return $info->toXml();
+        try {
+            $info = $this->fl->getFileInfoByRef($path);
+
+            if (!$info) {
+                return $this->rememberFileInfo($memoKey, $this->emptyFileInfo());
+            }
+
+            $doc = $info->toXml();
+
+            return $this->rememberFileInfo($memoKey, $doc);
+        } catch (\Throwable $e) {
+            $log = \Depage\Log\LogFactory::factory([], "transformer");
+            $log->error(
+                "dp:fileinfo failed for '{$path}': {$e->getMessage()}",
+                [
+                    'path' => $path,
+                    'exception' => $e,
+                ]
+            );
+
+            return $this->rememberFileInfo($memoKey, $this->emptyFileInfo());
+        }
+    }
+    // }}}
+    // {{{ rememberFileInfo
+    /**
+     * caches the serialized document and returns the document itself
+     *
+     * @param string      $key
+     * @param \DOMDocument $doc
+     *
+     * @return \DOMDocument
+     */
+    protected function rememberFileInfo($key, \DOMDocument $doc)
+    {
+        $this->memo[$key] = $doc->saveXML();
+
+        return $doc;
+    }
+    // }}}
+    // {{{ documentFromString
+    /**
+     * builds a fresh document from a serialized one
+     *
+     * @param string $xml
+     *
+     * @return \DOMDocument
+     */
+    protected function documentFromString($xml)
+    {
+        $doc = new \DOMDocument();
+        @$doc->loadXML($xml);
+
+        return $doc;
+    }
+    // }}}
+    // {{{ emptyFileInfo
+    /**
+     * builds the <file exists="false"/> element
+     *
+     * the element is the answer to a reference that cannot be resolved, so
+     * that the xsl transform can continue with a valid document.
+     *
+     * @protected
+     *
+     * @return    \DOMDocument
+     */
+    protected function emptyFileInfo() {
+        $doc = new \DOMDocument();
+        $node = $doc->createElement("file");
+        $node->setAttribute("exists", "false");
+        $doc->appendChild($node);
+
+        return $doc;
     }
     // }}}
     // {{{ urlinfo
