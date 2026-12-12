@@ -9,6 +9,19 @@ class TransformCache
     protected $projectName;
     protected $cache;
     protected $tableName;
+
+    // {{{ traces
+    /**
+     * whether the cache lifecycle is traced
+     *
+     * set with DEPAGE_TRANSFORM_TRACE=1, the same switch the transformer uses.
+     * the traces show which transform entries are invalidated, created and
+     * served from cache, which is needed to find out why a page keeps a stale
+     * render after the page tree changed.
+     *
+     * @var bool
+     */
+    protected $traces = false;
     // }}}
 
     // {{{ __construct()
@@ -25,6 +38,29 @@ class TransformCache
         $this->projectName = $projectName;
         $this->cache = \Depage\Cache\Cache::factory("transform/{$this->projectName}");
         $this->tableName = $this->pdo->prefix . "_proj_" . $this->projectName . "_transform_used_docs";
+
+        $this->traces = getenv("DEPAGE_TRANSFORM_TRACE") === "1";
+    }
+    // }}}
+    // {{{ trace()
+    /**
+     * @brief trace
+     *
+     * writes a cache trace line when DEPAGE_TRANSFORM_TRACE=1 is set.
+     *
+     * @param string $message
+     *
+     * @return null
+     */
+    protected function trace($message)
+    {
+        if (!$this->traces) {
+            return;
+        }
+
+        // the cache and the transformer trace to the same file, so one
+        // request reads as a single timeline in logs/transform-trace.log
+        \Depage\Log\LogFactory::traceLogger()->debug("depage-transform-cache: " . $message);
     }
     // }}}
     // {{{ exists()
@@ -84,6 +120,11 @@ class TransformCache
     {
         $usedDocuments[] = $docId;
         $cachePath = $this->getCachePathFor($docId, $templateName, $subId);
+
+        $this->trace(
+            "set: transformId={$docId} template='{$templateName}' subId='{$subId}' deps=[" . implode(",", $usedDocuments) . "]"
+                . " bytes=" . strlen((string) $content)
+        );
 
         $this->cache->setFile($cachePath, $content);
 
@@ -151,13 +192,24 @@ class TransformCache
         ]);
         $deleteQuery = $this->pdo->prepare("DELETE FROM {$this->tableName} WHERE transformId = ? AND template = ?");
 
+        $matched = [];
         while ($result = $query->fetchObject()) {
+            $matched[] = $result->transformId . "/" . $result->template;
             $deleteQuery->execute([
                 $result->transformId,
                 $result->template,
             ]);
             $this->delete($result->transformId, $result->template, $subId);
         }
+
+        // the matched list shows which transforms were invalidated for a
+        // changed document. an empty list means the dependency was not
+        // recorded when the transform was cached, which is why a page keeps
+        // its stale render after the page tree changed.
+        $this->trace(
+            "clearFor: docId={$docId} template LIKE '{$templateName}%' subId='{$subId}' matched=" . count($matched)
+                . " [" . implode(", ", $matched) . "]"
+        );
     }
     // }}}
     // {{{ clearAll()

@@ -51,7 +51,31 @@ class XmlDb extends Base
         $url = parse_url($path);
         $docName = $url['host'] ?? '';
         $xpath = isset($url['path']) ? substr($url['path'], 1) : '';
-        $cacheKey = $docName . "\0" . $xpath;
+
+        // the pages document is served in two variants and one request can need
+        // both of them at the same time: the page transform reads it with the
+        // @status the active url would carry, while a subdocument (nav, content,
+        // teaser) only needs the tree and never reads @status. the variants are
+        // cached separately so an un-statused copy loaded while running a
+        // subdocument can never be served to the page transform, which has to
+        // tell the active page from it. the variant follows the transform that
+        // asks for the document, so templates do not need to change.
+        $context = isset($this->funcClass) ? $this->funcClass->context() : null;
+        $withStatus = false;
+        $statusUrl = null;
+        if ($docName === 'pages') {
+            if ($context !== null) {
+                if ($context->subtype === "_") {
+                    $withStatus = true;
+                    $statusUrl = $context->currentPath;
+                }
+            } else if (isset($this->transformer) && $this->transformer->currentSubtype == "") {
+                // fallback for stream use outside a tracked transform
+                $withStatus = true;
+                $statusUrl = $this->transformer->currentPath;
+            }
+        }
+        $cacheKey = $docName . "\0" . $xpath . "\0" . ($withStatus ? "status:" . $statusUrl : "raw");
 
         if (isset(self::$documents[$cacheKey])) {
             [, $serialized] = self::$documents[$cacheKey];
@@ -90,9 +114,13 @@ class XmlDb extends Base
                 $xmlnav->routeHtmlThroughPhp = $this->transformer->routeHtmlThroughPhp;
                 $xmlnav->setPageXml($data);
 
-                // only add status attributes when transforming main page document
-                if ($this->transformer->currentSubtype == "") {
-                    $xmlnav->addStatusAttributes($xmlnav->getPageXml(), $this->transformer->currentPath);
+                // only the page transform (not a subdocument that is pulled in
+                // during it) reads the @status attributes, so only that load
+                // applies them. the cache key above keeps the two variants
+                // apart, so a raw copy is never served where a statused one is
+                // needed.
+                if ($withStatus) {
+                    $xmlnav->addStatusAttributes($xmlnav->getPageXml(), $statusUrl);
                 }
             }
             $this->data = $data->saveXML();

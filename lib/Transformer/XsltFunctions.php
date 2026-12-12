@@ -24,6 +24,22 @@ class XsltFunctions
      **/
     protected $fl;
 
+    // {{{ contexts
+    /**
+     * stack of per-transform contexts
+     *
+     * a page transform and the subdocuments it pulls in run nested inside each
+     * other on the same processor, so each transform pushes its own context and
+     * pops it when it is done. the callbacks always read the top of the stack,
+     * which is the transform that is currently running. the outer transform's
+     * context is untouched by an inner one, so no values have to be saved and
+     * restored around a nested transform.
+     *
+     * @var array
+     **/
+    protected $contexts = [];
+    // }}}
+
     // {{{ memo
     /**
      * per-transform memo for the xsl callbacks
@@ -56,6 +72,55 @@ class XsltFunctions
         $this->fl = $fl;
     }
     // }}}
+    // {{{ pushContext()
+    /**
+     * @brief pushContext
+     *
+     * makes context the state of the transform that is starting. use
+     * popContext() when it is done.
+     *
+     * @param \Depage\Transformer\TransformContext $context
+     *
+     * @return null
+     **/
+    public function pushContext(TransformContext $context)
+    {
+        $this->contexts[] = $context;
+    }
+    // }}}
+    // {{{ popContext()
+    /**
+     * @brief popContext
+     *
+     * @return null
+     **/
+    public function popContext()
+    {
+        array_pop($this->contexts);
+    }
+    // }}}
+    // {{{ context()
+    /**
+     * @brief context
+     *
+     * the context of the transform that is currently running
+     *
+     * @return \Depage\Transformer\TransformContext
+     **/
+    public function context()
+    {
+        $context = end($this->contexts);
+        if ($context === false) {
+            // a callback that is reached without a pushed context: fall back to
+            // the transformer's state so an unset context never breaks a page
+            $context = new TransformContext("_", $this->transformer->lang, $this->transformer->currentPath);
+            $context->useAbsolutePaths = $this->transformer->useAbsolutePaths;
+            $context->useBaseUrl = $this->transformer->useBaseUrl;
+        }
+
+        return $context;
+    }
+    // }}}
 
     // {{{ getLibRef()
     /**
@@ -66,7 +131,8 @@ class XsltFunctions
      **/
     public function getLibRef($path, $absolute = false)
     {
-        $memoKey = "getLibRef\0{$path}\0" . (int) $absolute . "\0" . (int) $this->transformer->useAbsolutePaths . (int) $this->transformer->useBaseUrl . "\0" . $this->transformer->currentPath;
+        $context = $this->context();
+        $memoKey = "getLibRef\0{$path}\0" . (int) $absolute . "\0" . (int) $context->useAbsolutePaths . (int) $context->useBaseUrl . "\0" . $context->currentPath;
         if (array_key_exists($memoKey, $this->memo)) {
             return $this->memo[$memoKey];
         }
@@ -81,12 +147,12 @@ class XsltFunctions
 
         if ($absolute != "relative" && !empty($this->transformer->baseUrlStatic) && $this->transformer->baseUrl != $this->transformer->baseUrlStatic) {
             $path = $this->transformer->baseUrlStatic . $path;
-        } else if ($absolute == "absolute" || $this->transformer->useAbsolutePaths) {
+        } else if ($absolute == "absolute" || $context->useAbsolutePaths) {
             $path = $this->transformer->baseUrl . $path;
-        } else if ($absolute != "relative" && $this->transformer->useBaseUrl) {
+        } else if ($absolute != "relative" && $context->useBaseUrl) {
             $path = $path;
         } else {
-            $url = new \Depage\Http\Url($this->transformer->currentPath);
+            $url = new \Depage\Http\Url($context->currentPath);
             $path = $url->getRelativePathTo($path);
         }
 
@@ -102,15 +168,15 @@ class XsltFunctions
      **/
     public function getPageRef($pageId, $lang = null, $absolute = false)
     {
+        $context = $this->context();
         if ($lang === null) {
-            $lang = $this->transformer->lang;
+            $lang = $context->lang;
         }
 
-        $memoKey = "getPageRef\0{$pageId}\0{$lang}\0" . (int) $absolute . "\0" . (int) $this->transformer->useAbsolutePaths . (int) $this->transformer->useBaseUrl . "\0" . $this->transformer->currentPath;
-        if (array_key_exists($memoKey, $this->memo)) {
-            return $this->memo[$memoKey];
-        }
-
+        // deliberately not memoised: the page reference depends on the pages
+        // document, and a page that is added or renamed during the same
+        // request would otherwise keep the url from before the change for the
+        // rest of the transform. the lookup itself is a map access.
         $path = "";
 
         $xmlnav = $this->transformer->getXmlNav();
@@ -120,19 +186,19 @@ class XsltFunctions
             $path = $lang . $url;
         }
 
-        if ($absolute == "absolute" || $this->transformer->useAbsolutePaths) {
+        if ($absolute == "absolute" || $context->useAbsolutePaths) {
             $path = $this->transformer->baseUrl . $path;
-        } else if ($this->transformer->useBaseUrl) {
+        } else if ($context->useBaseUrl) {
             $path = $path;
         } else {
-            $url = new \Depage\Http\Url($this->transformer->currentPath);
+            $url = new \Depage\Http\Url($context->currentPath);
             $path = $url->getRelativePathTo($path);
         }
         if ($this->transformer->routeHtmlThroughPhp) {
             //$path = preg_replace("/\.php$/", ".html", $path);
         }
 
-        return $this->memo[$memoKey] = $path;
+        return $path;
     }
     // }}}
     // {{{ fileinfo
@@ -238,6 +304,37 @@ class XsltFunctions
         return $doc;
     }
     // }}}
+    // {{{ urlPathEncode
+    /**
+     * escapes a string so it can be used as a path segment in an xsl stream url
+     *
+     * only the characters that would break the uri are escaped: '%' itself,
+     * the space (not valid in a uri), and '#' and '?' which would start the
+     * fragment or the query. '/' and ':' are kept, so a reference like
+     * 'libref://folder/file.jpg' stays readable and document() can still
+     * resolve it.
+     *
+     * libxslt percent-decodes the uri once before handing it to the stream,
+     * so the stream receives the original characters again. rawurlencode()
+     * cannot be used here: it encodes ':' and '/', and after that single
+     * decode the url is broken again.
+     *
+     * @public
+     *
+     * @param    $value (string) value to escape
+     *
+     * @return    string
+     */
+    public function urlPathEncode($value)
+    {
+        return strtr((string) $value, [
+            '%' => '%25',
+            ' ' => '%20',
+            '#' => '%23',
+            '?' => '%3F',
+        ]);
+    }
+    // }}}
     // {{{ urlinfo
     /**
      * gets urlinfo for url
@@ -316,8 +413,9 @@ class XsltFunctions
      **/
     public function setUseAbsolutePaths()
     {
-        $this->transformer->useAbsolutePaths = true;
-        $this->transformer->useBaseUrl = false;
+        $context = $this->context();
+        $context->useAbsolutePaths = true;
+        $context->useBaseUrl = false;
 
         return "<true />";
     }
@@ -331,7 +429,7 @@ class XsltFunctions
      **/
     public function getUseAbsolutePaths()
     {
-        return $this->transformer->useAbsolutePaths;
+        return $this->context()->useAbsolutePaths;
     }
     // }}}
     // {{{ setUseBaseUrl()
@@ -343,8 +441,9 @@ class XsltFunctions
      **/
     public function setUseBaseUrl()
     {
-        $this->transformer->useBaseUrl = true;
-        $this->transformer->useAbsolutePaths = false;
+        $context = $this->context();
+        $context->useBaseUrl = true;
+        $context->useAbsolutePaths = false;
 
         return "<true />";
     }
@@ -358,7 +457,7 @@ class XsltFunctions
      **/
     public function getUseBaseUrl()
     {
-        return $this->transformer->useBaseUrl;
+        return $this->context()->useBaseUrl;
     }
     // }}}
     // {{{ changeSrc()
@@ -372,7 +471,7 @@ class XsltFunctions
      * @return    $xml (xml) file info as xml string
      */
     public function changeSrc($source) {
-        $url = new \Depage\Http\Url($this->transformer->currentPath);
+        $url = new \Depage\Http\Url($this->context()->currentPath);
         $newSource = "";
         $posOffset = 0;
         // @todo check libref:/(/)
@@ -405,7 +504,7 @@ class XsltFunctions
             "-",
             "_",
         );
-        if ($this->transformer->lang == "de") {
+        if ($this->context()->lang == "de") {
             $repl = array(
                 " *at* ",
                 " *punkt* ",

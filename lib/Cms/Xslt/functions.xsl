@@ -338,11 +338,17 @@
         <xsl:param name="lang" select="$currentLang"/>
         <xsl:param name="subtype" select="''" />
 
-        <xsl:variable name="encDocId" select="php:function('Depage\Cms\Xslt\FuncDelegate::urlencode', string($docId))" />
-        <xsl:variable name="encLang" select="php:function('Depage\Cms\Xslt\FuncDelegate::urlencode', string($lang))" />
-        <xsl:variable name="encSubtype" select="php:function('Depage\Cms\Xslt\FuncDelegate::urlencode', string($subtype))" />
+        <xsl:variable name="encDocId" select="php:function('Depage\Cms\Xslt\FuncDelegate::urlPathEncode', string($docId))" />
+        <xsl:variable name="encLang" select="php:function('Depage\Cms\Xslt\FuncDelegate::urlPathEncode', string($lang))" />
+        <xsl:variable name="encSubtype" select="php:function('Depage\Cms\Xslt\FuncDelegate::urlPathEncode', string($subtype))" />
+        <!-- an empty document id cannot be transformed and an empty lang or
+             subtype would leave a '//' in the path that cannot be told apart
+             from a missing segment. the markers keep the url well formed. -->
+        <xsl:variable name="docIdUrl" select="dp:choose($encDocId = '', 'empty', $encDocId)" />
+        <xsl:variable name="langUrl" select="dp:choose($encLang = '', 'none', $encLang)" />
+        <xsl:variable name="subtypeUrl" select="dp:choose($encSubtype = '', 'none', $encSubtype)" />
 
-        <func:result select="document(concat('transformed://', $encDocId, '/', $encLang, '/', $encSubtype))" />
+        <func:result select="document(concat('transformed://doc/', $docIdUrl, '/', $langUrl, '/', $subtypeUrl))" />
     </func:function>
     <!-- }}} -->
     <!-- {{{ dp:transformDocFunc() -->
@@ -601,10 +607,16 @@
     -->
     <func:function name="dp:fileinfo">
         <xsl:param name="path" />
+        <!-- kept for source compatibility: the file info is read from the
+             database either way, so there is no basic and extended variant -->
         <xsl:param name="extended" select="true()" />
 
-        <xsl:variable name="ref" select="php:function('Depage\Cms\Xslt\FuncDelegate::urlencode', string($path))" />
-        <func:result select="document(concat('fileinfo://', $ref, '/', string($extended)))" />
+        <xsl:variable name="ref" select="php:function('Depage\Cms\Xslt\FuncDelegate::urlPathEncode', string($path))" />
+        <!-- an empty reference would produce 'fileinfo://ref/', which is a
+             valid url but names no file. the marker keeps it well formed and
+             lets the stream answer with exists="false". -->
+        <xsl:variable name="refUrl" select="dp:choose($ref = '', 'empty', $ref)" />
+        <func:result select="document(concat('fileinfo://ref/', $refUrl))" />
     </func:function>
     <!-- }}} -->
     <!-- {{{ dp:fileinfoFunc() -->

@@ -32,14 +32,46 @@ class Transformed extends Base
     {
         $this->init();
 
+        // the url is transformed://doc/<docId>/<lang>/<subtype>. the first
+        // segment is a fixed marker, so the parts are unambiguous even when
+        // the document id is a name like 'pages'
         $url = parse_url($path);
-        $docId = rawurldecode($url['host'] ?? '');
-        $parts = explode("/", ltrim($url['path'] ?? '', "/"));
-        $lang = rawurldecode($parts[0] ?? '');
-        $subtype = rawurldecode($parts[1] ?? '');
+        $path = ltrim($url['path'] ?? '', "/");
+        if (str_starts_with($path, 'doc/')) {
+            $path = substr($path, 4);
+        }
 
-        if ($docId === '') {
-            return false;
+        $parts = explode("/", $path);
+        $docId = $parts[0] ?? '';
+        $lang = $parts[1] ?? '';
+        $subtype = $parts[2] ?? '';
+
+        // markers for empty arguments, see dp:transformDoc()
+        if ($lang === 'none') {
+            $lang = '';
+        }
+        if ($subtype === 'none') {
+            $subtype = '';
+        }
+
+        // libxslt caches document() by the literal url for the whole transform
+        // run. logging every url shows whether the page and one of its
+        // subdocuments resolve to the same url and therefore share that cache,
+        // which would hand one of them the other's document.
+        if (isset($this->transformer)) {
+            $this->transformer->traceStream(
+                "transformed stream: url='{$path}' docId='{$docId}' lang='{$lang}' subtype='" . ($subtype === "" ? "_" : $subtype) . "'"
+            );
+        }
+
+        // an empty document id cannot be transformed; answer with an empty
+        // document so callers get an empty node-set instead of an error
+        if ($docId === '' || $docId === 'empty') {
+            $doc = new \DOMDocument();
+            $doc->appendChild($doc->createElement("document"));
+            $this->data = $doc->saveXML();
+
+            return true;
         }
 
         $doc = $this->transformer->transformSubdoc($docId, $lang, $subtype);

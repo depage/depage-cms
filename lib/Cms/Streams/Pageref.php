@@ -15,7 +15,10 @@ class Pageref extends Base {
         $parts = explode("/", $url['path']);
 
         $pageId = $url['host'];
-        $lang = isset($parts[1]) ? $parts[1] : $this->transformer->lang;
+        // the language is resolved from the running transform's context when
+        // the url does not name one, so a nested subdocument keeps its own
+        // language instead of the transformer's last one.
+        $lang = isset($parts[1]) && $parts[1] !== "" ? $parts[1] : null;
         $absolute = isset($parts[2]) ? $parts[2] : "";
 
         $this->data = '<return>' . htmlspecialchars($this->funcClass->getPageRef($pageId, $lang, $absolute)) . '</return>';

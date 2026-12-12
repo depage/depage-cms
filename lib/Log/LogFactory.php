@@ -207,6 +207,26 @@ class LogFactory
             : Logger::DEBUG;
     }
     // }}}
+    // {{{ traceLogger()
+    /**
+     * builds the logger for the transform trace
+     *
+     * the trace is written to a separate file in the logs directory, not to
+     * the web server's error log, so that it can be switched on per request
+     * (DEPAGE_TRANSFORM_TRACE=1) without flooding the error log and can be
+     * tailed on its own. it is never written to depage.log either, so the
+     * regular application log stays readable.
+     *
+     * @return \Monolog\Logger
+     */
+    public static function traceLogger()
+    {
+        return self::factory([
+            'file' => DEPAGE_LOGS_PATH . "transform-trace.log",
+            'level' => 'debug',
+        ], "transform-trace");
+    }
+    // }}}
 }
 
 /* vim:set ft=php sw=4 sts=4 fdm=marker et : */

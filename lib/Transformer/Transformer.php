@@ -11,6 +11,7 @@ abstract class Transformer
     protected $addonsPath;
     protected $xsltProc = null;
     protected $xsltProcs = [];
+    protected $funcClass = null;
     protected $xsltCache = null;
     protected $xmlnav = null;
     protected $isLive = false;
@@ -19,6 +20,26 @@ abstract class Transformer
     protected $aliases = [];
     protected $addons = [];
     protected $log;
+
+    // {{{ traces
+    /**
+     * whether the resolution and cache traces are written
+     *
+     * the traces are meant for debugging the preview and are switched on with
+     * an environment variable, so they can be enabled on a production server
+     * without changing its log level:
+     *
+     *     DEPAGE_TRANSFORM_TRACE=1
+     *
+     * they are written to logs/transform-trace.log, a separate file from the
+     * application log, so a single request can be traced without flooding the
+     * web server error log.
+     *
+     * @var bool
+     */
+    protected $traces = false;
+    // }}}
+    protected $traceLog = null;
     protected $fl;
     protected $transformCache;
     protected $previewType = "pre";
@@ -77,8 +98,20 @@ abstract class Transformer
         // add log object
         $this->log = \Depage\Log\LogFactory::factory([], "transformer");
 
+        $this->traces = getenv("DEPAGE_TRANSFORM_TRACE") === "1";
+
         // set basic variables
         $this->fl = new \Depage\Cms\FileLibrary($this->project->getPdo(), $this->project);
+
+        // one XsltFunctions instance for the whole transformer, shared by every
+        // processor, the streams and the php callbacks. it carries the stack of
+        // transform contexts (see TransformContext), so a nested subdocument
+        // transform pushes its own state and the outer page keeps its own.
+        // lateInitialize() may run more than once, so an existing instance is
+        // kept instead of replacing it and losing the context stack.
+        if (is_null($this->funcClass)) {
+            $this->funcClass = new XsltFunctions($this, $this->fl);
+        }
 
         // the project lives below the docroot (public/projects/) and the
         // docroot is no longer the working directory of every entry point,
@@ -143,7 +176,11 @@ abstract class Transformer
             "fileinfo",
             "transformed",
         ])) {
-            throw new \Exception("schema $schema not allowed in xsl transform for '$url'");
+            // an empty schema means the url could not be parsed at all (for
+            // example 'fileinfo:///true' from an empty reference). name it so
+            // the message is not just "schema  not allowed".
+            $schemaName = $schema === null || $schema === "" ? "(none)" : $schema;
+            throw new \Exception("schema '$schemaName' not allowed in xsl transform for '$url'");
         }
         if ($schema == "xslt") {
             // load interal stylesheets directly through xslt:// schema
@@ -246,8 +283,16 @@ abstract class Transformer
 
         $xsltProc = new \XSLTProcessor();
 
-        $this->registerStreams($xsltProc);
-        $this->registerFunctions($xsltProc);
+        // one XsltFunctions instance for the whole transformer, shared by every
+        // processor, the streams and the php callbacks. the callbacks resolve
+        // the state of the transform that is currently running from the
+        // instance's context stack, so a nested subdocument gets its own state
+        // without a second instance (the static FuncDelegate table is shared by
+        // all processors, so per-processor instances would leak between them).
+        $funcClass = $this->funcClass;
+
+        $this->registerStreams($xsltProc, $funcClass);
+        $this->registerFunctions($xsltProc, $funcClass);
 
         $this->loadAddons($xsltProc);
 
@@ -309,12 +354,21 @@ abstract class Transformer
             $xsltPath = "{$this->xsltPath}{$template}/{$subtype}/";
         }
 
-        $files = (glob("{$xsltPath}*.xsl") + glob("{$xsltSharedPath}*.xsl")) ?? [];
         $files = array_merge(
             glob("{$xsltSharedPath}*.xsl") ?? [],
             glob("{$xsltPath}*.xsl") ?? []
         );
         $hash = sha1(implode(" ", $files));
+
+        // records the stylesheet set that is compiled for this subtype. the
+        // page ("_") and the subdocuments ("<subtype>") share the "_/" files,
+        // so the only difference is the second glob. seeing the list makes it
+        // obvious when a page is compiled from a directory that contains a
+        // competing root template (which is how a page got cached as a section).
+        $this->trace(
+            "getXsltTemplate: template='{$template}' subtype='{$subtype}' files=" . count($files)
+                . " [" . implode(", ", array_map("basename", $files)) . "]"
+        );
 
         $xslFile = "{$this->project->name}/{$template}/{$this->previewType}_{$subtype}_{$hash}.xsl";
 
@@ -481,6 +535,11 @@ abstract class Transformer
     {
         $this->lang = $lang;
 
+        // the page tree can change during a request (adding or renaming a
+        // page), so the navigation snapshot is rebuilt for every transform
+        $this->xmlnav = null;
+        \Depage\Cms\Streams\XmlDb::resetDocuments();
+
         list($pageId, $pagedataId, $this->currentPath) = $this->getPageIdFor($urlPath);
 
         if ($pageId === false || $pagedataId === false) {
@@ -510,6 +569,10 @@ abstract class Transformer
         if (!is_null($this->transformCache) && $this->transformCache->exist($pagedataId, $templateName, $id)) {
             $content = $this->transformCache->get($pagedataId, $templateName, $id);
 
+            $this->trace(
+                "transformDoc from cache: pageId={$pageId} pagedataId={$pagedataId} template='{$templateName}' lang='{$id}'"
+            );
+
             return $content;
         }
 
@@ -518,37 +581,55 @@ abstract class Transformer
             throw new \Exception("page does not exist");
         }
 
-        $this->clearUsedDocuments();
-        $this->addToUsedDocuments($pagedataId);
-        $params = [
-            "currentLang" => $this->lang,
-            "currentPageId" => $pageId,
-            "currentPagedataId" => $pagedataId,
-            "currentPath" => $this->currentPath,
-            "currentContentType" => "text/html",
-            "currentEncoding" => "UTF-8",
-            "projectName" => $this->project->name,
-            "depageVersion" => \Depage\Depage\Runner::getName() . " " . \Depage\Depage\Runner::getVersion(),
-            "depageIsLive" => $this->isLive ? "true" : "",
-            "depagePreviewType" => $this->previewType,
-            "baseUrl" => $this->baseUrl,
-            "baseUrlStatic" => $this->baseUrlStatic,
-        ];
-        if (!empty($_GET['__dpPreviewColor'])) {
-            $params['currentColorscheme'] = $_GET['__dpPreviewColor'];
+        // the root element of the document that is transformed. a page must
+        // start with its page element; a different root means the url was
+        // resolved to the wrong document.
+        $this->trace(
+            "transformDoc: pageId={$pageId} pagedataId={$pagedataId} template='{$templateName}' lang='{$id}' "
+                . "rootNode=" . ($pageXml->documentElement->nodeName ?? "-")
+                . " currentPath='{$this->currentPath}'"
+        );
+
+        // the page has its own context. a subdocument that is pulled in during
+        // the transform pushes its own context on top, so the page keeps its
+        // language, path and link settings without any save and restore.
+        $context = new TransformContext("_", $this->lang, $this->currentPath);
+        $context->useAbsolutePaths = $this->useAbsolutePaths;
+        $context->useBaseUrl = $this->useBaseUrl;
+
+        $this->funcClass->pushContext($context);
+        try {
+            $this->clearUsedDocuments();
+            $this->addToUsedDocuments($pagedataId);
+            $params = [
+                "currentLang" => $this->lang,
+                "currentPageId" => $pageId,
+                "currentPagedataId" => $pagedataId,
+                "currentPath" => $this->currentPath,
+                "currentContentType" => "text/html",
+                "currentEncoding" => "UTF-8",
+                "projectName" => $this->project->name,
+                "depageVersion" => \Depage\Depage\Runner::getName() . " " . \Depage\Depage\Runner::getVersion(),
+                "depageIsLive" => $this->isLive ? "true" : "",
+                "depagePreviewType" => $this->previewType,
+                "baseUrl" => $this->baseUrl,
+                "baseUrlStatic" => $this->baseUrlStatic,
+            ];
+            if (!empty($_GET['__dpPreviewColor'])) {
+                $params['currentColorscheme'] = $_GET['__dpPreviewColor'];
+            }
+            $xsltProc = $this->getXsltProc("_");
+
+            $xsltProc->setParameter("", $params);
+
+            $content = $this->runTransform($xsltProc, $pageXml, [
+                "pagedataId" => $pagedataId,
+                "pageId" => $pageId,
+                "lang" => $lang,
+            ]);
+        } finally {
+            $this->funcClass->popContext();
         }
-        $xsltProc = $this->getXsltProc();
-
-        $oldUseAbsolutePath = $this->useAbsolutePaths;
-        $oldUseBaseUrl = $this->useBaseUrl;
-
-        $xsltProc->setParameter("", $params);
-
-        $content = $this->runTransform($xsltProc, $pageXml, [
-            "pagedataId" => $pagedataId,
-            "pageId" => $pageId,
-            "lang" => $lang,
-        ]);
 
         $messages = $this->handleLibXmlErrors();
 
@@ -569,11 +650,6 @@ abstract class Transformer
 
             throw new \Exception($error);
         }
-
-        // reset absolute path settings after transform
-        $this->useAbsolutePaths = $oldUseAbsolutePath;
-        $this->useBaseUrl = $oldUseBaseUrl;
-
 
         $cleaner = new \Depage\Html\Cleaner();
         $content = $cleaner->clean($content);
@@ -600,14 +676,20 @@ abstract class Transformer
         }
         $xsltProc = $this->getXsltProc();
 
-        $oldUseAbsolutePath = $this->useAbsolutePaths;
-        $oldUseBaseUrl = $this->useBaseUrl;
-
         $xsltProc->setParameter("", $parameters);
 
-        $content = $this->runTransform($xsltProc, $xml, [
-            "template" => $this->template,
-        ]);
+        $context = new TransformContext("_", $this->lang, $this->currentPath);
+        $context->useAbsolutePaths = $this->useAbsolutePaths;
+        $context->useBaseUrl = $this->useBaseUrl;
+
+        $this->funcClass->pushContext($context);
+        try {
+            $content = $this->runTransform($xsltProc, $xml, [
+                "template" => $this->template,
+            ]);
+        } finally {
+            $this->funcClass->popContext();
+        }
         $messages = $this->handleLibXmlErrors();
 
         if (!$content) {
@@ -623,19 +705,38 @@ abstract class Transformer
             throw new \Exception($error);
         }
 
-        // reset absolute path settings after transform
-        $this->useAbsolutePaths = $oldUseAbsolutePath;
-        $this->useBaseUrl = $oldUseBaseUrl;
-
         return $content;
     }
     // }}}
     // {{{ transformSubdoc()
     public function transformSubdoc($docId, $lang, $subtype)
     {
-        $this->lang = $lang;
+        // an empty subtype means "the whole document", which is the page
+        // template ("_"). historically dp:transformDoc(docId, lang) without a
+        // subtype was the page, and getXsltProc("") resolved to the page via
+        // getXsltTemplate($template, "") globbing "<template>//", which is the
+        // same file set as "_" only because glob() ignores an empty segment.
+        // that coincidence is what let a fragment end up under a page-like key
+        // once the key started carrying the subtype. normalise it here, so key
+        // and stylesheet are always chosen from the same, explicit subtype.
+        if ($subtype === "") {
+            $this->trace(
+                "transformSubdoc: docId={$docId} without a subtype, treating it as the page ('_')"
+            );
+            $subtype = "_";
+        }
+
         $id = $lang;
         $templateName = $this->template . "-" . $this->previewType . $this->publishId . "-" . $subtype;
+
+        // note: the navigation snapshot and the cached stream documents are not
+        // reset here. a subdocument transform runs inside the page transform
+        // that pulled it in, so wiping the cached pages document mid-run makes
+        // the outer transform re-load it in the subdocument's context, without
+        // the @status it needs for its active page. the stream caches the
+        // statused and the raw variant separately, so a rename in the same
+        // request is the only thing that needs the reset, and that happens in
+        // transformUrl() before the page is transformed.
 
         $docId = $this->xmlGetter->docExists($docId);
 
@@ -648,7 +749,7 @@ abstract class Transformer
             $success = $content->loadXML($this->transformCache->get($docId, $templateName, $id));
 
             if ($success) {
-                $this->addToUsedDocuments(...$this->transformCache->getUsedFor($docId, $templateName, $id));
+                $this->addToUsedDocumentsFor($subtype, ...$this->transformCache->getUsedFor($docId, $templateName, $id));
 
                 return $content;
             }
@@ -656,17 +757,10 @@ abstract class Transformer
 
         $pageXml = $this->xmlGetter->getDocXml($docId);
 
-        $oldUseAbsolutePath = $this->useAbsolutePaths;
-        $oldUseBaseUrl = $this->useBaseUrl;
-
-        $this->useAbsolutePaths = false;
-        $this->useBaseUrl = true;
-
-        $this->currentSubtype = $subtype;
         $this->clearUsedDocuments($subtype);
-        $this->addToUsedDocuments($docId);
+        $this->addToUsedDocumentsFor($subtype, $docId);
         $params = [
-            "currentLang" => $this->lang,
+            "currentLang" => $lang,
             "currentPath" => "",
             "currentPagedataId" => $docId,
             "currentContentType" => "text/html",
@@ -682,10 +776,23 @@ abstract class Transformer
 
         $xsltProc->setParameter("", $params);
 
+        // a subdocument has its own context: no page path (links are made
+        // relative to the base url) and no absolute paths. it is pushed on top
+        // of the outer transform's context, so a nested transform neither reads
+        // nor overwrites the outer one's language, path or link settings.
+        $context = new TransformContext($subtype, $lang, "");
+        $context->useAbsolutePaths = false;
+        $context->useBaseUrl = true;
+
         $this->registerTransformShutdownLogger();
         $this->logTransform(["docId" => $docId, "subtype" => $subtype]);
 
-        $content = $xsltProc->transformToDoc($pageXml);
+        $this->funcClass->pushContext($context);
+        try {
+            $content = $xsltProc->transformToDoc($pageXml);
+        } finally {
+            $this->funcClass->popContext();
+        }
         $messages = $this->handleLibXmlErrors();
 
         if (!$content) {
@@ -694,17 +801,12 @@ abstract class Transformer
             throw new \Exception($error);
         }
 
-        // reset absolute path settings after transform
-        $this->useAbsolutePaths = $oldUseAbsolutePath;
-        $this->useBaseUrl = $oldUseBaseUrl;
-
         if (!is_null($this->transformCache)) {
             $contentString = $content->saveXML();
             if (!empty($contentString)) {
                 $this->transformCache->set($docId, $this->getUsedDocuments($subtype), $contentString, $templateName, $id);
             }
         }
-        $this->currentSubtype = "";
 
         return $content;
     }
@@ -722,6 +824,16 @@ abstract class Transformer
         if (!is_dir($info['dirname'])) {
             @mkdir($info['dirname'], 0777, true);
         }
+
+        // a file that already exists belongs to whatever was rendered for this
+        // url before. after a rename that can be another page, so the state is
+        // logged to tell a stale file from a fresh transform.
+        $existed = file_exists($savePath);
+        $this->trace(
+            "saveTransformed: path='{$savePath}' existed=" . ($existed ? "yes" : "no")
+                . ($existed ? " mtime=" . date("c", filemtime($savePath)) : "")
+                . " bytes=" . strlen((string) $content)
+        );
 
         file_put_contents($savePath, $content);
 
@@ -773,14 +885,39 @@ abstract class Transformer
      **/
     public function addToUsedDocuments(...$docIds)
     {
+        $subtype = "_";
+        if (!is_null($this->funcClass)) {
+            $context = $this->funcClass->context();
+            $subtype = $context->subtype;
+        }
+
+        $this->addToUsedDocumentsFor($subtype, ...$docIds);
+    }
+    // }}}
+    // {{{ addToUsedDocumentsFor()
+    /**
+     * @brief addToUsedDocumentsFor
+     *
+     * records the documents a transform depends on under the page key ("_")
+     * and under the subtype that is running, so a subdocument can be
+     * invalidated without invalidating the page transform and the other way
+     * around.
+     *
+     * @param string $subtype
+     * @param mixed  $docIds
+     *
+     * @return void
+     **/
+    protected function addToUsedDocumentsFor($subtype, ...$docIds)
+    {
         foreach ($docIds as $id) {
             $this->usedDocuments["_"][$id] = true;
         }
-        if (empty($this->currentSubtype)) {
+        if ($subtype === "" || $subtype === "_") {
             return;
         }
         foreach ($docIds as $id) {
-            $this->usedDocuments[$this->currentSubtype][$id] = true;
+            $this->usedDocuments[$subtype][$id] = true;
         }
     }
     // }}}
@@ -801,13 +938,12 @@ abstract class Transformer
     /**
      * @return  null
      */
-    protected function registerStreams($proc)
+    protected function registerStreams($proc, XsltFunctions $funcClass)
     {
         /*
          * @todo
          * call:doctype -> not necessary anymore, replace in debug xsl
          */
-        $funcClass = new XsltFunctions($this, $this->fl);
 
         // the xmldb stream keeps the documents it loaded for the lifetime of
         // the transform, so the cache is cleared before the streams are set
@@ -818,6 +954,7 @@ abstract class Transformer
         \Depage\Cms\Streams\XmlDb::registerStream("xmldb", [
             "xmldb" => $this->xmlGetter,
             "transformer" => $this,
+            "funcClass" => $funcClass,
         ]);
 
         // register stream to get page-links
@@ -855,10 +992,8 @@ abstract class Transformer
     /**
      * @return  null
      */
-    protected function registerFunctions($proc)
+    protected function registerFunctions($proc, XsltFunctions $funcClass)
     {
-        $funcClass = new XsltFunctions($this, $this->fl);
-
         \Depage\Cms\Xslt\FuncDelegate::resetFunctions();
         \Depage\Cms\Xslt\FuncDelegate::registerFunctions($proc, [
             "atomizeText" => [$funcClass, "atomizeText"],
@@ -882,6 +1017,7 @@ abstract class Transformer
             "tolower" => "mb_strtolower",
             "transformDoc" => [$this, "transformSubdoc"],
             "urlencode" => "rawurlencode",
+            "urlPathEncode" => [$funcClass, "urlPathEncode"],
             "urlinfo" => [$funcClass, "urlinfo"],
         ]);
     }
@@ -944,10 +1080,60 @@ abstract class Transformer
                 $urlPath = preg_replace("/\.html$/", ".php", $urlPath);
             }
 
+            $this->logUrlResolution($urlPath, $pageId, $docRef);
+
             return [$pageId, $docRef, $urlPath];
         }
 
+        $this->trace("url not resolved: urlPath='{$urlPath}'");
+
         return [false, false, false];
+    }
+    // }}}
+    // {{{ logUrlResolution()
+    /**
+     * @brief logUrlResolution
+     *
+     * logs how a requested url was resolved to a page and its data document.
+     *
+     * when a page was renamed or added, a request can end up rendering a
+     * subtree instead of the page, or nothing at all. the log line names the
+     * pages-tree node the url resolved to, so it can be compared with the
+     * document that is actually transformed.
+     *
+     * @param string $urlPath resolved url
+     * @param int    $pageId page id from the navigation
+     * @param string $docRef document name of the page data
+     *
+     * @return null
+     */
+    protected function logUrlResolution($urlPath, $pageId, $docRef)
+    {
+        $nodeName = "-";
+        $nodeUrl = "";
+
+        try {
+            $xmlnav = $this->getXmlNav();
+
+            // the node is looked up by document reference, which is what
+            // getPageDataId() returns for a page id
+            $node = null;
+            $reflection = new \ReflectionProperty($xmlnav, "nodeByDocRef");
+            $reflection->setAccessible(true);
+            $nodes = $reflection->getValue($xmlnav);
+            $node = $nodes[$docRef] ?? null;
+
+            if ($node) {
+                $nodeName = $node->nodeName;
+                $nodeUrl = $node->getAttribute("url");
+            }
+        } catch (\Throwable $e) {
+            $nodeName = "error: " . $e->getMessage();
+        }
+
+        $this->trace(
+            "url resolved: urlPath='{$urlPath}' pageId={$pageId} pagedataId='{$docRef}' navNode={$nodeName} navUrl='{$nodeUrl}'"
+        );
     }
     // }}}
 
@@ -1089,10 +1275,50 @@ abstract class Transformer
             $parts[] = "{$key}={$value}";
         }
 
-        $this->log->debug(
+        $this->trace(
             "transform: " . implode(" ", $parts) .
             " (template: {$this->template}, previewType: {$this->previewType}, lang: {$this->lang})"
         );
+    }
+    // }}}
+    // {{{ trace()
+    /**
+     * @brief trace
+     *
+     * writes a trace line when DEPAGE_TRANSFORM_TRACE=1 is set, see $traces.
+     *
+     * @param string $message
+     *
+     * @return null
+     */
+    protected function trace($message)
+    {
+        if (!$this->traces) {
+            return;
+        }
+
+        if (is_null($this->traceLog)) {
+            $this->traceLog = \Depage\Log\LogFactory::traceLogger();
+        }
+        $this->traceLog->debug("depage-transform: " . $message);
+    }
+    // }}}
+    // {{{ traceStream()
+    /**
+     * @brief traceStream
+     *
+     * public wrapper so the stream wrappers can write to the same transform
+     * trace. used to record which transformed:// urls a single transform run
+     * asks for, so a page and a subdocument that resolve to the same url (and
+     * therefore share libxslt's document() cache) become visible.
+     *
+     * @param string $message
+     *
+     * @return null
+     */
+    public function traceStream($message)
+    {
+        $this->trace($message);
     }
     // }}}
 

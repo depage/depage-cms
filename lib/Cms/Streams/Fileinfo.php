@@ -29,16 +29,28 @@ class Fileinfo extends Base
     {
         $this->init();
 
+        // the url is fileinfo://ref/<libref or libid>. the first segment is a
+        // fixed marker, so the reference is always the whole remaining path
+        // and never has to be parsed for delimiters. it may therefore contain
+        // slashes and, as in 'libref://folder/file.jpg', a scheme of its own.
         $url = parse_url($path);
-        $ref = rawurldecode($url['host'] ?? '');
-        $parts = explode("/", ltrim($url['path'] ?? '', "/"));
-        $extended = ($parts[0] ?? '') === 'false' ? "false" : "true";
-
-        if ($ref === '') {
-            return false;
+        $path = ltrim($url['path'] ?? '', "/");
+        if (str_starts_with($path, 'ref/')) {
+            $path = substr($path, 4);
         }
 
-        $doc = $this->funcClass->fileinfo($ref, $extended);
+        // the marker for an empty reference, see dp:fileinfo()
+        if ($path === '' || $path === 'empty') {
+            $doc = new \DOMDocument();
+            $node = $doc->createElement("file");
+            $node->setAttribute("exists", "false");
+            $doc->appendChild($node);
+            $this->data = $doc->saveXML();
+
+            return true;
+        }
+
+        $doc = $this->funcClass->fileinfo($path);
         $this->data = $doc->saveXML();
 
         return true;
