@@ -27,7 +27,10 @@ class Project extends Json
      **/
     public function pageId()
     {
-        $url = filter_input(INPUT_POST, 'url', FILTER_SANITIZE_STRING);
+        // the interface sends the url as json body, form encoded posts are
+        // still accepted as fallback
+        $params = $this->parseJsonParams();
+        $url = (string) $this->getParam($params, "url", "");
 
         $retVal = [
             'success' => false,
@@ -39,7 +42,7 @@ class Project extends Json
             $transformer->routeHtmlThroughPhp = true;
             list($retVal['pageId'],, $retVal['urlPath']) = $transformer->getPageIdFor($url);
 
-            $retVal['success'] = true;
+            $retVal['success'] = !empty($retVal['pageId']);
         }
 
         return $retVal;

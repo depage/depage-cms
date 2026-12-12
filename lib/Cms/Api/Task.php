@@ -30,7 +30,11 @@ class Task extends Json
         $retVal = [
             'success' => false,
         ];
-        $taskToDelete = filter_input(INPUT_POST, 'taskId', FILTER_SANITIZE_NUMBER_INT);
+
+        // the interface sends the taskId as json body, form encoded posts
+        // are still accepted as fallback
+        $params = $this->parseJsonParams();
+        $taskToDelete = (int) $this->getParam($params, "taskId", 0);
 
         if ($task = \Depage\Tasks\Task::load($this->pdo, $taskToDelete)) {
             $retVal['success'] = $task->remove();

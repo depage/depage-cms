@@ -122,6 +122,28 @@ abstract class Json extends \Depage\Cms\Ui\Base
         return json_decode(file_get_contents("php://input"));
     }
     // }}}
+
+    // {{{ getParam()
+    /**
+     * @brief getParam
+     *
+     * reads a parameter from the parsed json params, falling back to the
+     * form encoded post data
+     *
+     * @param object $params result of parseJsonParams()
+     * @param string $name
+     * @param mixed $default
+     * @return mixed
+     **/
+    protected function getParam($params, $name, $default = null)
+    {
+        if (is_object($params) && isset($params->{$name})) {
+            return $params->{$name};
+        }
+
+        return $_POST[$name] ?? $default;
+    }
+    // }}}
 }
 
 // vim:set ft=php sw=4 sts=4 fdm=marker et :

@@ -63,9 +63,13 @@ class Library extends Json
         $success = false;
 
         if ($this->auth->enforceLazy()) {
-            $fileId = filter_input(INPUT_POST, 'fileId', FILTER_VALIDATE_INT);
-            $centerX = filter_input(INPUT_POST, 'centerX', FILTER_VALIDATE_INT);
-            $centerY = filter_input(INPUT_POST, 'centerY', FILTER_VALIDATE_INT);
+            // the interface sends the values as json body, form encoded
+            // posts are still accepted as fallback
+            $params = $this->parseJsonParams();
+
+            $fileId = (int) $this->getParam($params, "fileId", 0);
+            $centerX = (int) $this->getParam($params, "centerX", 0);
+            $centerY = (int) $this->getParam($params, "centerY", 0);
 
             $success = $this->fl->setImageCenter($fileId, $centerX, $centerY);
         }
