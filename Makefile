@@ -28,7 +28,7 @@ watch:
 	bun run watch
 
 locale:
-	cd lib/ ; $(I18N)
+	$(I18N)
 	php lib/Cms/locale.php
 	reload-php
 

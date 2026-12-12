@@ -3,12 +3,12 @@
 # This file is distributed under the same license as the PACKAGE package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
-#: Cms/XmlDocTypes/SettingsXml/navigation.xml:2
+#: lib/Cms/XmlDocTypes/SettingsXml/navigation.xml:2
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-24 12:38+0200\n"
+"POT-Creation-Date: 2026-12-12 19:00+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,2066 +17,107 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: WebSocket/Notifications/Application.php:107
+#: lib/WebSocket/Notifications/Application.php:107
 #, php-format
 msgid "starting '%s'"
 msgstr ""
 
-#: WebSocket/Notifications/Application.php:109
+#: lib/WebSocket/Notifications/Application.php:109
 #, php-format
 msgid "'%s' will finish in %s"
 msgstr ""
 
-#: WebSocket/Notifications/Application.php:113
+#: lib/WebSocket/Notifications/Application.php:113
 msgid "Failed"
 msgstr ""
 
-#: Formatters/TimeNatural.php:16
-#, php-format
-msgid "%d sec"
-msgstr ""
-
-#: Formatters/TimeNatural.php:22
-#, php-format
-msgid "%d min"
-msgstr ""
-
-#: Formatters/TimeNatural.php:24 Formatters/TimeNatural.php:26
-#, php-format
-msgid "%.1f h"
-msgstr ""
-
-#: Formatters/TimeNatural.php:28
-#, php-format
-msgid "%.1f days"
-msgstr ""
-
-#: Formatters/DateNatural.php:37
-msgid "now"
-msgstr ""
-
-#: Formatters/DateNatural.php:39
-msgid "just now"
-msgstr ""
-
-#: Formatters/DateNatural.php:42
-#, php-format
-msgid "%d minute ago"
-msgid_plural "%d minutes ago"
-msgstr[0] ""
-msgstr[1] ""
-
-#: Formatters/DateNatural.php:45
-#, php-format
-msgid "%d hour ago"
-msgid_plural "%d hours ago"
-msgstr[0] ""
-msgstr[1] ""
-
-#: Formatters/DateNatural.php:47
-msgid "Yesterday"
-msgstr ""
-
-#: Formatters/DateNatural.php:53
-msgid "Monday"
-msgstr ""
-
-#: Formatters/DateNatural.php:54
-msgid "Tuesday"
-msgstr ""
-
-#: Formatters/DateNatural.php:55
-msgid "Wednesday"
-msgstr ""
-
-#: Formatters/DateNatural.php:56
-msgid "Thursday"
-msgstr ""
-
-#: Formatters/DateNatural.php:57
-msgid "Friday"
-msgstr ""
-
-#: Formatters/DateNatural.php:58
-msgid "Saturday"
-msgstr ""
-
-#: Formatters/DateNatural.php:59
-msgid "Sunday"
-msgstr ""
-
-#: Formatters/DateNatural.php:63
-#, php-format
-msgid "%d week ago"
-msgstr ""
-
-#: Formatters/DateNatural.php:63
-#, php-format
-msgid "%d weeks ago"
-msgstr ""
-
-#: Auth/DeletedUser.php:67
-msgid "Deleted User"
-msgstr ""
-
-#: Comments/Ui/Comments.php:132
-#, php-format
-msgid "depage comments"
-msgstr ""
-
-#: Comments/Ui/Comments.php:132
-#, php-format
-msgid "new comment for '%s'"
-msgstr ""
-
-#: Comments/tpl/comments.tpl:5 Comments/tpl/commentcount.tpl:3
-#, php-format
-msgid "%d Comment"
-msgid_plural "%d Comments"
-msgstr[0] ""
-msgstr[1] ""
-
-#: Comments/tpl/comments.tpl:7
-msgid "Comments"
-msgstr ""
-
-#: Comments/Forms/commentform.php:18
-msgid "Send"
-msgstr ""
-
-#: Comments/Forms/commentform.php:28 Cms/Ui/DocProperties.php:738
-#: Cms/Ui/DocProperties.php:782 Cms/Ui/DocProperties.php:820
-#: Cms/Ui/DocProperties.php:860
-msgid "Text"
-msgstr ""
-
-#: Comments/Forms/commentform.php:31
-msgid "Leave a message..."
-msgstr ""
-
-#: Comments/Forms/commentform.php:36 Cms/tpl/usertable.tpl:4
-#: Cms/Forms/Project/Publish.php:45 Cms/Forms/Project/Variable.php:42
-#: Cms/Forms/Project/Tag.php:43 Cms/Forms/Project/Navigation.php:43
-#: Cms/Forms/Project/Language.php:43
-msgid "Name"
-msgstr ""
-
-#: Comments/Forms/commentform.php:38
-msgid "Your name"
-msgstr ""
-
-#: Comments/Forms/commentform.php:40
-msgid "Please fill in your name."
-msgstr ""
-
-#: Comments/Forms/commentform.php:44 Cms/Forms/User.php:48
-msgid "Email"
-msgstr ""
-
-#: Comments/Forms/commentform.php:46
-msgid "email@domain.com"
-msgstr ""
-
-#: Comments/Forms/commentform.php:48
-msgid "Enter your email address."
-msgstr ""
-
-#: Comments/Forms/commentform.php:52
-msgid "Website"
-msgstr ""
-
-#: Comments/Forms/commentform.php:52
-msgid "(public)"
-msgstr ""
-
-#: Comments/Forms/commentform.php:54 Cms/Ui/DocProperties.php:1120
-#: Cms/Ui/DocProperties.php:1256
-msgid "http://domain.com"
-msgstr ""
-
-#: Comments/Forms/commentform.php:55
-msgid ""
-"If you don't have a website of your own or don't want to link to it, leave "
-"it blank."
-msgstr ""
-
-#: Comments/Forms/commentform.php:60
-msgid "must be left empty"
-msgstr ""
-
-#: Comments/Forms/commentform.php:63
-msgid "mandatory field"
-msgstr ""
-
-#: Mail/Mail.php:365
-msgid "This is a MIME encapsulated multipart message."
-msgstr ""
-
-#: Mail/Mail.php:366
-msgid "Please use a MIME-compliant e-mail program to open it."
-msgstr ""
-
-#: HtmlForm/Abstracts/Input.php:300
-msgid "Please enter valid data"
-msgstr ""
-
-#: HtmlForm/Elements/Tel.php:54
-msgid "Please enter a valid telephone number"
-msgstr ""
-
-#: HtmlForm/Elements/Number.php:80
-msgid "Please enter a valid number"
-msgstr ""
-
-#: HtmlForm/Elements/Captcha.php:53
-msgid "Please fill in the correct phrase."
-msgstr ""
-
-#: HtmlForm/Elements/State.php:56
-msgid "Baden-Württemberg"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:57
-msgid "Bayern"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:58
-msgid "Berlin"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:59
-msgid "Brandenburg"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:60
-msgid "Bremen"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:61
-msgid "Hamburg"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:62
-msgid "Hessen"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:63
-msgid "Mecklenburg-Vorpommern"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:64
-msgid "Niedersachsen"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:65
-msgid "Nordrhein-Westfalen"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:66
-msgid "Rheinland-Pfalz"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:67
-msgid "Saarland"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:68
-msgid "Sachsen"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:69
-msgid "Sachsen-Anhalt"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:70
-msgid "Schleswig-Holstein"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:71
-msgid "Thüringen"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:75
-msgid "Alabama"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:76
-msgid "Alaska"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:77
-msgid "Arizona"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:78
-msgid "Arkansas"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:79
-msgid "California"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:80
-msgid "Colorado"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:81
-msgid "Connecticut"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:82
-msgid "Delaware"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:83
-msgid "Florida"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:84 HtmlForm/Elements/Country.php:133
-msgid "Georgia"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:85
-msgid "Hawaii"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:86
-msgid "Idaho"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:87
-msgid "Illinois"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:88
-msgid "Indiana"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:89
-msgid "Iowa"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:90
-msgid "Kansas"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:91
-msgid "Kentucky"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:92
-msgid "Louisiana"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:93
-msgid "Maine"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:94
-msgid "Maryland"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:95
-msgid "Massachusetts"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:96
-msgid "Michigan"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:97
-msgid "Minnesota"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:98
-msgid "Mississippi"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:99
-msgid "Missouri"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:100
-msgid "Montana"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:101
-msgid "Nebraska"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:102
-msgid "Nevada"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:103
-msgid "New Hampshire"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:104
-msgid "New Jersey"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:105
-msgid "New Mexico"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:106
-msgid "New York"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:107
-msgid "North Carolina"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:108
-msgid "North Dakota"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:109
-msgid "Ohio"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:110
-msgid "Oklahoma"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:111
-msgid "Oregon"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:112
-msgid "Pennsylvania"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:113
-msgid "Rhode Island"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:114
-msgid "South Carolina"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:115
-msgid "South Dakota"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:116
-msgid "Tennessee"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:117
-msgid "Texas"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:118
-msgid "Utah"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:119
-msgid "Vermont"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:120
-msgid "Virginia"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:121
-msgid "Washington"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:122
-msgid "West Virginia"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:123
-msgid "Wisconsin"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:124
-msgid "Wyoming"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:125
-msgid "District of Columbia"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:126 HtmlForm/Elements/Country.php:69
-msgid "American Samoa"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:127 HtmlForm/Elements/Country.php:145
-msgid "Guam"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:128 HtmlForm/Elements/Country.php:197
-msgid "Northern Mariana Islands"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:129 HtmlForm/Elements/Country.php:230
-msgid "Puerto Rico"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:130 HtmlForm/Elements/Country.php:276
-msgid "United States Minor Outlying Islands"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:131
-msgid "Virgin Islands, U.S.)"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:134
-msgid "Alberta"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:135
-msgid "British Columbia"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:136
-msgid "Manitoba"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:137
-msgid "New Brunswick"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:138
-msgid "Newfoundland and Labrador"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:139
-msgid "Northwest Territories"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:140
-msgid "Nova Scotia"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:141
-msgid "Nunavut"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:142
-msgid "Ontario"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:143
-msgid "Prince Edward Island"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:144
-msgid "Quebec"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:145
-msgid "Saskatchewan"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:146
-msgid "Yukon"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:149
-msgid "Agrigento"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:150
-msgid "Alessandria"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:151
-msgid "Ancona"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:152
-msgid "Aosta"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:153
-msgid "Arezzo"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:154
-msgid "Ascoli Piceno"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:155
-msgid "Asti"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:156
-msgid "Avellino"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:157
-msgid "Bari"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:158
-msgid "Barletta-Andria-Trani"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:159
-msgid "Belluno"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:160
-msgid "Benevento"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:161
-msgid "Bergamo"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:162
-msgid "Biella"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:163
-msgid "Bologna"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:164
-msgid "Bolzano"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:165
-msgid "Brescia"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:166
-msgid "Brindisi"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:167
-msgid "Cagliari"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:168
-msgid "Caltanissetta"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:169
-msgid "Campobasso"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:170
-msgid "Carbonia-Iglesias"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:171
-msgid "Caserta"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:172
-msgid "Catania"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:173
-msgid "Catanzaro"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:174
-msgid "Chieti"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:175
-msgid "Como"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:176
-msgid "Cosenza"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:177
-msgid "Cremona"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:178
-msgid "Crotone"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:179
-msgid "Cuneo"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:180
-msgid "Enna"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:181
-msgid "Fermo"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:182
-msgid "Ferrara"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:183
-msgid "Firenze"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:184
-msgid "Foggia"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:185
-msgid "Forlì-Cesena"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:186
-msgid "Frosinone"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:187
-msgid "Genova"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:188
-msgid "Gorizia"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:189
-msgid "Grosseto"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:190
-msgid "Imperia"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:191
-msgid "Isernia"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:192
-msgid "L'Aquila"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:193
-msgid "La Spezia"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:194
-msgid "Latina"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:195
-msgid "Lecce"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:196
-msgid "Lecco"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:197
-msgid "Livorno"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:198
-msgid "Lodi"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:199
-msgid "Lucca"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:200
-msgid "Macerata"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:201
-msgid "Mantova"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:202
-msgid "Massa-Carrara"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:203
-msgid "Matera"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:204
-msgid "Medio Campidano"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:205
-msgid "Messina"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:206
-msgid "Milano"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:207
-msgid "Modena"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:208
-msgid "Monza e della Brianza"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:209
-msgid "Napoli"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:210
-msgid "Novara"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:211
-msgid "Nuoro"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:212
-msgid "Ogliastra"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:213
-msgid "Olbia-Tempio"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:214
-msgid "Oristano"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:215
-msgid "Padova"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:216
-msgid "Palermo"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:217
-msgid "Parma"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:218
-msgid "Pavia"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:219
-msgid "Perugia"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:220
-msgid "Pesaro e Urbino"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:221
-msgid "Pescara"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:222
-msgid "Piacenza"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:223
-msgid "Pisa"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:224
-msgid "Pistoia"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:225
-msgid "Pordenone"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:226
-msgid "Potenza"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:227
-msgid "Prato"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:228
-msgid "Ragusa"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:229
-msgid "Ravenna"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:230
-msgid "Reggio Calabria"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:231
-msgid "Reggio Emilia"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:232
-msgid "Rieti"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:233
-msgid "Rimini"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:234
-msgid "Roma"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:235
-msgid "Rovigo"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:236
-msgid "Salerno"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:237
-msgid "Sassari"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:238
-msgid "Savona"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:239
-msgid "Siena"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:240
-msgid "Siracusa"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:241
-msgid "Sondrio"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:242
-msgid "Taranto"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:243
-msgid "Teramo"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:244
-msgid "Terni"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:245
-msgid "Torino"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:246
-msgid "Trapani"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:247
-msgid "Trento"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:248
-msgid "Treviso"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:249
-msgid "Trieste"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:250
-msgid "Udine"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:251
-msgid "Varese"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:252
-msgid "Venezia"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:253
-msgid "Verbano-Cusio-Ossola"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:254
-msgid "Vercelli"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:255
-msgid "Verona"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:256
-msgid "Vibo Valentia"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:257
-msgid "Vicenza"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:258
-msgid "Viterbo"
-msgstr ""
-
-#: HtmlForm/Elements/State.php:308 HtmlForm/Elements/Country.php:357
-msgid "Please Select"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:58
-msgid "Andorra"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:59
-msgid "United Arab Emirates"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:60
-msgid "Afghanistan"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:61
-msgid "Antigua &amp; Barbuda"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:62
-msgid "Anguilla"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:63
-msgid "Albania"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:64
-msgid "Armenia"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:65
-msgid "Netherlands Antilles"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:66
-msgid "Angola"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:67
-msgid "Antarctica"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:68
-msgid "Argentina"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:70
-msgid "Austria"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:71
-msgid "Australia"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:72
-msgid "Aruba"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:73
-msgid "Azerbaijan"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:74
-msgid "Bosnia and Herzegovina"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:75
-msgid "Barbados"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:76
-msgid "Bangladesh"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:77
-msgid "Belgium"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:78
-msgid "Burkina Faso"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:79
-msgid "Bulgaria"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:80
-msgid "Bahrain"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:81
-msgid "Burundi"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:82
-msgid "Benin"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:83
-msgid "Bermuda"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:84
-msgid "Brunei Darussalam"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:85
-msgid "Bolivia"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:86
-msgid "Brazil"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:87
-msgid "Bahama"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:88
-msgid "Bhutan"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:89
-msgid "Bouvet Island"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:90
-msgid "Botswana"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:91
-msgid "Belarus"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:92
-msgid "Belize"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:93
-msgid "Canada"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:94
-msgid "Cocos (Keeling) Islands"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:95
-msgid "Central African Republic"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:96
-msgid "Congo"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:97
-msgid "Switzerland"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:98
-msgid "Côte D\\'ivoire (Ivory Coast)"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:99
-msgid "Cook Iislands"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:100
-msgid "Chile"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:101
-msgid "Cameroon"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:102
-msgid "China"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:103
-msgid "Colombia"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:104
-msgid "Costa Rica"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:105
-msgid "Cuba"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:106
-msgid "Cape Verde"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:107
-msgid "Christmas Island"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:108
-msgid "Cyprus"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:109
-msgid "Czech Republic"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:110
-msgid "Germany"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:111
-msgid "Djibouti"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:112
-msgid "Denmark"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:113
-msgid "Dominica"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:114
-msgid "Dominican Republic"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:115
-msgid "Algeria"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:116
-msgid "Ecuador"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:117
-msgid "Estonia"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:118
-msgid "Egypt"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:119
-msgid "Western Sahara"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:120
-msgid "Eritrea"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:121
-msgid "Spain"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:122
-msgid "Ethiopia"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:123
-msgid "Finland"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:124
-msgid "Fiji"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:125
-msgid "Falkland Islands"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:126
-msgid "Micronesia"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:127
-msgid "Faroe Islands"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:128
-msgid "France"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:129
-msgid "France, Metropolitan"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:130
-msgid "Gabon"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:131
-msgid "United Kingdom"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:132
-msgid "Grenada"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:134
-msgid "French Guiana"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:135
-msgid "Ghana"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:136
-msgid "Gibraltar"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:137
-msgid "Greenland"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:138
-msgid "Gambia"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:139
-msgid "Guinea"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:140
-msgid "Guadeloupe"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:141
-msgid "Equatorial Guinea"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:142
-msgid "Greece"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:143
-msgid "South Georgia and the South Sandwich Islands"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:144
-msgid "Guatemala"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:146
-msgid "Guinea-Bissau"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:147
-msgid "Guyana"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:148
-msgid "Hong Kong"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:149
-msgid "Heard &amp; McDonald Islands"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:150
-msgid "Honduras"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:151
-msgid "Croatia"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:152
-msgid "Haiti"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:153
-msgid "Hungary"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:154
-msgid "Indonesia"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:155
-msgid "Ireland"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:156
-msgid "Israel"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:157
-msgid "India"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:158
-msgid "British Indian Ocean Territory"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:159
-msgid "Iraq"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:160
-msgid "Islamic Republic of Iran"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:161
-msgid "Iceland"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:162
-msgid "Italy"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:163
-msgid "Jamaica"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:164
-msgid "Jordan"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:165
-msgid "Japan"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:166
-msgid "Kenya"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:167
-msgid "Kyrgyzstan"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:168
-msgid "Cambodia"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:169
-msgid "Kiribati"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:170
-msgid "Comoros"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:171
-msgid "St. Kitts and Nevis"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:172
-msgid "Korea, Democratic People\\'s Republic of"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:173
-msgid "Korea, Republic of"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:174
-msgid "Kuwait"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:175
-msgid "Cayman Islands"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:176
-msgid "Kazakhstan"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:177
-msgid "Lao People\\'s Democratic Republic"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:178
-msgid "Lebanon"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:179
-msgid "Saint Lucia"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:180
-msgid "Liechtenstein"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:181
-msgid "Sri Lanka"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:182
-msgid "Liberia"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:183
-msgid "Lesotho"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:184
-msgid "Lithuania"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:185
-msgid "Luxembourg"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:186
-msgid "Latvia"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:187
-msgid "Libyan Arab Jamahiriya"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:188
-msgid "Morocco"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:189
-msgid "Monaco"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:190
-msgid "Moldova, Republic of"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:191
-msgid "Madagascar"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:192
-msgid "Marshall Islands"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:193
-msgid "Mali"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:194
-msgid "Mongolia"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:195
-msgid "Myanmar"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:196
-msgid "Macau"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:198
-msgid "Martinique"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:199
-msgid "Mauritania"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:200
-msgid "Monserrat"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:201
-msgid "Malta"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:202
-msgid "Mauritius"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:203
-msgid "Maldives"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:204
-msgid "Malawi"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:205
-msgid "Mexico"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:206
-msgid "Malaysia"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:207
-msgid "Mozambique"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:208
-msgid "Namibia"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:209
-msgid "New Caledonia"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:210
-msgid "Niger"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:211
-msgid "Norfolk Island"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:212
-msgid "Nigeria"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:213
-msgid "Nicaragua"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:214
-msgid "Netherlands"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:215
-msgid "Norway"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:216
-msgid "Nepal"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:217
-msgid "Nauru"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:218
-msgid "Niue"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:219
-msgid "New Zealand"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:220
-msgid "Oman"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:221
-msgid "Panama"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:222
-msgid "Peru"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:223
-msgid "French Polynesia"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:224
-msgid "Papua New Guinea"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:225
-msgid "Philippines"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:226
-msgid "Pakistan"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:227
-msgid "Poland"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:228
-msgid "St. Pierre &amp; Miquelon"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:229
-msgid "Pitcairn"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:231
-msgid "Portugal"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:232
-msgid "Palau"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:233
-msgid "Paraguay"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:234
-msgid "Qatar"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:235
-msgid "Réunion"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:236
-msgid "Romania"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:237
-msgid "Russian Federation"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:238
-msgid "Rwanda"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:239
-msgid "Saudi Arabia"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:240
-msgid "Solomon Islands"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:241
-msgid "Seychelles"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:242
-msgid "Sudan"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:243
-msgid "Sweden"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:244
-msgid "Singapore"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:245
-msgid "St. Helena"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:246
-msgid "Slovenia"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:247
-msgid "Svalbard &amp; Jan Mayen Islands"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:248
-msgid "Slovakia"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:249
-msgid "Sierra Leone"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:250
-msgid "San Marino"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:251
-msgid "Senegal"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:252
-msgid "Somalia"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:253
-msgid "Suriname"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:254
-msgid "Sao Tome &amp; Principe"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:255
-msgid "El Salvador"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:256
-msgid "Syrian Arab Republic"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:257
-msgid "Swaziland"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:258
-msgid "Turks &amp; Caicos Islands"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:259
-msgid "Chad"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:260
-msgid "French Southern Territories"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:261
-msgid "Togo"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:262
-msgid "Thailand"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:263
-msgid "Tajikistan"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:264
-msgid "Tokelau"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:265
-msgid "Turkmenistan"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:266
-msgid "Tunisia"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:267
-msgid "Tonga"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:268
-msgid "East Timor"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:269
-msgid "Turkey"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:270
-msgid "Trinidad &amp; Tobago"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:271
-msgid "Tuvalu"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:272
-msgid "Taiwan, Province of China"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:273
-msgid "Tanzania, United Republic of"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:274
-msgid "Ukraine"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:275
-msgid "Uganda"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:277
-msgid "United States of America"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:278
-msgid "Uruguay"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:279
-msgid "Uzbekistan"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:280
-msgid "Vatican City State (Holy See)"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:281
-msgid "St. Vincent &amp; the Grenadines"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:282
-msgid "Venezuela"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:283
-msgid "British Virgin Islands"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:284
-msgid "United States Virgin Islands"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:285
-msgid "Viet Nam"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:286
-msgid "Vanuatu"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:287
-msgid "Wallis &amp; Futuna Islands"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:288
-msgid "Samoa"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:289
-msgid "Yemen"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:290
-msgid "Mayotte"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:291
-msgid "Yugoslavia"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:292
-msgid "South Africa"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:293
-msgid "Zambia"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:294
-msgid "Zaire"
-msgstr ""
-
-#: HtmlForm/Elements/Country.php:295
-msgid "Zimbabwe"
-msgstr ""
-
-#: HtmlForm/Elements/Address.php:116
-msgid "Address 1"
-msgstr ""
-
-#: HtmlForm/Elements/Address.php:117
-msgid "Address 2"
-msgstr ""
-
-#: HtmlForm/Elements/Address.php:118
-msgid "City"
-msgstr ""
-
-#: HtmlForm/Elements/Address.php:119
-msgid "State"
-msgstr ""
-
-#: HtmlForm/Elements/Address.php:120
-msgid "Zip"
-msgstr ""
-
-#: HtmlForm/Elements/Address.php:121
-msgid "Country"
-msgstr ""
-
-#: HtmlForm/Elements/Address.php:180
-msgid "State and Country do not match"
-msgstr ""
-
-#: HtmlForm/Elements/Url.php:53
-msgid "Please enter a valid URL"
-msgstr ""
-
-#: HtmlForm/Elements/Boolean.php:65
-msgid "Please check this box if you want to proceed"
-msgstr ""
-
-#: HtmlForm/Elements/Date.php:30
-msgid "YYYY-MM-DD"
-msgstr ""
-
-#: HtmlForm/Elements/Email.php:59
-msgid "Please enter a valid email address"
-msgstr ""
-
-#: Cms/Ui/User.php:86
+#: lib/Cms/Ui/User.php:86
 #, php-format
 msgid "Edit user '%s'"
 msgstr ""
 
-#: Cms/Ui/User.php:88
+#: lib/Cms/Ui/User.php:88
 msgid "Add new User"
 msgstr ""
 
-#: Cms/Ui/Main.php:111
+#: lib/Cms/Ui/Main.php:111
 msgid "Your current session expired. Please login again."
 msgstr ""
 
-#: Cms/Ui/Main.php:121 Cms/Forms/Login.php:22 Cms/Forms/Login.php:37
+#: lib/Cms/Ui/Main.php:121 lib/Cms/Forms/Login.php:22
+#: lib/Cms/Forms/Login.php:37
 msgid "Login"
 msgstr ""
 
-#: Cms/Ui/Main.php:173 Cms/tpl/usertable.tpl:6 Cms/tpl/toolbar_main.tpl:29
-#: Cms/Forms/User.php:92
+#: lib/Cms/Ui/Main.php:173 lib/Cms/tpl/usertable.tpl:6
+#: lib/Cms/tpl/toolbar_main.tpl:29 lib/Cms/Forms/User.php:92
 msgid "Projects"
 msgstr ""
 
-#: Cms/Ui/Main.php:174
+#: lib/Cms/Ui/Main.php:174
 msgid "Edit, preview or changed settings for your projects"
 msgstr ""
 
-#: Cms/Ui/Main.php:243
+#: lib/Cms/Ui/Main.php:243
 msgid "Tasks"
 msgstr ""
 
-#: Cms/Ui/Main.php:245
+#: lib/Cms/Ui/Main.php:245
 msgid "Shows the currently running background tasks"
 msgstr ""
 
-#: Cms/Ui/Main.php:306
+#: lib/Cms/Ui/Main.php:306
 msgid "Users"
 msgstr ""
 
-#: Cms/Ui/Main.php:308
+#: lib/Cms/Ui/Main.php:308
 msgid "Shows the users that are currently logged in"
 msgstr ""
 
-#: Cms/Ui/Main.php:308
+#: lib/Cms/Ui/Main.php:308
 msgid "Shows all users"
 msgstr ""
 
-#: Cms/Ui/Main.php:337
+#: lib/Cms/Ui/Main.php:337
 msgid "News"
 msgstr ""
 
-#: Cms/Ui/Main.php:338
+#: lib/Cms/Ui/Main.php:338
 msgid "Shows news and version info"
 msgstr ""
 
-#: Cms/Ui/Project.php:77
+#: lib/Cms/Ui/Project.php:77
 msgid "Project Settings"
 msgstr ""
 
-#: Cms/Ui/Project.php:78 Cms/Ui/Project.php:100 Cms/Ui/DocProperties.php:578
+#: lib/Cms/Ui/Project.php:78 lib/Cms/Ui/Project.php:100
+#: lib/Cms/Ui/DocProperties.php:585
 msgid "Tags"
 msgstr ""
 
-#: Cms/Ui/Project.php:79 Cms/Ui/Project.php:95
+#: lib/Cms/Ui/Project.php:79 lib/Cms/Ui/Project.php:95
 msgid "Languages"
 msgstr ""
 
-#: Cms/Ui/Project.php:80 Cms/Ui/Project.php:109
+#: lib/Cms/Ui/Project.php:80 lib/Cms/Ui/Project.php:109
 msgid "Variables"
 msgstr ""
 
-#: Cms/Ui/Project.php:81 Cms/Ui/Newsletter.php:56 Cms/tpl/projectlist.tpl:29
-#: Cms/tpl/newsletterList.tpl:52 Cms/tpl/publish.tpl:5
-#: Cms/tpl/toolbar_main.tpl:53
+#: lib/Cms/Ui/Project.php:81 lib/Cms/Ui/Newsletter.php:56
+#: lib/Cms/tpl/projectlist.tpl:29 lib/Cms/tpl/newsletterList.tpl:52
+#: lib/Cms/tpl/publish.tpl:5 lib/Cms/tpl/toolbar_main.tpl:53
 msgid "Publish"
 msgstr ""
 
-#: Cms/Ui/Project.php:82
+#: lib/Cms/Ui/Project.php:82
 msgid "Maintenance"
 msgstr ""
 
-#: Cms/Ui/Project.php:90
+#: lib/Cms/Ui/Project.php:90
 msgid "New Project"
 msgstr ""
 
-#: Cms/Ui/Project.php:96
+#: lib/Cms/Ui/Project.php:96
 msgid ""
 "depage-cms allows to have pages in multiple languages. Here you can add or "
 "edit the available languages.\n"
@@ -2084,1287 +125,3231 @@ msgid ""
 "available in the users language. You can adjust the order by drag and drop."
 msgstr ""
 
-#: Cms/Ui/Project.php:101
+#: lib/Cms/Ui/Project.php:101
 msgid ""
 "Tags help you to categorize and filter your pages. Your templates have to "
 "support them though.\n"
 "You can adjust the order by drag and drop."
 msgstr ""
 
-#: Cms/Ui/Project.php:110
+#: lib/Cms/Ui/Project.php:110
 msgid ""
 "Variables can be used for settings and can globally change the behaviour of "
 "various templates."
 msgstr ""
 
-#: Cms/Ui/Project.php:114
+#: lib/Cms/Ui/Project.php:114
 msgid "Publishing targets"
 msgstr ""
 
-#: Cms/Ui/Project.php:115
+#: lib/Cms/Ui/Project.php:115
 msgid ""
 "depage-cms allows to publish you pages to either a local folder or to "
 "another webserver to serve from. The first publishing targets acts as the "
 "default target. You can adjust the order by drag and drop."
 msgstr ""
 
-#: Cms/Ui/Project.php:130
+#: lib/Cms/Ui/Project.php:130
 #, php-format
 msgid "Project Settings: %s"
 msgstr ""
 
-#: Cms/Ui/Project.php:132
+#: lib/Cms/Ui/Project.php:132
 msgid "Add new Project"
 msgstr ""
 
-#: Cms/Ui/Project.php:305
+#: lib/Cms/Ui/Project.php:305
 msgid "You are not allowed to publish this project."
 msgstr ""
 
-#: Cms/Ui/Project.php:339
+#: lib/Cms/Ui/Project.php:339
 #, php-format
 msgid "Publish Project '%s'"
 msgstr ""
 
-#: Cms/Ui/Project.php:393
+#: lib/Cms/Ui/Project.php:393
 #, php-format
 msgid "Release Pages for Project '%s'"
 msgstr ""
 
-#: Cms/Ui/Project.php:440
+#: lib/Cms/Ui/Project.php:440
 #, php-format
 msgid "Unreleased Pages for Project '%s'"
 msgstr ""
 
-#: Cms/Ui/Project.php:625
+#: lib/Cms/Ui/Project.php:625
 #, php-format
 msgid "Deleted %d pages."
 msgstr ""
 
-#: Cms/Ui/Newsletter.php:55 Cms/js/locale.php:40 Cms/tpl/projectlist.tpl:22
-#: Cms/tpl/newsletterList.tpl:50 Cms/tpl/toolbar_main.tpl:43
-#: Cms/Forms/ReleasePages.php:93
+#: lib/Cms/Ui/Newsletter.php:55 lib/Cms/tpl/projectlist.tpl:22
+#: lib/Cms/tpl/newsletterList.tpl:50 lib/Cms/tpl/toolbar_main.tpl:43
+#: lib/Cms/Forms/ReleasePages.php:93 lib/Cms/locale.php:41
 msgid "Edit"
 msgstr ""
 
-#: Cms/Ui/Newsletter.php:111
+#: lib/Cms/Ui/Newsletter.php:111
 msgid "User is not allowed to send newsletters"
 msgstr ""
 
-#: Cms/Ui/Newsletter.php:156 Cms/tpl/newsletterPublish.tpl:6
+#: lib/Cms/Ui/Newsletter.php:156 lib/Cms/tpl/newsletterPublish.tpl:6
 msgid "Publish Newsletter"
 msgstr ""
 
-#: Cms/Ui/Newsletter.php:157
+#: lib/Cms/Ui/Newsletter.php:157
 msgid ""
 "You can send the newsletter to a group of your subscribers (e.g. 'Default') "
 "or to a comma separated list of custom emails for testing."
 msgstr ""
 
-#: Cms/Ui/DocProperties.php:307
+#: lib/Cms/Ui/DocProperties.php:314
 msgid "prop_name_edit_img_caption"
 msgstr "Caption"
 
-#: Cms/Ui/DocProperties.php:308
+#: lib/Cms/Ui/DocProperties.php:315
 msgid "prop_name_edit_img_copyright"
 msgstr "Copyright"
 
-#: Cms/Ui/DocProperties.php:309
+#: lib/Cms/Ui/DocProperties.php:316
 msgid "prop_name_edit_img_thumb"
 msgstr "Thumbnail"
 
-#: Cms/Ui/DocProperties.php:408
+#: lib/Cms/Ui/DocProperties.php:415
 msgid "Page Status"
 msgstr ""
 
-#: Cms/Ui/DocProperties.php:425
+#: lib/Cms/Ui/DocProperties.php:432
 msgid "Page is published"
 msgstr ""
 
-#: Cms/Ui/DocProperties.php:428
+#: lib/Cms/Ui/DocProperties.php:435
 msgid "Page is waiting to be published"
 msgstr ""
 
-#: Cms/Ui/DocProperties.php:431
+#: lib/Cms/Ui/DocProperties.php:438
 msgid "Page has unreleased changes"
 msgstr ""
 
-#: Cms/Ui/DocProperties.php:434
+#: lib/Cms/Ui/DocProperties.php:441
 msgid "Page is published but has unreleased changes."
 msgstr ""
 
-#: Cms/Ui/DocProperties.php:436
+#: lib/Cms/Ui/DocProperties.php:443
 msgid "Page is waiting to be published."
 msgstr ""
 
-#: Cms/Ui/DocProperties.php:438
+#: lib/Cms/Ui/DocProperties.php:445
 msgid "Page is published."
 msgstr ""
 
-#: Cms/Ui/DocProperties.php:440
+#: lib/Cms/Ui/DocProperties.php:447
 msgid "Page has not been published yet."
 msgstr ""
 
-#: Cms/Ui/DocProperties.php:445
+#: lib/Cms/Ui/DocProperties.php:452
 #, php-format
 msgid ""
 "<p class=\"status\">%s<span><a href=\"%s\" target=\"_blank\">%s</a></span></"
 "p>"
 msgstr ""
 
-#: Cms/Ui/DocProperties.php:452
+#: lib/Cms/Ui/DocProperties.php:459
 #, php-format
 msgid "<p class=\"status\">%s<span>%s</span></p>"
 msgstr ""
 
-#: Cms/Ui/DocProperties.php:462
+#: lib/Cms/Ui/DocProperties.php:469
 #, php-format
 msgid "<p class=\"date\">%s %s by %s</p>"
 msgstr ""
 
-#: Cms/Ui/DocProperties.php:463
+#: lib/Cms/Ui/DocProperties.php:470
 msgid "Changed"
 msgstr ""
 
-#: Cms/Ui/DocProperties.php:465 Cms/Forms/ReleasePages.php:89
+#: lib/Cms/Ui/DocProperties.php:472 lib/Cms/Forms/ReleasePages.php:89
 msgid "unknown user"
 msgstr ""
 
-#: Cms/Ui/DocProperties.php:470
+#: lib/Cms/Ui/DocProperties.php:477
 msgid "url"
 msgstr ""
 
-#: Cms/Ui/DocProperties.php:477 Cms/js/locale.php:69
+#: lib/Cms/Ui/DocProperties.php:484 lib/Cms/locale.php:75
 msgid "Unrelease Page"
 msgstr ""
 
-#: Cms/Ui/DocProperties.php:478
+#: lib/Cms/Ui/DocProperties.php:485
 msgid "Unpublish this page during next publishing task"
 msgstr ""
 
-#: Cms/Ui/DocProperties.php:488 Cms/Ui/DocProperties.php:498
+#: lib/Cms/Ui/DocProperties.php:495 lib/Cms/Ui/DocProperties.php:505
 msgid "Earlier page versions"
 msgstr ""
 
-#: Cms/Ui/DocProperties.php:489
+#: lib/Cms/Ui/DocProperties.php:496
 msgid "Current Version"
 msgstr ""
 
-#: Cms/Ui/DocProperties.php:510
+#: lib/Cms/Ui/DocProperties.php:517
 msgid "Release Page"
 msgstr ""
 
-#: Cms/Ui/DocProperties.php:511
+#: lib/Cms/Ui/DocProperties.php:518
 msgid "Mark this page to be published, when project gets published next time"
 msgstr ""
 
-#: Cms/Ui/DocProperties.php:513
+#: lib/Cms/Ui/DocProperties.php:520
 msgid "Request Release"
 msgstr ""
 
-#: Cms/Ui/DocProperties.php:514
+#: lib/Cms/Ui/DocProperties.php:521
 msgid "Ask for this page the be released"
 msgstr ""
 
-#: Cms/Ui/DocProperties.php:538 Cms/Ui/DocProperties.php:1075
-#: Cms/Ui/DocProperties.php:1109
+#: lib/Cms/Ui/DocProperties.php:545 lib/Cms/Ui/DocProperties.php:1090
+#: lib/Cms/Ui/DocProperties.php:1124
 msgid "Default"
 msgstr ""
 
-#: Cms/Ui/DocProperties.php:540 Cms/Ui/DocProperties.php:1076
-#: Cms/XmlDocTypes/Colors.php:15
+#: lib/Cms/Ui/DocProperties.php:547 lib/Cms/Ui/DocProperties.php:1091
+#: lib/Cms/XmlDocTypes/Colors.php:15
 msgid "Colorscheme"
 msgstr ""
 
-#: Cms/Ui/DocProperties.php:559
+#: lib/Cms/Ui/DocProperties.php:566
 msgid "Navigation"
 msgstr ""
 
-#: Cms/Ui/DocProperties.php:591 Cms/Ui/DocProperties.php:605
+#: lib/Cms/Ui/DocProperties.php:598 lib/Cms/Ui/DocProperties.php:612
 msgid "Protection"
 msgstr ""
 
-#: Cms/Ui/DocProperties.php:600
+#: lib/Cms/Ui/DocProperties.php:607
 msgid "Page protected"
 msgstr ""
 
-#: Cms/Ui/DocProperties.php:608
+#: lib/Cms/Ui/DocProperties.php:615
 msgid "Page is protected and cannot be changed."
 msgstr ""
 
-#: Cms/Ui/DocProperties.php:612
+#: lib/Cms/Ui/DocProperties.php:619
 msgid "Pagetype"
 msgstr ""
 
-#: Cms/Ui/DocProperties.php:620
+#: lib/Cms/Ui/DocProperties.php:627
 msgid "html"
 msgstr ""
 
-#: Cms/Ui/DocProperties.php:621
+#: lib/Cms/Ui/DocProperties.php:628
 msgid "text"
 msgstr ""
 
-#: Cms/Ui/DocProperties.php:622
+#: lib/Cms/Ui/DocProperties.php:629
 msgid "php"
 msgstr ""
 
-#: Cms/Ui/DocProperties.php:640 Cms/Ui/DocProperties.php:1100
-#: Cms/Forms/Newsletter.php:53 Cms/Forms/Project/Language.php:74
+#: lib/Cms/Ui/DocProperties.php:647 lib/Cms/Ui/DocProperties.php:1115
+#: lib/Cms/Forms/Newsletter.php:53 lib/Cms/Forms/Project/Language.php:74
 msgid "Title"
 msgstr ""
 
-#: Cms/Ui/DocProperties.php:657
+#: lib/Cms/Ui/DocProperties.php:664
 msgid "Linkinfo"
 msgstr ""
 
-#: Cms/Ui/DocProperties.php:659 Cms/Forms/Newsletter.php:66
+#: lib/Cms/Ui/DocProperties.php:666 lib/Cms/Forms/Newsletter.php:66
 msgid "Subject"
 msgstr ""
 
-#: Cms/Ui/DocProperties.php:682 Cms/Forms/Newsletter.php:79
+#: lib/Cms/Ui/DocProperties.php:689 lib/Cms/Forms/Newsletter.php:79
 msgid "Description"
 msgstr ""
 
-#: Cms/Ui/DocProperties.php:707
+#: lib/Cms/Ui/DocProperties.php:715
 msgid "Active"
 msgstr ""
 
-#: Cms/Ui/DocProperties.php:711
+#: lib/Cms/Ui/DocProperties.php:719
 #, php-format
 msgid "%s is active"
 msgstr ""
 
-#: Cms/Ui/DocProperties.php:712
+#: lib/Cms/Ui/DocProperties.php:720
 #, php-format
 msgid "%s is disabled"
 msgstr ""
 
-#: Cms/Ui/DocProperties.php:757
+#: lib/Cms/Ui/DocProperties.php:746 lib/Cms/Ui/DocProperties.php:791
+#: lib/Cms/Ui/DocProperties.php:830 lib/Cms/Ui/DocProperties.php:871
+msgid "Text"
+msgstr ""
+
+#: lib/Cms/Ui/DocProperties.php:765
 msgid "Headline"
 msgstr ""
 
-#: Cms/Ui/DocProperties.php:900 Cms/tpl/usertable.tpl:5
+#: lib/Cms/Ui/DocProperties.php:911 lib/Cms/tpl/usertable.tpl:5
 msgid "Type"
 msgstr ""
 
-#: Cms/Ui/DocProperties.php:940
+#: lib/Cms/Ui/DocProperties.php:951
 msgid "Options"
 msgstr ""
 
-#: Cms/Ui/DocProperties.php:962
+#: lib/Cms/Ui/DocProperties.php:973
 msgid "Left"
 msgstr ""
 
-#: Cms/Ui/DocProperties.php:963
+#: lib/Cms/Ui/DocProperties.php:974
 msgid "Center"
 msgstr ""
 
-#: Cms/Ui/DocProperties.php:964
+#: lib/Cms/Ui/DocProperties.php:975
 msgid "Right"
 msgstr ""
 
-#: Cms/Ui/DocProperties.php:967
+#: lib/Cms/Ui/DocProperties.php:978
 msgid "Top"
 msgstr ""
 
-#: Cms/Ui/DocProperties.php:968
+#: lib/Cms/Ui/DocProperties.php:979
 msgid "Middle"
 msgstr ""
 
-#: Cms/Ui/DocProperties.php:969
+#: lib/Cms/Ui/DocProperties.php:980
 msgid "Bottom"
 msgstr ""
 
-#: Cms/Ui/DocProperties.php:976
+#: lib/Cms/Ui/DocProperties.php:987
 msgid "Alignment"
 msgstr ""
 
-#: Cms/Ui/DocProperties.php:1008
+#: lib/Cms/Ui/DocProperties.php:1019
 msgid "Date"
 msgstr ""
 
-#: Cms/Ui/DocProperties.php:1030
+#: lib/Cms/Ui/DocProperties.php:1041
 msgid "Boolean"
 msgstr ""
 
-#: Cms/Ui/DocProperties.php:1053
+#: lib/Cms/Ui/DocProperties.php:1064
 msgid "Color"
 msgstr ""
 
-#: Cms/Ui/DocProperties.php:1097
+#: lib/Cms/Ui/DocProperties.php:1112
 msgid "Link"
 msgstr ""
 
-#: Cms/Ui/DocProperties.php:1101
+#: lib/Cms/Ui/DocProperties.php:1116
 msgid "Link title"
 msgstr ""
 
-#: Cms/Ui/DocProperties.php:1107
+#: lib/Cms/Ui/DocProperties.php:1122
 msgid "Target"
 msgstr ""
 
-#: Cms/Ui/DocProperties.php:1110
+#: lib/Cms/Ui/DocProperties.php:1125
 msgid "New Window"
 msgstr ""
 
-#: Cms/Ui/DocProperties.php:1118 Cms/Ui/DocProperties.php:1254
+#: lib/Cms/Ui/DocProperties.php:1133 lib/Cms/Ui/DocProperties.php:1269
 msgid "href"
 msgstr ""
 
-#: Cms/Ui/DocProperties.php:1138 Cms/Forms/Project/FileSearch.php:52
+#: lib/Cms/Ui/DocProperties.php:1135 lib/Cms/Ui/DocProperties.php:1271
+msgid "http://domain.com"
+msgstr ""
+
+#: lib/Cms/Ui/DocProperties.php:1153 lib/Cms/Forms/Project/FileSearch.php:52
 msgid "Audio"
 msgstr ""
 
-#: Cms/Ui/DocProperties.php:1142 Cms/Ui/DocProperties.php:1167
-#: Cms/Ui/DocProperties.php:1197 Cms/Ui/DocProperties.php:1225
+#: lib/Cms/Ui/DocProperties.php:1157 lib/Cms/Ui/DocProperties.php:1182
+#: lib/Cms/Ui/DocProperties.php:1212 lib/Cms/Ui/DocProperties.php:1240
 msgid "src"
 msgstr ""
 
-#: Cms/Ui/DocProperties.php:1163 Cms/Forms/Project/FileSearch.php:51
+#: lib/Cms/Ui/DocProperties.php:1178 lib/Cms/Forms/Project/FileSearch.php:51
 msgid "Video"
 msgstr ""
 
-#: Cms/Ui/DocProperties.php:1187
+#: lib/Cms/Ui/DocProperties.php:1202
 msgid "File"
 msgstr ""
 
-#: Cms/Ui/DocProperties.php:1217 Cms/Forms/Project/FileSearch.php:50
+#: lib/Cms/Ui/DocProperties.php:1232 lib/Cms/Forms/Project/FileSearch.php:50
 msgid "Image"
 msgstr ""
 
-#: Cms/Ui/DocProperties.php:1235
+#: lib/Cms/Ui/DocProperties.php:1250
 msgid "title"
 msgstr ""
 
-#: Cms/Ui/DocProperties.php:1236
+#: lib/Cms/Ui/DocProperties.php:1251
 msgid "Image title"
 msgstr ""
 
-#: Cms/Ui/DocProperties.php:1241
+#: lib/Cms/Ui/DocProperties.php:1256
 msgid "alt"
 msgstr ""
 
-#: Cms/Ui/DocProperties.php:1242
+#: lib/Cms/Ui/DocProperties.php:1257
 msgid "Image description"
 msgstr ""
 
-#: Cms/Ui/DocProperties.php:1247
+#: lib/Cms/Ui/DocProperties.php:1262
 msgid "copyright"
 msgstr ""
 
-#: Cms/Ui/DocProperties.php:1248
+#: lib/Cms/Ui/DocProperties.php:1263
 msgid "Image copyright"
 msgstr ""
 
-#: Cms/Ui/DocProperties.php:1273
+#: lib/Cms/Ui/DocProperties.php:1288
 msgid "Table"
 msgstr ""
 
-#: Cms/Ui/DocProperties.php:1312
+#: lib/Cms/Ui/DocProperties.php:1328
 msgid "Source"
 msgstr ""
 
-#: Cms/Ui/DocProperties.php:1331
+#: lib/Cms/Ui/DocProperties.php:1347
 msgid "Not allowed to edit this element."
 msgstr ""
 
-#: Cms/Ui/DocProperties.php:1367
+#: lib/Cms/Ui/DocProperties.php:1383
 msgid "Please choose the news items you want to include in the newsletter:"
 msgstr ""
 
-#: Cms/Ui/DocProperties.php:1369 Cms/Forms/Newsletter.php:87
+#: lib/Cms/Ui/DocProperties.php:1385 lib/Cms/Forms/Newsletter.php:87
 msgid "Unsent news items"
 msgstr ""
 
-#: Cms/Ui/DocProperties.php:1384 Cms/Ui/DocProperties.php:1404
-#: Cms/Forms/Newsletter.php:101 Cms/Forms/Newsletter.php:123
+#: lib/Cms/Ui/DocProperties.php:1400 lib/Cms/Ui/DocProperties.php:1420
+#: lib/Cms/Forms/Newsletter.php:101 lib/Cms/Forms/Newsletter.php:123
 msgid "No news items available."
 msgstr ""
 
-#: Cms/Ui/DocProperties.php:1390 Cms/Forms/Newsletter.php:107
+#: lib/Cms/Ui/DocProperties.php:1406 lib/Cms/Forms/Newsletter.php:107
 msgid "News items included in other newsletters"
 msgstr ""
 
-#: Cms/Ui/Base.php:204
+#: lib/Cms/Ui/Tree.php:564
+msgid "The xml to paste is empty."
+msgstr ""
+
+#: lib/Cms/Ui/Tree.php:572 lib/Cms/locale.php:60
+msgid "The xml to paste is not valid."
+msgstr ""
+
+#: lib/Cms/Ui/Tree.php:579
+msgid "The xml to paste has no element node."
+msgstr ""
+
+#: lib/Cms/Ui/Tree.php:588 lib/Cms/Ui/Tree.php:604 lib/Cms/locale.php:61
+msgid "The element is not allowed here."
+msgstr ""
+
+#: lib/Cms/Ui/Base.php:221
 msgid "You are not allowed here."
 msgstr ""
 
-#: Cms/Ui/ColorSchemes.php:139
+#: lib/Cms/Ui/ColorSchemes.php:139
 msgid "unnamed_color"
 msgstr ""
 
-#: Cms/BackgroundTasks.php:77
+#: lib/Cms/BackgroundTasks.php:77
+#: vendor/depage/notifications/MailDelivery.php:104
 #, php-format
 msgid "You received a new notification from %s:"
 msgstr ""
 
-#: Cms/BackgroundTasks.php:85
+#: lib/Cms/BackgroundTasks.php:85
+#: vendor/depage/notifications/MailDelivery.php:112
 msgid "Your faithful servant on"
 msgstr ""
 
-#: Cms/Tasks/PublishGenerator.php:743
+#: lib/Cms/Tasks/PublishGenerator.php:743
 #, php-format
 msgid "%s published"
 msgstr ""
 
-#: Cms/Tasks/PublishGenerator.php:745
+#: lib/Cms/Tasks/PublishGenerator.php:745
 msgid ""
 "The following pages got published:\n"
 "\n"
 msgstr ""
 
-#: Cms/js/locale.php:21 Cms/Forms/User.php:26 Cms/Forms/ReleasePages.php:30
-msgid "Cancel"
-msgstr ""
-
-#: Cms/js/locale.php:22
-msgid "Choose"
-msgstr ""
-
-#: Cms/js/locale.php:23 Cms/tpl/thumbnail.tpl:94
-msgid "Choose image center"
-msgstr ""
-
-#: Cms/js/locale.php:24
-msgid "Please click on a point on the image to set it's gravitational center:"
-msgstr ""
-
-#: Cms/js/locale.php:25
-msgid "Examples of resulting cropped images:"
-msgstr ""
-
-#: Cms/js/locale.php:26
-msgid "Please choose a file"
-msgstr ""
-
-#: Cms/js/locale.php:27
-msgid "Close"
-msgstr ""
-
-#: Cms/js/locale.php:28
-msgid "Copy"
-msgstr ""
-
-#: Cms/js/locale.php:29
-msgid "Copy URL to Clipboard"
-msgstr ""
-
-#: Cms/js/locale.php:30
-msgid "New"
-msgstr ""
-
-#: Cms/js/locale.php:31
-msgid "Create new:"
-msgstr ""
-
-#: Cms/js/locale.php:32
-msgid "Create new element at the end"
-msgstr ""
-
-#: Cms/js/locale.php:33
-msgid "There are no elements that can be created in this element"
-msgstr ""
-
-#: Cms/js/locale.php:34
-msgid "Cut"
-msgstr ""
-
-#: Cms/js/locale.php:35
-msgid "Delete"
-msgstr ""
-
-#: Cms/js/locale.php:36
-msgid "Delete this element now?"
-msgstr ""
-
-#: Cms/js/locale.php:37
-msgid "Deselect all"
-msgstr ""
-
-#: Cms/js/locale.php:38
-msgid "Duplicate"
-msgstr ""
-
-#: Cms/js/locale.php:39
-msgid "Duplicate this element now?"
-msgstr ""
-
-#: Cms/js/locale.php:41
-msgid "Edit the current page in edit interface on the left ←."
-msgstr ""
-
-#: Cms/js/locale.php:42
-msgid "Edit the current page"
-msgstr ""
-
-#: Cms/js/locale.php:43
-msgid "Height: "
-msgstr ""
-
-#: Cms/js/locale.php:44
-msgid "Width: "
-msgstr ""
-
-#: Cms/js/locale.php:45
-msgid "Switch to edit-only layout"
-msgstr ""
-
-#: Cms/js/locale.php:46
-msgid "Switch to preview-only layout"
-msgstr ""
-
-#: Cms/js/locale.php:47
-msgid "Switch to split layout"
-msgstr ""
-
-#: Cms/js/locale.php:48
-msgid "Switch to page tree"
-msgstr ""
-
-#: Cms/js/locale.php:49
-msgid "Switch to document tree"
-msgstr ""
-
-#: Cms/js/locale.php:50
-msgid "Switch to document properties"
-msgstr ""
-
-#: Cms/js/locale.php:51
-msgid "Switch to document preview"
-msgstr ""
-
-#: Cms/js/locale.php:52
-msgid "Switch layout to: Edit-only, Split-view and Preview-only"
-msgstr ""
-
-#: Cms/js/locale.php:53
-msgid "News- or blog-post"
-msgstr ""
-
-#: Cms/js/locale.php:54 Cms/tpl/taskProgress.tpl:1 Cms/tpl/toolbar_main.tpl:96
-msgid "No current tasks."
-msgstr ""
-
-#: Cms/js/locale.php:55
-msgid "Ok"
-msgstr ""
-
-#: Cms/js/locale.php:56
-msgid "Paste"
-msgstr ""
-
-#: Cms/js/locale.php:57
-msgid "Filter Projects"
-msgstr ""
-
-#: Cms/js/locale.php:58
-msgid "Reload"
-msgstr ""
-
-#: Cms/js/locale.php:59 Cms/js/locale.php:60
-msgid "Reload page preview"
-msgstr ""
-
-#: Cms/js/locale.php:61
-msgid "Rename"
-msgstr ""
-
-#: Cms/js/locale.php:62
-msgid "Reset"
-msgstr ""
-
-#: Cms/js/locale.php:63
-msgid "Select all"
-msgstr ""
-
-#: Cms/js/locale.php:64 Cms/Forms/NewsletterPublish.php:33
-msgid "Send Now"
-msgstr ""
-
-#: Cms/js/locale.php:65
-msgid "Are your sure you want to send this newsletter to"
-msgstr ""
-
-#: Cms/js/locale.php:66
-msgid "Mail Link to file"
-msgstr ""
-
-#: Cms/js/locale.php:67
-msgid "Link to file"
-msgstr ""
-
-#: Cms/js/locale.php:68
-msgid "Finished uploading/Cancel"
-msgstr ""
-
-#: Cms/js/locale.php:70
-msgid ""
-"Are sure you want to unrelease this page? It will be unpublished during the "
-"next publishing task."
-msgstr ""
-
-#: Cms/js/locale.php:71
-msgid "Change zoom level of preview."
-msgstr ""
-
-#: Cms/Project.php:1108
+#: lib/Cms/Project.php:1125
 msgid "Document Release Request"
 msgstr ""
 
-#: Cms/Project.php:1109
+#: lib/Cms/Project.php:1126
 #, php-format
 msgid "%s is requesting a document release for '%s' on project '%s'."
 msgstr ""
 
-#: Cms/tpl/settings.tpl:5 Cms/tpl/projectlist.tpl:44
-#: Cms/tpl/toolbar_main.tpl:56 Cms/tpl/toolbar_main.tpl:69
+#: lib/Cms/tpl/settings.tpl:5 lib/Cms/tpl/projectlist.tpl:44
+#: lib/Cms/tpl/toolbar_main.tpl:56 lib/Cms/tpl/toolbar_main.tpl:69
 msgid "Settings"
 msgstr ""
 
-#: Cms/tpl/helpLink.tpl:3 Cms/tpl/help.tpl:7 Cms/tpl/toolbar_main.tpl:93
+#: lib/Cms/tpl/helpLink.tpl:3 lib/Cms/tpl/help.tpl:7
+#: lib/Cms/tpl/toolbar_main.tpl:93
 msgid "Help"
 msgstr ""
 
-#: Cms/tpl/helpLink.tpl:4
+#: lib/Cms/tpl/helpLink.tpl:4
 msgid "Open online documentation"
 msgstr ""
 
-#: Cms/tpl/projectlist.tpl:21
+#: lib/Cms/tpl/projectlist.tpl:21
 msgid "Edit this project"
 msgstr ""
 
-#: Cms/tpl/projectlist.tpl:24
+#: lib/Cms/tpl/projectlist.tpl:24
 msgid "Preview your project"
 msgstr ""
 
-#: Cms/tpl/projectlist.tpl:25 Cms/tpl/newsletterEdit.tpl:33
-#: Cms/tpl/colorschemes.tpl:48 Cms/tpl/projectmain.tpl:48
-#: Cms/tpl/newsletterPublish.tpl:19 Cms/tpl/publish.tpl:18
-#: Cms/Forms/ReleasePages.php:66 Cms/Forms/ReleasePages.php:92
-#: Cms/Forms/NewsletterPublish.php:69
+#: lib/Cms/tpl/projectlist.tpl:25 lib/Cms/tpl/newsletterEdit.tpl:33
+#: lib/Cms/tpl/colorschemes.tpl:37 lib/Cms/tpl/projectmain.tpl:48
+#: lib/Cms/tpl/newsletterPublish.tpl:19 lib/Cms/tpl/publish.tpl:18
+#: lib/Cms/Forms/ReleasePages.php:66 lib/Cms/Forms/ReleasePages.php:92
+#: lib/Cms/Forms/NewsletterPublish.php:69
 msgid "Preview"
 msgstr ""
 
-#: Cms/tpl/projectlist.tpl:28
+#: lib/Cms/tpl/projectlist.tpl:28
 msgid "Publish all changes to the live server"
 msgstr ""
 
-#: Cms/tpl/projectlist.tpl:33
+#: lib/Cms/tpl/projectlist.tpl:33
 msgid "Project shortcuts"
 msgstr ""
 
-#: Cms/tpl/projectlist.tpl:37
+#: lib/Cms/tpl/projectlist.tpl:37
 msgid "Manage file library"
 msgstr ""
 
-#: Cms/tpl/projectlist.tpl:38 Cms/tpl/projectLibrary.tpl:5
-#: Cms/tpl/toolbar_main.tpl:47
+#: lib/Cms/tpl/projectlist.tpl:38 lib/Cms/tpl/projectLibrary.tpl:5
+#: lib/Cms/tpl/toolbar_main.tpl:47
 msgid "Library"
 msgstr ""
 
-#: Cms/tpl/projectlist.tpl:40
+#: lib/Cms/tpl/projectlist.tpl:40
 msgid "Add and edit colors"
 msgstr ""
 
-#: Cms/tpl/projectlist.tpl:41 Cms/tpl/colorschemes.tpl:21
-#: Cms/tpl/toolbar_main.tpl:50
+#: lib/Cms/tpl/projectlist.tpl:41 lib/Cms/tpl/colorschemes.tpl:21
+#: lib/Cms/tpl/toolbar_main.tpl:50
 msgid "Colors"
 msgstr ""
 
-#: Cms/tpl/projectlist.tpl:43
+#: lib/Cms/tpl/projectlist.tpl:43
 msgid "Change project settings"
 msgstr ""
 
-#: Cms/tpl/projectlist.tpl:50 Cms/tpl/projectlist.tpl:61
+#: lib/Cms/tpl/projectlist.tpl:50 lib/Cms/tpl/projectlist.tpl:61
 msgid "loading..."
 msgstr ""
 
-#: Cms/tpl/projectlist.tpl:58
+#: lib/Cms/tpl/projectlist.tpl:58
 msgid "newsletter"
 msgstr ""
 
-#: Cms/tpl/projectlist.tpl:71
+#: lib/Cms/tpl/projectlist.tpl:71
 msgid "add new project"
 msgstr ""
 
-#: Cms/tpl/usertable.tpl:37
+#: lib/Cms/tpl/usertable.tpl:4 lib/Cms/Forms/Project/Publish.php:45
+#: lib/Cms/Forms/Project/Variable.php:42 lib/Cms/Forms/Project/Tag.php:43
+#: lib/Cms/Forms/Project/Navigation.php:43
+#: lib/Cms/Forms/Project/Language.php:43
+msgid "Name"
+msgstr ""
+
+#: lib/Cms/tpl/usertable.tpl:37
 msgid "Add New User"
 msgstr ""
 
-#: Cms/tpl/fileSearch.tpl:1
+#: lib/Cms/tpl/taskProgress.tpl:1 lib/Cms/tpl/toolbar_main.tpl:96
+#: lib/Cms/locale.php:55
+msgid "No current tasks."
+msgstr ""
+
+#: lib/Cms/tpl/fileSearch.tpl:1
 msgid "File Library"
 msgstr ""
 
-#: Cms/tpl/fileSearch.tpl:2
+#: lib/Cms/tpl/fileSearch.tpl:2
 msgid "Please search for a file or choose a folder."
 msgstr ""
 
-#: Cms/tpl/fileSearch.tpl:3
+#: lib/Cms/tpl/fileSearch.tpl:3
 msgid "To upload a new file, please choose a folder to upload to first."
 msgstr ""
 
-#: Cms/tpl/fileSearch.tpl:24
+#: lib/Cms/tpl/fileSearch.tpl:24
 msgid "No matching files found."
 msgstr ""
 
-#: Cms/tpl/userprofile.tpl:9 Cms/tpl/userlist.tpl:20
+#: lib/Cms/tpl/userprofile.tpl:9 lib/Cms/tpl/userlist.tpl:20
 msgid "All Users"
 msgstr ""
 
-#: Cms/tpl/newsletterEdit.tpl:5
+#: lib/Cms/tpl/newsletterEdit.tpl:5
 msgid "Newsletter"
 msgstr ""
 
-#: Cms/tpl/newsletterEdit.tpl:11 Cms/tpl/projectmain.tpl:11
+#: lib/Cms/tpl/newsletterEdit.tpl:11 lib/Cms/tpl/projectmain.tpl:11
 msgid ""
 "Page tree:\\nHere you can add, rename and delete pages. Select a page to "
 "edit it in the content tree below ↓."
 msgstr ""
 
-#: Cms/tpl/newsletterEdit.tpl:19 Cms/tpl/newsletterPublish.tpl:3
+#: lib/Cms/tpl/newsletterEdit.tpl:19 lib/Cms/tpl/newsletterPublish.tpl:3
 msgid "Edit your newsletter and choose which items to include"
 msgstr ""
 
-#: Cms/tpl/newsletterEdit.tpl:22
+#: lib/Cms/tpl/newsletterEdit.tpl:22
 msgid "Newsletter Properties"
 msgstr ""
 
-#: Cms/tpl/newsletterEdit.tpl:29 Cms/tpl/newsletterPublish.tpl:15
+#: lib/Cms/tpl/newsletterEdit.tpl:29 lib/Cms/tpl/newsletterPublish.tpl:15
 msgid "The preview of the current newsletter."
 msgstr ""
 
-#: Cms/tpl/colorschemes.tpl:5
+#: lib/Cms/tpl/colorschemes.tpl:5
 msgid "Color Schemes"
 msgstr ""
 
-#: Cms/tpl/colorschemes.tpl:10
+#: lib/Cms/tpl/colorschemes.tpl:10
 msgid "A list of all available color schemes"
 msgstr ""
 
-#: Cms/tpl/colorschemes.tpl:25
+#: lib/Cms/tpl/colorschemes.tpl:25
 msgid "Available colors"
 msgstr ""
 
-#: Cms/tpl/colorschemes.tpl:32
-msgid "Color Properties"
-msgstr ""
-
-#: Cms/tpl/colorschemes.tpl:36
-msgid "Change you color here."
-msgstr ""
-
-#: Cms/tpl/colorschemes.tpl:44 Cms/tpl/projectmain.tpl:44
-#: Cms/tpl/publish.tpl:14
+#: lib/Cms/tpl/colorschemes.tpl:33 lib/Cms/tpl/projectmain.tpl:44
+#: lib/Cms/tpl/publish.tpl:14
 msgid "The preview of the currently selected page."
 msgstr ""
 
-#: Cms/tpl/home.tpl:3
+#: lib/Cms/tpl/home.tpl:3
 msgid "Dashboard"
 msgstr ""
 
-#: Cms/tpl/projectmain.tpl:5
+#: lib/Cms/tpl/projectmain.tpl:5
 msgid "Pages"
 msgstr ""
 
-#: Cms/tpl/projectmain.tpl:20
+#: lib/Cms/tpl/projectmain.tpl:20
 msgid "Document"
 msgstr ""
 
-#: Cms/tpl/projectmain.tpl:24
+#: lib/Cms/tpl/projectmain.tpl:24
 msgid ""
 "Document tree:\\nHere you can add content to your pages. Select an element "
 "to edit its properties in the pane on the right →."
 msgstr ""
 
-#: Cms/tpl/projectmain.tpl:33
+#: lib/Cms/tpl/projectmain.tpl:33
 msgid "Document Properties"
 msgstr ""
 
-#: Cms/tpl/projectmain.tpl:37
+#: lib/Cms/tpl/projectmain.tpl:37
 msgid ""
 "Document properties:\\nHere you can edit all properties of the currently "
 "selected element."
 msgstr ""
 
-#: Cms/tpl/projectLibrary.tpl:7
+#: lib/Cms/tpl/projectLibrary.tpl:7
 msgid "File Search"
 msgstr ""
 
-#: Cms/tpl/projectLibrary.tpl:11
+#: lib/Cms/tpl/projectLibrary.tpl:11
 msgid ""
 "File tree:\\nHere you can add, rename and delete folders. Select a folder to "
 "show its contents."
 msgstr ""
 
-#: Cms/tpl/projectLibrary.tpl:22
+#: lib/Cms/tpl/projectLibrary.tpl:22
 msgid "Files"
 msgstr ""
 
-#: Cms/tpl/projectLibrary.tpl:26
+#: lib/Cms/tpl/projectLibrary.tpl:26
 msgid "Files:\\nHere you can manage the files of the current folder."
 msgstr ""
 
-#: Cms/tpl/thumbnail.tpl:64
+#: lib/Cms/tpl/thumbnail.tpl:64
 msgid "Changed: "
 msgstr ""
 
-#: Cms/tpl/thumbnail.tpl:65
+#: lib/Cms/tpl/thumbnail.tpl:65
 msgid "Folder: "
 msgstr ""
 
-#: Cms/tpl/thumbnail.tpl:67
+#: lib/Cms/tpl/thumbnail.tpl:67
 msgid "Published: "
 msgstr ""
 
-#: Cms/tpl/thumbnail.tpl:69
+#: lib/Cms/tpl/thumbnail.tpl:69
 msgid ""
 "File has not been published yet.\n"
 "Publish your project to make the file available online."
 msgstr ""
 
-#: Cms/tpl/newsletterList.tpl:8
+#: lib/Cms/tpl/thumbnail.tpl:94 lib/Cms/locale.php:23
+msgid "Choose image center"
+msgstr ""
+
+#: lib/Cms/tpl/newsletterList.tpl:8
 msgid "Add new newsletter"
 msgstr ""
 
-#: Cms/tpl/newsletterList.tpl:12
+#: lib/Cms/tpl/newsletterList.tpl:12
 msgid "Download Subscribers"
 msgstr ""
 
-#: Cms/tpl/newsletterList.tpl:26
+#: lib/Cms/tpl/newsletterList.tpl:26
 msgid "Unreleased Newsletters"
 msgstr ""
 
-#: Cms/tpl/newsletterList.tpl:36
+#: lib/Cms/tpl/newsletterList.tpl:36
 msgid "Released Newsletters"
 msgstr ""
 
-#: Cms/tpl/help.tpl:3
+#: lib/Cms/tpl/help.tpl:3
 msgid "Inline help"
 msgstr ""
 
-#: Cms/tpl/changelist.tpl:13 Cms/Forms/ReleasePages.php:75
-#: Cms/Forms/ReleasePages.php:81
+#: lib/Cms/tpl/changelist.tpl:13 lib/Cms/Forms/ReleasePages.php:75
+#: lib/Cms/Forms/ReleasePages.php:81
 msgid "Unreleased Pages"
 msgstr ""
 
-#: Cms/tpl/changelist.tpl:23
+#: lib/Cms/tpl/changelist.tpl:23
 msgid "Released Pages"
 msgstr ""
 
-#: Cms/tpl/changelist.tpl:32
+#: lib/Cms/tpl/changelist.tpl:32
 msgid "Last published"
 msgstr ""
 
-#: Cms/tpl/welcome.tpl:6
+#: lib/Cms/tpl/welcome.tpl:6
 msgid "Welcome to depage-cms"
 msgstr ""
 
-#: Cms/tpl/toolbar_main.tpl:7
+#: lib/Cms/tpl/toolbar_main.tpl:7
 msgid "Go to dashboard"
 msgstr ""
 
-#: Cms/tpl/toolbar_main.tpl:21
+#: lib/Cms/tpl/toolbar_main.tpl:21
 msgid "Change current project"
 msgstr ""
 
-#: Cms/tpl/toolbar_main.tpl:79
+#: lib/Cms/tpl/toolbar_main.tpl:79
 msgid "Change user settings or logout"
 msgstr ""
 
-#: Cms/tpl/toolbar_main.tpl:83
+#: lib/Cms/tpl/toolbar_main.tpl:83
 msgid "Account settings"
 msgstr ""
 
-#: Cms/tpl/toolbar_main.tpl:101
+#: lib/Cms/tpl/toolbar_main.tpl:101
 msgid "More help"
 msgstr ""
 
-#: Cms/tpl/toolbar_main.tpl:103
+#: lib/Cms/tpl/toolbar_main.tpl:103
 msgid "Open Online Documentation"
 msgstr ""
 
-#: Cms/Forms/User.php:23
+#: lib/Cms/Forms/User.php:23
 msgid "Save User"
 msgstr ""
 
-#: Cms/Forms/User.php:35
+#: lib/Cms/Forms/User.php:26 lib/Cms/Forms/ReleasePages.php:30
+#: lib/Cms/locale.php:21
+msgid "Cancel"
+msgstr ""
+
+#: lib/Cms/Forms/User.php:35
 msgid "Basics"
 msgstr ""
 
-#: Cms/Forms/User.php:38 Cms/Forms/Project/Publish.php:75
-#: Cms/Forms/Project/Publish.php:76
+#: lib/Cms/Forms/User.php:38 lib/Cms/Forms/Project/Publish.php:75
+#: lib/Cms/Forms/Project/Publish.php:76
 msgid "Username"
 msgstr ""
 
-#: Cms/Forms/User.php:44 Cms/Forms/Project/Basic.php:67
+#: lib/Cms/Forms/User.php:44 lib/Cms/Forms/Project/Basic.php:67
 msgid "Display Name"
 msgstr ""
 
-#: Cms/Forms/User.php:54
+#: lib/Cms/Forms/User.php:48
+msgid "Email"
+msgstr ""
+
+#: lib/Cms/Forms/User.php:54
 msgid "Change Password"
 msgstr ""
 
-#: Cms/Forms/User.php:57 Cms/Forms/Project/Publish.php:81
-#: Cms/Forms/Project/Publish.php:82
+#: lib/Cms/Forms/User.php:57 lib/Cms/Forms/Project/Publish.php:81
+#: lib/Cms/Forms/Project/Publish.php:82
 msgid "Password"
 msgstr ""
 
-#: Cms/Forms/User.php:61
+#: lib/Cms/Forms/User.php:61
 msgid "Repeat Password"
 msgstr ""
 
-#: Cms/Forms/User.php:63
+#: lib/Cms/Forms/User.php:63
 msgid "Both passwords have to be equal"
 msgstr ""
 
-#: Cms/Forms/User.php:69
+#: lib/Cms/Forms/User.php:69
 msgid "Permissions"
 msgstr ""
 
-#: Cms/Forms/User.php:72
+#: lib/Cms/Forms/User.php:72
 msgid "User type"
 msgstr ""
 
-#: Cms/Forms/User.php:76
+#: lib/Cms/Forms/User.php:76
 msgid "Depage\\Cms\\Auth\\Admin"
 msgstr "Administrator"
 
-#: Cms/Forms/User.php:77
+#: lib/Cms/Forms/User.php:77
 msgid "Depage\\Cms\\Auth\\Developer"
 msgstr "Developer"
 
-#: Cms/Forms/User.php:78
+#: lib/Cms/Forms/User.php:78
 msgid "Depage\\Cms\\Auth\\MainUser"
 msgstr "Main User"
 
-#: Cms/Forms/User.php:79
+#: lib/Cms/Forms/User.php:79
 msgid "Depage\\Cms\\Auth\\DefaultUser"
 msgstr "Default User"
 
-#: Cms/Forms/User.php:80
+#: lib/Cms/Forms/User.php:80
 msgid "Depage\\Cms\\Auth\\Editor"
 msgstr "Editor"
 
-#: Cms/Forms/Publish.php:22
+#: lib/Cms/Forms/Publish.php:22
 msgid "Publish Now"
 msgstr ""
 
-#: Cms/Forms/Publish.php:43
+#: lib/Cms/Forms/Publish.php:43
 msgid "Publish to"
 msgstr ""
 
-#: Cms/Forms/Publish.php:51
+#: lib/Cms/Forms/Publish.php:51
 msgid "Transform Cache"
 msgstr ""
 
-#: Cms/Forms/Publish.php:53
+#: lib/Cms/Forms/Publish.php:53
 msgid ""
 "If not all changes are visible on the live site after publishing, you may "
 "choose to clear the transform cache before publishing.<br>Usually this is "
 "not necessary."
 msgstr ""
 
-#: Cms/Forms/Publish.php:55
+#: lib/Cms/Forms/Publish.php:55
 msgid "Clear transform cache before publishing"
 msgstr ""
 
-#: Cms/Forms/ReleasePages.php:35
+#: lib/Cms/Forms/ReleasePages.php:35
 msgid "Release Pages Now"
 msgstr ""
 
-#: Cms/Forms/ReleasePages.php:62
+#: lib/Cms/Forms/ReleasePages.php:62
 msgid "Preview of Changes"
 msgstr ""
 
-#: Cms/Forms/ReleasePages.php:78
+#: lib/Cms/Forms/ReleasePages.php:78
 msgid "Please select the pages you want to release:"
 msgstr ""
 
-#: Cms/Forms/ReleasePages.php:98
+#: lib/Cms/Forms/ReleasePages.php:98
 #, php-format
 msgid "Changed by %s, %s"
 msgstr ""
 
-#: Cms/Forms/ReleasePages.php:104
+#: lib/Cms/Forms/ReleasePages.php:104
 msgid "All pages are already released."
 msgstr ""
 
-#: Cms/Forms/NewsletterPublish.php:53
+#: lib/Cms/Forms/NewsletterPublish.php:33 lib/Cms/locale.php:70
+msgid "Send Now"
+msgstr ""
+
+#: lib/Cms/Forms/NewsletterPublish.php:53
 #, php-format
 msgid "%s (%d recipient)"
 msgid_plural "%s (%d recipients)"
 msgstr[0] ""
 msgstr[1] ""
 
-#: Cms/Forms/NewsletterPublish.php:56
+#: lib/Cms/Forms/NewsletterPublish.php:56
 msgid "Custom Recipients"
 msgstr ""
 
-#: Cms/Forms/NewsletterPublish.php:59
+#: lib/Cms/Forms/NewsletterPublish.php:59
 msgid "Recipients"
 msgstr ""
 
-#: Cms/Forms/NewsletterPublish.php:64
+#: lib/Cms/Forms/NewsletterPublish.php:64
 msgid "Emails"
 msgstr ""
 
-#: Cms/Forms/Newsletter.php:29
+#: lib/Cms/Forms/Newsletter.php:29
 msgid "Save"
 msgstr ""
 
-#: Cms/Forms/Project/Basic.php:37
+#: lib/Cms/Forms/Project/Basic.php:37
 msgid "Save Project"
 msgstr ""
 
-#: Cms/Forms/Project/Basic.php:71
+#: lib/Cms/Forms/Project/Basic.php:71
 msgid "Identifier"
 msgstr ""
 
-#: Cms/Forms/Project/Basic.php:77
+#: lib/Cms/Forms/Project/Basic.php:77
 msgid "Project Group"
 msgstr ""
 
-#: Cms/Forms/Project/Publish.php:25
+#: lib/Cms/Forms/Project/Publish.php:25
 msgid "Save Publish Settings"
 msgstr ""
 
-#: Cms/Forms/Project/Publish.php:46
+#: lib/Cms/Forms/Project/Publish.php:46
 msgid "Name of publishing target"
 msgstr ""
 
-#: Cms/Forms/Project/Publish.php:56
+#: lib/Cms/Forms/Project/Publish.php:56
 msgid "Output folder"
 msgstr ""
 
-#: Cms/Forms/Project/Publish.php:57
+#: lib/Cms/Forms/Project/Publish.php:57
 msgid "URL, where to publish project to"
 msgstr ""
 
-#: Cms/Forms/Project/Publish.php:63
+#: lib/Cms/Forms/Project/Publish.php:63
 msgid "Base Url"
 msgstr ""
 
-#: Cms/Forms/Project/Publish.php:64
+#: lib/Cms/Forms/Project/Publish.php:64
 msgid "Base URL of publish target"
 msgstr ""
 
-#: Cms/Forms/Project/Publish.php:69
+#: lib/Cms/Forms/Project/Publish.php:69
 msgid "Static Base Url"
 msgstr ""
 
-#: Cms/Forms/Project/Publish.php:70
+#: lib/Cms/Forms/Project/Publish.php:70
 msgid "Leave empty to use Base Url"
 msgstr ""
 
-#: Cms/Forms/Project/Publish.php:87
+#: lib/Cms/Forms/Project/Publish.php:87
 msgid "Template Set"
 msgstr ""
 
-#: Cms/Forms/Project/Publish.php:95
+#: lib/Cms/Forms/Project/Publish.php:95
 msgid "Server supports mod rewrite"
 msgstr ""
 
-#: Cms/Forms/Project/Publish.php:99
+#: lib/Cms/Forms/Project/Publish.php:99
 msgid "Index this target for search"
 msgstr ""
 
-#: Cms/Forms/Project/Publish.php:120
+#: lib/Cms/Forms/Project/Publish.php:120
 msgid "Add new publishing target"
 msgstr ""
 
-#: Cms/Forms/Project/Variable.php:25
+#: lib/Cms/Forms/Project/Variable.php:25
 msgid "Save Variables"
 msgstr ""
 
-#: Cms/Forms/Project/Variable.php:43
+#: lib/Cms/Forms/Project/Variable.php:43
 msgid "Variable name"
 msgstr ""
 
-#: Cms/Forms/Project/Variable.php:55
+#: lib/Cms/Forms/Project/Variable.php:55
 msgid "Value"
 msgstr ""
 
-#: Cms/Forms/Project/Variable.php:56
+#: lib/Cms/Forms/Project/Variable.php:56
 msgid "Variable value"
 msgstr ""
 
-#: Cms/Forms/Project/Variable.php:76
+#: lib/Cms/Forms/Project/Variable.php:76
 msgid "Add new variable"
 msgstr ""
 
-#: Cms/Forms/Project/Tag.php:26
+#: lib/Cms/Forms/Project/Tag.php:26
 msgid "Save Tag"
 msgstr ""
 
-#: Cms/Forms/Project/Tag.php:44
+#: lib/Cms/Forms/Project/Tag.php:44
 msgid "Tag name"
 msgstr ""
 
-#: Cms/Forms/Project/Tag.php:56 Cms/Forms/Project/Navigation.php:62
+#: lib/Cms/Forms/Project/Tag.php:56 lib/Cms/Forms/Project/Navigation.php:62
 msgid "Localized labels"
 msgstr ""
 
-#: Cms/Forms/Project/Tag.php:64 Cms/Forms/Project/Navigation.php:70
+#: lib/Cms/Forms/Project/Tag.php:64 lib/Cms/Forms/Project/Navigation.php:70
 msgid "Localized name"
 msgstr ""
 
-#: Cms/Forms/Project/Tag.php:80
+#: lib/Cms/Forms/Project/Tag.php:80
 msgid "Add new tag"
 msgstr ""
 
-#: Cms/Forms/Project/Navigation.php:26
+#: lib/Cms/Forms/Project/Navigation.php:26
 msgid "Save Navigation Filter"
 msgstr ""
 
-#: Cms/Forms/Project/Navigation.php:44
+#: lib/Cms/Forms/Project/Navigation.php:44
 msgid "Navigation filter name"
 msgstr ""
 
-#: Cms/Forms/Project/Navigation.php:54
+#: lib/Cms/Forms/Project/Navigation.php:54
 msgid "Shortname"
 msgstr ""
 
-#: Cms/Forms/Project/Navigation.php:55
+#: lib/Cms/Forms/Project/Navigation.php:55
 msgid "Template name"
 msgstr ""
 
-#: Cms/Forms/Project/Navigation.php:86
+#: lib/Cms/Forms/Project/Navigation.php:86
 msgid "Add new Navigation filter"
 msgstr ""
 
-#: Cms/Forms/Project/Import.php:20
+#: lib/Cms/Forms/Project/Import.php:20
 msgid "Import Now"
 msgstr ""
 
-#: Cms/Forms/Project/Import.php:34
+#: lib/Cms/Forms/Project/Import.php:34
 msgid "Project Import"
 msgstr ""
 
-#: Cms/Forms/Project/Import.php:35
+#: lib/Cms/Forms/Project/Import.php:35
 msgid "Import xml dataset from depage-cms 1.5"
 msgstr ""
 
-#: Cms/Forms/Project/FileSearch.php:40
+#: lib/Cms/Forms/Project/FileSearch.php:40 vendor/depage/search/tpl/Form.tpl:9
+#: vendor/depage/search/tpl/Form.tpl:10
 msgid "Search"
 msgstr ""
 
-#: Cms/Forms/Project/FileSearch.php:41
+#: lib/Cms/Forms/Project/FileSearch.php:41
 msgid "Search for files"
 msgstr ""
 
-#: Cms/Forms/Project/FileSearch.php:45
+#: lib/Cms/Forms/Project/FileSearch.php:45
 msgid "File Type"
 msgstr ""
 
-#: Cms/Forms/Project/FileSearch.php:49
+#: lib/Cms/Forms/Project/FileSearch.php:49
 msgid "All"
 msgstr ""
 
-#: Cms/Forms/Project/FileSearch.php:53
+#: lib/Cms/Forms/Project/FileSearch.php:53
 msgid "PDF"
 msgstr ""
 
-#: Cms/Forms/Project/FileSearch.php:57
+#: lib/Cms/Forms/Project/FileSearch.php:57
 msgid "Search Type"
 msgstr ""
 
-#: Cms/Forms/Project/FileSearch.php:61
+#: lib/Cms/Forms/Project/FileSearch.php:61
 msgid "Filename only"
 msgstr ""
 
-#: Cms/Forms/Project/FileSearch.php:62
+#: lib/Cms/Forms/Project/FileSearch.php:62
 msgid "All Metadata"
 msgstr ""
 
-#: Cms/Forms/Project/Upload.php:40
+#: lib/Cms/Forms/Project/Upload.php:40
 msgid "Upload new files by choosing or dragging"
 msgstr ""
 
-#: Cms/Forms/Project/Base.php:87
+#: lib/Cms/Forms/Project/Base.php:87
 msgid "New Tag"
 msgstr ""
 
-#: Cms/Forms/Project/Language.php:26
+#: lib/Cms/Forms/Project/Language.php:26
 msgid "Save Languages"
 msgstr ""
 
-#: Cms/Forms/Project/Language.php:44
+#: lib/Cms/Forms/Project/Language.php:44
 msgid "Language name"
 msgstr ""
 
-#: Cms/Forms/Project/Language.php:56
+#: lib/Cms/Forms/Project/Language.php:56
 msgid "Language code"
 msgstr ""
 
-#: Cms/Forms/Project/Language.php:57
+#: lib/Cms/Forms/Project/Language.php:57
 msgid "Short name"
 msgstr ""
 
-#: Cms/Forms/Project/Language.php:62
+#: lib/Cms/Forms/Project/Language.php:62
 #, php-format
 msgid "Language code in <a href=\"%s\" target=\"_blank\">ISO 639-1</a>"
 msgstr ""
 
-#: Cms/Forms/Project/Language.php:70
+#: lib/Cms/Forms/Project/Language.php:70
 msgid "Global metadata"
 msgstr ""
 
-#: Cms/Forms/Project/Language.php:77
+#: lib/Cms/Forms/Project/Language.php:77
 msgid "Keywords"
 msgstr ""
 
-#: Cms/Forms/Project/Language.php:91
+#: lib/Cms/Forms/Project/Language.php:91
 msgid "Add new language"
 msgstr ""
 
-#: Cms/Forms/PageTrash.php:22
+#: lib/Cms/Forms/PageTrash.php:22
 msgid "Empty page trash"
 msgstr ""
 
-#: Cms/Forms/PageTrash.php:37
+#: lib/Cms/Forms/PageTrash.php:37
 msgid "Page Trash"
 msgstr ""
 
-#: Cms/Forms/PageTrash.php:38
+#: lib/Cms/Forms/PageTrash.php:38
 msgid "This will finally remove all deleted pages from the page trash."
 msgstr ""
 
-#: Cms/Forms/Login.php:41
+#: lib/Cms/Forms/Login.php:41
 msgid "Username or email@domain.com"
 msgstr ""
 
-#: Cms/Forms/Login.php:46
+#: lib/Cms/Forms/Login.php:46
 msgid "Your Password"
 msgstr ""
 
-#: Cms/XmlDocTypes/Pages.php:28
+#: lib/Cms/locale.php:22
+msgid "Choose"
+msgstr ""
+
+#: lib/Cms/locale.php:24
+msgid "Please click on a point on the image to set it's gravitational center:"
+msgstr ""
+
+#: lib/Cms/locale.php:25
+msgid "Examples of resulting cropped images:"
+msgstr ""
+
+#: lib/Cms/locale.php:26
+msgid "Please choose a file"
+msgstr ""
+
+#: lib/Cms/locale.php:27
+msgid "Close"
+msgstr ""
+
+#: lib/Cms/locale.php:28
+msgid "Copy"
+msgstr ""
+
+#: lib/Cms/locale.php:29
+msgid "Copy URL to Clipboard"
+msgstr ""
+
+#: lib/Cms/locale.php:30
+msgid "Copy XML"
+msgstr ""
+
+#: lib/Cms/locale.php:31
+msgid "New"
+msgstr ""
+
+#: lib/Cms/locale.php:32
+msgid "Create new:"
+msgstr ""
+
+#: lib/Cms/locale.php:33
+msgid "Create new element at the end"
+msgstr ""
+
+#: lib/Cms/locale.php:34
+msgid "There are no elements that can be created in this element"
+msgstr ""
+
+#: lib/Cms/locale.php:35
+msgid "Cut"
+msgstr ""
+
+#: lib/Cms/locale.php:36
+msgid "Delete"
+msgstr ""
+
+#: lib/Cms/locale.php:37
+msgid "Delete this element now?"
+msgstr ""
+
+#: lib/Cms/locale.php:38
+msgid "Deselect all"
+msgstr ""
+
+#: lib/Cms/locale.php:39
+msgid "Duplicate"
+msgstr ""
+
+#: lib/Cms/locale.php:40
+msgid "Duplicate this element now?"
+msgstr ""
+
+#: lib/Cms/locale.php:42
+msgid "Edit the current page in edit interface on the left ←."
+msgstr ""
+
+#: lib/Cms/locale.php:43
+msgid "Edit the current page"
+msgstr ""
+
+#: lib/Cms/locale.php:44
+msgid "Height: "
+msgstr ""
+
+#: lib/Cms/locale.php:45
+msgid "Width: "
+msgstr ""
+
+#: lib/Cms/locale.php:46
+msgid "Switch to edit-only layout"
+msgstr ""
+
+#: lib/Cms/locale.php:47
+msgid "Switch to preview-only layout"
+msgstr ""
+
+#: lib/Cms/locale.php:48
+msgid "Switch to split layout"
+msgstr ""
+
+#: lib/Cms/locale.php:49
+msgid "Switch to page tree"
+msgstr ""
+
+#: lib/Cms/locale.php:50
+msgid "Switch to document tree"
+msgstr ""
+
+#: lib/Cms/locale.php:51
+msgid "Switch to document properties"
+msgstr ""
+
+#: lib/Cms/locale.php:52
+msgid "Switch to document preview"
+msgstr ""
+
+#: lib/Cms/locale.php:53
+msgid "Switch layout to: Edit-only, Split-view and Preview-only"
+msgstr ""
+
+#: lib/Cms/locale.php:54
+msgid "News- or blog-post"
+msgstr ""
+
+#: lib/Cms/locale.php:56
+msgid "Ok"
+msgstr ""
+
+#: lib/Cms/locale.php:57
+msgid "Paste"
+msgstr ""
+
+#: lib/Cms/locale.php:58
+msgid "Paste XML"
+msgstr ""
+
+#: lib/Cms/locale.php:59
+msgid "The xml could not be pasted."
+msgstr ""
+
+#: lib/Cms/locale.php:62
+msgid ""
+"The browser does not allow reading the clipboard. Select the element and "
+"press Ctrl+V (Cmd+V on Mac) to paste instead."
+msgstr ""
+
+#: lib/Cms/locale.php:63
+msgid "Filter Projects"
+msgstr ""
+
+#: lib/Cms/locale.php:64
+msgid "Reload"
+msgstr ""
+
+#: lib/Cms/locale.php:65 lib/Cms/locale.php:66
+msgid "Reload page preview"
+msgstr ""
+
+#: lib/Cms/locale.php:67
+msgid "Rename"
+msgstr ""
+
+#: lib/Cms/locale.php:68
+msgid "Reset"
+msgstr ""
+
+#: lib/Cms/locale.php:69
+msgid "Select all"
+msgstr ""
+
+#: lib/Cms/locale.php:71
+msgid "Are your sure you want to send this newsletter to"
+msgstr ""
+
+#: lib/Cms/locale.php:72
+msgid "Mail Link to file"
+msgstr ""
+
+#: lib/Cms/locale.php:73
+msgid "Link to file"
+msgstr ""
+
+#: lib/Cms/locale.php:74
+msgid "Finished uploading/Cancel"
+msgstr ""
+
+#: lib/Cms/locale.php:76
+msgid ""
+"Are sure you want to unrelease this page? It will be unpublished during the "
+"next publishing task."
+msgstr ""
+
+#: lib/Cms/locale.php:77
+msgid "Change zoom level of preview."
+msgstr ""
+
+#: lib/Cms/XmlDocTypes/Pages.php:28
 msgid "Page"
 msgstr ""
 
-#: Cms/XmlDocTypes/Pages.php:29
+#: lib/Cms/XmlDocTypes/Pages.php:29
 msgid "(Untitled Page)"
 msgstr ""
 
-#: Cms/XmlDocTypes/Pages.php:40 Cms/XmlDocTypes/Library.php:20
+#: lib/Cms/XmlDocTypes/Pages.php:40 lib/Cms/XmlDocTypes/Library.php:20
 msgid "Folder"
 msgstr ""
 
-#: Cms/XmlDocTypes/Pages.php:41
+#: lib/Cms/XmlDocTypes/Pages.php:41
 msgid "(Untitled Folder)"
 msgstr ""
 
-#: Cms/XmlDocTypes/Pages.php:47 Cms/XmlDocTypes/Pages.php:48
+#: lib/Cms/XmlDocTypes/Pages.php:47 lib/Cms/XmlDocTypes/Pages.php:48
 msgid "Redirect"
 msgstr ""
 
-#: Cms/XmlDocTypes/Pages.php:59
+#: lib/Cms/XmlDocTypes/Pages.php:59
 msgid "Separator"
 msgstr ""
 
-#: Cms/XmlDocTypes/Colors.php:16
+#: lib/Cms/XmlDocTypes/Colors.php:16
 msgid "New-Colorscheme"
 msgstr ""
 
-#: Cms/XmlDocTypes/Library.php:21
+#: lib/Cms/XmlDocTypes/Library.php:21
 msgid "Untitled"
+msgstr ""
+
+#: vendor/depage/auth/DeletedUser.php:67
+msgid "Deleted User"
+msgstr ""
+
+#: vendor/depage/mail/Mail.php:365
+msgid "This is a MIME encapsulated multipart message."
+msgstr ""
+
+#: vendor/depage/mail/Mail.php:366
+msgid "Please use a MIME-compliant e-mail program to open it."
+msgstr ""
+
+#: vendor/depage/formatters/TimeNatural.php:16
+#, php-format
+msgid "%d sec"
+msgstr ""
+
+#: vendor/depage/formatters/TimeNatural.php:22
+#, php-format
+msgid "%d min"
+msgstr ""
+
+#: vendor/depage/formatters/TimeNatural.php:24
+#: vendor/depage/formatters/TimeNatural.php:26
+#, php-format
+msgid "%.1f h"
+msgstr ""
+
+#: vendor/depage/formatters/TimeNatural.php:28
+#, php-format
+msgid "%.1f days"
+msgstr ""
+
+#: vendor/depage/formatters/DateNatural.php:37
+msgid "now"
+msgstr ""
+
+#: vendor/depage/formatters/DateNatural.php:39
+msgid "just now"
+msgstr ""
+
+#: vendor/depage/formatters/DateNatural.php:42
+#, php-format
+msgid "%d minute ago"
+msgid_plural "%d minutes ago"
+msgstr[0] ""
+msgstr[1] ""
+
+#: vendor/depage/formatters/DateNatural.php:45
+#, php-format
+msgid "%d hour ago"
+msgid_plural "%d hours ago"
+msgstr[0] ""
+msgstr[1] ""
+
+#: vendor/depage/formatters/DateNatural.php:47
+msgid "Yesterday"
+msgstr ""
+
+#: vendor/depage/formatters/DateNatural.php:53
+msgid "Monday"
+msgstr ""
+
+#: vendor/depage/formatters/DateNatural.php:54
+msgid "Tuesday"
+msgstr ""
+
+#: vendor/depage/formatters/DateNatural.php:55
+msgid "Wednesday"
+msgstr ""
+
+#: vendor/depage/formatters/DateNatural.php:56
+msgid "Thursday"
+msgstr ""
+
+#: vendor/depage/formatters/DateNatural.php:57
+msgid "Friday"
+msgstr ""
+
+#: vendor/depage/formatters/DateNatural.php:58
+msgid "Saturday"
+msgstr ""
+
+#: vendor/depage/formatters/DateNatural.php:59
+msgid "Sunday"
+msgstr ""
+
+#: vendor/depage/formatters/DateNatural.php:63
+#, php-format
+msgid "%d week ago"
+msgstr ""
+
+#: vendor/depage/formatters/DateNatural.php:63
+#, php-format
+msgid "%d weeks ago"
+msgstr ""
+
+#: vendor/depage/search/tpl/Form.tpl:3
+msgid "By relevance and date"
+msgstr ""
+
+#: vendor/depage/search/tpl/Form.tpl:4
+msgid "By relevance"
+msgstr ""
+
+#: vendor/depage/search/tpl/Form.tpl:5
+msgid "By date"
+msgstr ""
+
+#: vendor/depage/htmlform/Abstracts/Input.php:300
+msgid "Please enter valid data"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Tel.php:54
+msgid "Please enter a valid telephone number"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Number.php:80
+msgid "Please enter a valid number"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Captcha.php:53
+msgid "Please fill in the correct phrase."
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:56
+msgid "Baden-Württemberg"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:57
+msgid "Bayern"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:58
+msgid "Berlin"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:59
+msgid "Brandenburg"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:60
+msgid "Bremen"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:61
+msgid "Hamburg"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:62
+msgid "Hessen"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:63
+msgid "Mecklenburg-Vorpommern"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:64
+msgid "Niedersachsen"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:65
+msgid "Nordrhein-Westfalen"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:66
+msgid "Rheinland-Pfalz"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:67
+msgid "Saarland"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:68
+msgid "Sachsen"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:69
+msgid "Sachsen-Anhalt"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:70
+msgid "Schleswig-Holstein"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:71
+msgid "Thüringen"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:75
+msgid "Alabama"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:76
+msgid "Alaska"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:77
+msgid "Arizona"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:78
+msgid "Arkansas"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:79
+msgid "California"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:80
+msgid "Colorado"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:81
+msgid "Connecticut"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:82
+msgid "Delaware"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:83
+msgid "Florida"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:84
+#: vendor/depage/htmlform/Elements/Country.php:133
+msgid "Georgia"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:85
+msgid "Hawaii"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:86
+msgid "Idaho"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:87
+msgid "Illinois"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:88
+msgid "Indiana"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:89
+msgid "Iowa"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:90
+msgid "Kansas"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:91
+msgid "Kentucky"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:92
+msgid "Louisiana"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:93
+msgid "Maine"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:94
+msgid "Maryland"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:95
+msgid "Massachusetts"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:96
+msgid "Michigan"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:97
+msgid "Minnesota"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:98
+msgid "Mississippi"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:99
+msgid "Missouri"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:100
+msgid "Montana"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:101
+msgid "Nebraska"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:102
+msgid "Nevada"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:103
+msgid "New Hampshire"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:104
+msgid "New Jersey"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:105
+msgid "New Mexico"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:106
+msgid "New York"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:107
+msgid "North Carolina"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:108
+msgid "North Dakota"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:109
+msgid "Ohio"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:110
+msgid "Oklahoma"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:111
+msgid "Oregon"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:112
+msgid "Pennsylvania"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:113
+msgid "Rhode Island"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:114
+msgid "South Carolina"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:115
+msgid "South Dakota"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:116
+msgid "Tennessee"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:117
+msgid "Texas"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:118
+msgid "Utah"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:119
+msgid "Vermont"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:120
+msgid "Virginia"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:121
+msgid "Washington"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:122
+msgid "West Virginia"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:123
+msgid "Wisconsin"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:124
+msgid "Wyoming"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:125
+msgid "District of Columbia"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:126
+#: vendor/depage/htmlform/Elements/Country.php:69
+msgid "American Samoa"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:127
+#: vendor/depage/htmlform/Elements/Country.php:145
+msgid "Guam"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:128
+#: vendor/depage/htmlform/Elements/Country.php:197
+msgid "Northern Mariana Islands"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:129
+#: vendor/depage/htmlform/Elements/Country.php:230
+msgid "Puerto Rico"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:130
+#: vendor/depage/htmlform/Elements/Country.php:276
+msgid "United States Minor Outlying Islands"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:131
+msgid "Virgin Islands, U.S.)"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:134
+msgid "Alberta"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:135
+msgid "British Columbia"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:136
+msgid "Manitoba"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:137
+msgid "New Brunswick"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:138
+msgid "Newfoundland and Labrador"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:139
+msgid "Northwest Territories"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:140
+msgid "Nova Scotia"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:141
+msgid "Nunavut"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:142
+msgid "Ontario"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:143
+msgid "Prince Edward Island"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:144
+msgid "Quebec"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:145
+msgid "Saskatchewan"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:146
+msgid "Yukon"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:149
+msgid "Agrigento"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:150
+msgid "Alessandria"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:151
+msgid "Ancona"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:152
+msgid "Aosta"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:153
+msgid "Arezzo"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:154
+msgid "Ascoli Piceno"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:155
+msgid "Asti"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:156
+msgid "Avellino"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:157
+msgid "Bari"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:158
+msgid "Barletta-Andria-Trani"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:159
+msgid "Belluno"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:160
+msgid "Benevento"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:161
+msgid "Bergamo"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:162
+msgid "Biella"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:163
+msgid "Bologna"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:164
+msgid "Bolzano"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:165
+msgid "Brescia"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:166
+msgid "Brindisi"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:167
+msgid "Cagliari"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:168
+msgid "Caltanissetta"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:169
+msgid "Campobasso"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:170
+msgid "Carbonia-Iglesias"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:171
+msgid "Caserta"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:172
+msgid "Catania"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:173
+msgid "Catanzaro"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:174
+msgid "Chieti"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:175
+msgid "Como"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:176
+msgid "Cosenza"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:177
+msgid "Cremona"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:178
+msgid "Crotone"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:179
+msgid "Cuneo"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:180
+msgid "Enna"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:181
+msgid "Fermo"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:182
+msgid "Ferrara"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:183
+msgid "Firenze"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:184
+msgid "Foggia"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:185
+msgid "Forlì-Cesena"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:186
+msgid "Frosinone"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:187
+msgid "Genova"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:188
+msgid "Gorizia"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:189
+msgid "Grosseto"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:190
+msgid "Imperia"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:191
+msgid "Isernia"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:192
+msgid "L'Aquila"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:193
+msgid "La Spezia"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:194
+msgid "Latina"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:195
+msgid "Lecce"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:196
+msgid "Lecco"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:197
+msgid "Livorno"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:198
+msgid "Lodi"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:199
+msgid "Lucca"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:200
+msgid "Macerata"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:201
+msgid "Mantova"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:202
+msgid "Massa-Carrara"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:203
+msgid "Matera"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:204
+msgid "Medio Campidano"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:205
+msgid "Messina"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:206
+msgid "Milano"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:207
+msgid "Modena"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:208
+msgid "Monza e della Brianza"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:209
+msgid "Napoli"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:210
+msgid "Novara"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:211
+msgid "Nuoro"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:212
+msgid "Ogliastra"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:213
+msgid "Olbia-Tempio"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:214
+msgid "Oristano"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:215
+msgid "Padova"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:216
+msgid "Palermo"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:217
+msgid "Parma"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:218
+msgid "Pavia"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:219
+msgid "Perugia"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:220
+msgid "Pesaro e Urbino"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:221
+msgid "Pescara"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:222
+msgid "Piacenza"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:223
+msgid "Pisa"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:224
+msgid "Pistoia"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:225
+msgid "Pordenone"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:226
+msgid "Potenza"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:227
+msgid "Prato"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:228
+msgid "Ragusa"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:229
+msgid "Ravenna"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:230
+msgid "Reggio Calabria"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:231
+msgid "Reggio Emilia"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:232
+msgid "Rieti"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:233
+msgid "Rimini"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:234
+msgid "Roma"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:235
+msgid "Rovigo"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:236
+msgid "Salerno"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:237
+msgid "Sassari"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:238
+msgid "Savona"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:239
+msgid "Siena"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:240
+msgid "Siracusa"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:241
+msgid "Sondrio"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:242
+msgid "Taranto"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:243
+msgid "Teramo"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:244
+msgid "Terni"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:245
+msgid "Torino"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:246
+msgid "Trapani"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:247
+msgid "Trento"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:248
+msgid "Treviso"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:249
+msgid "Trieste"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:250
+msgid "Udine"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:251
+msgid "Varese"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:252
+msgid "Venezia"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:253
+msgid "Verbano-Cusio-Ossola"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:254
+msgid "Vercelli"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:255
+msgid "Verona"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:256
+msgid "Vibo Valentia"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:257
+msgid "Vicenza"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:258
+msgid "Viterbo"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/State.php:308
+#: vendor/depage/htmlform/Elements/Country.php:357
+msgid "Please Select"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:58
+msgid "Andorra"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:59
+msgid "United Arab Emirates"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:60
+msgid "Afghanistan"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:61
+msgid "Antigua &amp; Barbuda"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:62
+msgid "Anguilla"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:63
+msgid "Albania"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:64
+msgid "Armenia"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:65
+msgid "Netherlands Antilles"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:66
+msgid "Angola"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:67
+msgid "Antarctica"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:68
+msgid "Argentina"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:70
+msgid "Austria"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:71
+msgid "Australia"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:72
+msgid "Aruba"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:73
+msgid "Azerbaijan"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:74
+msgid "Bosnia and Herzegovina"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:75
+msgid "Barbados"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:76
+msgid "Bangladesh"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:77
+msgid "Belgium"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:78
+msgid "Burkina Faso"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:79
+msgid "Bulgaria"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:80
+msgid "Bahrain"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:81
+msgid "Burundi"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:82
+msgid "Benin"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:83
+msgid "Bermuda"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:84
+msgid "Brunei Darussalam"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:85
+msgid "Bolivia"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:86
+msgid "Brazil"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:87
+msgid "Bahama"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:88
+msgid "Bhutan"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:89
+msgid "Bouvet Island"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:90
+msgid "Botswana"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:91
+msgid "Belarus"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:92
+msgid "Belize"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:93
+msgid "Canada"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:94
+msgid "Cocos (Keeling) Islands"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:95
+msgid "Central African Republic"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:96
+msgid "Congo"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:97
+msgid "Switzerland"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:98
+msgid "Côte D\\'ivoire (Ivory Coast)"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:99
+msgid "Cook Iislands"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:100
+msgid "Chile"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:101
+msgid "Cameroon"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:102
+msgid "China"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:103
+msgid "Colombia"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:104
+msgid "Costa Rica"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:105
+msgid "Cuba"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:106
+msgid "Cape Verde"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:107
+msgid "Christmas Island"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:108
+msgid "Cyprus"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:109
+msgid "Czech Republic"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:110
+msgid "Germany"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:111
+msgid "Djibouti"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:112
+msgid "Denmark"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:113
+msgid "Dominica"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:114
+msgid "Dominican Republic"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:115
+msgid "Algeria"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:116
+msgid "Ecuador"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:117
+msgid "Estonia"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:118
+msgid "Egypt"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:119
+msgid "Western Sahara"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:120
+msgid "Eritrea"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:121
+msgid "Spain"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:122
+msgid "Ethiopia"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:123
+msgid "Finland"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:124
+msgid "Fiji"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:125
+msgid "Falkland Islands"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:126
+msgid "Micronesia"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:127
+msgid "Faroe Islands"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:128
+msgid "France"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:129
+msgid "France, Metropolitan"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:130
+msgid "Gabon"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:131
+msgid "United Kingdom"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:132
+msgid "Grenada"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:134
+msgid "French Guiana"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:135
+msgid "Ghana"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:136
+msgid "Gibraltar"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:137
+msgid "Greenland"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:138
+msgid "Gambia"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:139
+msgid "Guinea"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:140
+msgid "Guadeloupe"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:141
+msgid "Equatorial Guinea"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:142
+msgid "Greece"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:143
+msgid "South Georgia and the South Sandwich Islands"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:144
+msgid "Guatemala"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:146
+msgid "Guinea-Bissau"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:147
+msgid "Guyana"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:148
+msgid "Hong Kong"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:149
+msgid "Heard &amp; McDonald Islands"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:150
+msgid "Honduras"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:151
+msgid "Croatia"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:152
+msgid "Haiti"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:153
+msgid "Hungary"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:154
+msgid "Indonesia"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:155
+msgid "Ireland"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:156
+msgid "Israel"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:157
+msgid "India"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:158
+msgid "British Indian Ocean Territory"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:159
+msgid "Iraq"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:160
+msgid "Islamic Republic of Iran"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:161
+msgid "Iceland"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:162
+msgid "Italy"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:163
+msgid "Jamaica"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:164
+msgid "Jordan"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:165
+msgid "Japan"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:166
+msgid "Kenya"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:167
+msgid "Kyrgyzstan"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:168
+msgid "Cambodia"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:169
+msgid "Kiribati"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:170
+msgid "Comoros"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:171
+msgid "St. Kitts and Nevis"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:172
+msgid "Korea, Democratic People\\'s Republic of"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:173
+msgid "Korea, Republic of"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:174
+msgid "Kuwait"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:175
+msgid "Cayman Islands"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:176
+msgid "Kazakhstan"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:177
+msgid "Lao People\\'s Democratic Republic"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:178
+msgid "Lebanon"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:179
+msgid "Saint Lucia"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:180
+msgid "Liechtenstein"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:181
+msgid "Sri Lanka"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:182
+msgid "Liberia"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:183
+msgid "Lesotho"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:184
+msgid "Lithuania"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:185
+msgid "Luxembourg"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:186
+msgid "Latvia"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:187
+msgid "Libyan Arab Jamahiriya"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:188
+msgid "Morocco"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:189
+msgid "Monaco"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:190
+msgid "Moldova, Republic of"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:191
+msgid "Madagascar"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:192
+msgid "Marshall Islands"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:193
+msgid "Mali"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:194
+msgid "Mongolia"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:195
+msgid "Myanmar"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:196
+msgid "Macau"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:198
+msgid "Martinique"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:199
+msgid "Mauritania"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:200
+msgid "Monserrat"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:201
+msgid "Malta"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:202
+msgid "Mauritius"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:203
+msgid "Maldives"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:204
+msgid "Malawi"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:205
+msgid "Mexico"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:206
+msgid "Malaysia"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:207
+msgid "Mozambique"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:208
+msgid "Namibia"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:209
+msgid "New Caledonia"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:210
+msgid "Niger"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:211
+msgid "Norfolk Island"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:212
+msgid "Nigeria"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:213
+msgid "Nicaragua"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:214
+msgid "Netherlands"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:215
+msgid "Norway"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:216
+msgid "Nepal"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:217
+msgid "Nauru"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:218
+msgid "Niue"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:219
+msgid "New Zealand"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:220
+msgid "Oman"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:221
+msgid "Panama"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:222
+msgid "Peru"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:223
+msgid "French Polynesia"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:224
+msgid "Papua New Guinea"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:225
+msgid "Philippines"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:226
+msgid "Pakistan"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:227
+msgid "Poland"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:228
+msgid "St. Pierre &amp; Miquelon"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:229
+msgid "Pitcairn"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:231
+msgid "Portugal"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:232
+msgid "Palau"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:233
+msgid "Paraguay"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:234
+msgid "Qatar"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:235
+msgid "Réunion"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:236
+msgid "Romania"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:237
+msgid "Russian Federation"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:238
+msgid "Rwanda"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:239
+msgid "Saudi Arabia"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:240
+msgid "Solomon Islands"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:241
+msgid "Seychelles"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:242
+msgid "Sudan"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:243
+msgid "Sweden"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:244
+msgid "Singapore"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:245
+msgid "St. Helena"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:246
+msgid "Slovenia"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:247
+msgid "Svalbard &amp; Jan Mayen Islands"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:248
+msgid "Slovakia"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:249
+msgid "Sierra Leone"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:250
+msgid "San Marino"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:251
+msgid "Senegal"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:252
+msgid "Somalia"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:253
+msgid "Suriname"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:254
+msgid "Sao Tome &amp; Principe"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:255
+msgid "El Salvador"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:256
+msgid "Syrian Arab Republic"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:257
+msgid "Swaziland"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:258
+msgid "Turks &amp; Caicos Islands"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:259
+msgid "Chad"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:260
+msgid "French Southern Territories"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:261
+msgid "Togo"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:262
+msgid "Thailand"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:263
+msgid "Tajikistan"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:264
+msgid "Tokelau"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:265
+msgid "Turkmenistan"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:266
+msgid "Tunisia"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:267
+msgid "Tonga"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:268
+msgid "East Timor"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:269
+msgid "Turkey"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:270
+msgid "Trinidad &amp; Tobago"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:271
+msgid "Tuvalu"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:272
+msgid "Taiwan, Province of China"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:273
+msgid "Tanzania, United Republic of"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:274
+msgid "Ukraine"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:275
+msgid "Uganda"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:277
+msgid "United States of America"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:278
+msgid "Uruguay"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:279
+msgid "Uzbekistan"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:280
+msgid "Vatican City State (Holy See)"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:281
+msgid "St. Vincent &amp; the Grenadines"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:282
+msgid "Venezuela"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:283
+msgid "British Virgin Islands"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:284
+msgid "United States Virgin Islands"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:285
+msgid "Viet Nam"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:286
+msgid "Vanuatu"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:287
+msgid "Wallis &amp; Futuna Islands"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:288
+msgid "Samoa"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:289
+msgid "Yemen"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:290
+msgid "Mayotte"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:291
+msgid "Yugoslavia"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:292
+msgid "South Africa"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:293
+msgid "Zambia"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:294
+msgid "Zaire"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Country.php:295
+msgid "Zimbabwe"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Address.php:116
+msgid "Address 1"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Address.php:117
+msgid "Address 2"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Address.php:118
+msgid "City"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Address.php:119
+msgid "State"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Address.php:120
+msgid "Zip"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Address.php:121
+msgid "Country"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Address.php:180
+msgid "State and Country do not match"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Url.php:53
+msgid "Please enter a valid URL"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Boolean.php:65
+msgid "Please check this box if you want to proceed"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Date.php:30
+msgid "YYYY-MM-DD"
+msgstr ""
+
+#: vendor/depage/htmlform/Elements/Email.php:59
+msgid "Please enter a valid email address"
 msgstr ""
