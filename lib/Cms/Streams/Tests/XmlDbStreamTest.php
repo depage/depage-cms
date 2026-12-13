@@ -1,6 +1,6 @@
 <?php
 
-namespace Depage\Transformer\Tests;
+namespace Depage\Cms\Streams\Tests;
 
 use Depage\Cms\Streams\XmlDb as XmlDbStream;
 use Depage\Transformer\TransformContext;

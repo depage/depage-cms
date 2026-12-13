@@ -12,7 +12,7 @@ all: locale min
 
 # run the phpunit suite (unit tests, no database needed)
 test: vendor/bin/phpunit
-	vendor/bin/phpunit --configuration Tests/PhpUnit.xml Tests/
+	vendor/bin/phpunit --configuration Tests/PhpUnit.xml
 
 vendor/bin/phpunit: composer.json
 	composer install

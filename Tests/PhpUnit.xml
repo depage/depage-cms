@@ -2,7 +2,7 @@
 <phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" bootstrap="Bootstrap.php" xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/12.5/phpunit.xsd" cacheDirectory=".phpunit.cache" colors="true">
   <testsuites>
     <testsuite name="depage-cms">
-      <directory>.</directory>
+      <directory>../lib</directory>
     </testsuite>
   </testsuites>
   <source>
@@ -11,6 +11,7 @@
     </include>
     <exclude>
       <directory>.</directory>
+      <directory>../lib/**/Tests</directory>
     </exclude>
   </source>
 </phpunit>

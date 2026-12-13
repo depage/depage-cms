@@ -8,7 +8,8 @@ Guidance for working on depage-cms. Detailed topics live in
 | Path | Content |
 |---|---|
 | `lib/` | the library; autoloaded as a composer classmap |
-| `Tests/` | the phpunit suite (no database needed) |
+| `lib/**/Tests/` | the phpunit suite, one `Tests/` dir per tested subtree (no database needed) |
+| `Tests/` | phpunit bootstrap and configuration only |
 | `Docs/Developer/` | developer documentation, English only |
 | `Docs/en/`, `Docs/de/` | the user documentation, rendered by Doxygen |
 | `public/projects/` | project installations, not part of the repository |
@@ -21,8 +22,15 @@ runs on deploy. A new class needs a classmap regeneration to be autoloaded.
 
 ```
 make test
-vendor/bin/phpunit --configuration Tests/PhpUnit.xml Tests/
+vendor/bin/phpunit --configuration Tests/PhpUnit.xml
 ```
+
+Tests live next to the code they test, in `lib/**/Tests/` (e.g.
+`lib/Cms/Streams/Tests/`), each in a namespace mirroring its location
+(`Depage\Cms\Streams\Tests`). `Tests/` holds only `Bootstrap.php` and
+`PhpUnit.xml`. A new test class needs a classmap regeneration
+(`composer dump-autoload`) to be autoloaded; CI runs `composer install`, so it
+is covered there.
 
 CI runs php 8.3, 8.4 and 8.5 (`.github/workflows/ci.yml`). The suite must not
 need a database: fake the collaborators (xmldb getter, transformer) instead of

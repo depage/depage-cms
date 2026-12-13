@@ -43,6 +43,7 @@
     },
     "autoload-dev": {
         "classmap": [
+            "lib",
             "Tests"
         ]
     },
