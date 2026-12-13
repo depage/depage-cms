@@ -22,6 +22,10 @@
     <!-- {{{ dp:getpage() -->
     <!--
         dp:getpage(pageid)
+
+        deprecated: use dp:getPage(pageid) instead. the lowercase name is kept
+        because existing stylesheets call it, and it forwards to dp:getPage()
+        without an xpath, which is the default there.
     -->
     <func:function name="dp:getpage">
         <xsl:param name="pageid" />
