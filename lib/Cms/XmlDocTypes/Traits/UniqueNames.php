@@ -19,7 +19,7 @@ trait UniqueNames
         $this->nodes = new \SplObjectStorage();
 
         foreach ($pages as $page) {
-            $this->nodes->attach($page);
+            $this->nodes->offsetSet($page, null);
         }
         foreach ($this->nodes as $node) {
             $changed = $this->testChildNodeNames($node) || $changed;
@@ -39,7 +39,7 @@ trait UniqueNames
         $names = [];
 
         foreach ($node->childNodes as $child) {
-            if ($child->nodeType == \XML_ELEMENT_NODE && !empty($child->getAttribute("name")) && $this->nodes->contains($child)) {
+            if ($child->nodeType == \XML_ELEMENT_NODE && !empty($child->getAttribute("name")) && $this->nodes->offsetExists($child)) {
                 $nodeId = $child->getAttributeNS("http://cms.depagecms.net/ns/database", "id");
                 $nodeName = $child->getAttribute("name");
                 $found = false;
