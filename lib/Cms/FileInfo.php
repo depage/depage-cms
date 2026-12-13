@@ -98,8 +98,8 @@ class FileInfo
         $doc = new \DOMDocument();
         $node = $doc->createElement("file");
         $node->setAttribute("exists", "true");
-        $node->setAttribute("name", $this->filename);
-        $node->setAttribute("basename", $this->filename);
+        $node->setAttribute("name", $this->filename ?? "");
+        $node->setAttribute("basename", $this->filename ?? "");
         $node->setAttribute("dirname", 'lib/' . dirname($this->fullname));
         $node->setAttribute("fullpath", 'lib/' . $this->fullname);
         $node->setAttribute("extension", $this->ext);
