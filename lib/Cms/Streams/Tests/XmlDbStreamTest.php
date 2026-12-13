@@ -136,6 +136,210 @@ XML;
     }
     // }}}
 
+    // {{{ test a cache hit registers the used document again
+    public function testCacheHitRegistersUsedDocument()
+    {
+        $getter = $this->makeRecordingGetter($this->pagesXml);
+        $transformer = $this->makeRecordingTransformer();
+
+        $stream = $this->openStreamWith($getter, $transformer, new TransformContext("_", "en", "/t/a13.html"));
+        $stream->readAll();
+
+        $this->assertCount(1, $transformer->usedDocuments, "the first load registers the document");
+        $this->assertSame([1], $transformer->usedDocuments);
+
+        // a second open of the same document must not load it again, but it
+        // still registers the dependency so the transform cache knows about it
+        $stream2 = $this->openStreamWith($getter, $transformer, new TransformContext("_", "en", "/t/a13.html"));
+        $stream2->readAll();
+
+        $this->assertSame([1, 1], $transformer->usedDocuments, "a cache hit still registers the dependency");
+        $this->assertSame(1, $getter->loadCount, "the document must not be loaded twice");
+    }
+    // }}}
+    // {{{ test the status and raw variants are cached separately
+    public function testStatusAndRawVariantsAreCachedSeparately()
+    {
+        $getter = $this->makeRecordingGetter($this->pagesXml);
+        $transformer = $this->makeRecordingTransformer();
+
+        // the page transform loads the statused variant
+        $pageStream = $this->openStreamWith($getter, $transformer, new TransformContext("_", "en", "/t/a13.html"));
+        $pageXml = $pageStream->readAll();
+        $this->assertCount(1, $this->activePages($pageXml));
+
+        // the subdocument loads the raw variant, which is a different cache key
+        $navStream = $this->openStreamWith($getter, $transformer, new TransformContext("nav", "en", ""));
+        $navXml = $navStream->readAll();
+        $this->assertCount(0, $this->activePages($navXml));
+
+        // both variants were loaded once each, not served from each other
+        $this->assertSame(2, $getter->loadCount, "each variant is loaded once");
+    }
+    // }}}
+    // {{{ test a different xpath is cached separately
+    public function testDifferentXpathIsCachedSeparately()
+    {
+        $getter = $this->makeRecordingGetter($this->pagesXml);
+        $transformer = $this->makeRecordingTransformer();
+
+        // whole document
+        $whole = $this->openStreamWith($getter, $transformer, new TransformContext("_", "en", "/t/a13.html"), "xmldb://pages");
+        $whole->readAll();
+
+        // partial load through an xpath is a different cache key
+        $partial = $this->openStreamWith($getter, $transformer, new TransformContext("_", "en", "/t/a13.html"), "xmldb://pages//pg:page");
+        $partial->readAll();
+
+        $this->assertSame(2, $getter->loadCount, "a partial load is cached separately from the whole document");
+    }
+    // }}}
+    // {{{ test a non pages document is served without status
+    public function testNonPagesDocumentIsServed()
+    {
+        $xml = '<settings xmlns:proj="http://cms.depagecms.net/ns/project"><proj:language shortname="en"/></settings>';
+        $getter = $this->makeRecordingGetter($xml, "settings");
+        $transformer = $this->makeRecordingTransformer();
+
+        $stream = $this->openStreamWith($getter, $transformer, new TransformContext("_", "en", "/"), "xmldb://settings");
+        $out = $stream->readAll();
+
+        $this->assertStringContainsString("<settings", $out);
+        $this->assertStringNotContainsString("status=", $out, "a non pages document never carries status");
+    }
+    // }}}
+    // {{{ test a missing document fails the open
+    public function testMissingDocumentFailsOpen()
+    {
+        $getter = $this->makeRecordingGetter($this->pagesXml);
+        $transformer = $this->makeRecordingTransformer();
+
+        $stream = $this->openStreamWith($getter, $transformer, new TransformContext("_", "en", "/"), "xmldb://does-not-exist");
+
+        $this->assertFalse($stream, "a document that does not exist must fail the open");
+    }
+    // }}}
+    // {{{ test the fallback uses the transformer state without a context
+    public function testFallbackUsesTransformerStateWithoutContext()
+    {
+        $getter = $this->makeRecordingGetter($this->pagesXml);
+        $transformer = $this->makeRecordingTransformer();
+        $transformer->currentSubtype = "";
+        $transformer->currentPath = "/t/a13.html";
+
+        // no funcClass is registered, so the stream falls back to the
+        // transformer's state to decide the variant
+        $stream = $this->makeStreamWithoutContext($getter, $transformer);
+        $openedPath = null;
+        $ok = $stream->stream_open("xmldb://pages", "r", 0, $openedPath);
+
+        $this->assertTrue($ok);
+        $this->assertCount(1, $this->activePages($stream->readAll()), "the fallback must mark the active page");
+    }
+    // }}}
+
+    // {{{ openStreamWith()
+    /**
+     * opens an xmldb url through the real stream with the given getter and
+     * transformer, without a pushed context
+     *
+     * @param object $getter
+     * @param object $transformer
+     * @param \Depage\Transformer\TransformContext|null $context
+     * @param string $url
+     *
+     * @return object|false  the stream, or false when the open failed
+     */
+    protected function openStreamWith($getter, $transformer, $context = null, $url = "xmldb://pages")
+    {
+        $parameters = ["xmldb" => $getter, "transformer" => $transformer];
+        if ($context !== null) {
+            $funcClass = new XsltFunctions($transformer, null);
+            $funcClass->pushContext($context);
+            $parameters["funcClass"] = $funcClass;
+        }
+
+        XmlDbStream::registerStream("xmldb", $parameters);
+
+        $stream = $this->makeStream();
+        $openedPath = null;
+        $ok = $stream->stream_open($url, "r", 0, $openedPath);
+
+        return $ok ? $stream : false;
+    }
+    // }}}
+    // {{{ makeStreamWithoutContext()
+    protected function makeStreamWithoutContext($getter, $transformer)
+    {
+        XmlDbStream::registerStream("xmldb", ["xmldb" => $getter, "transformer" => $transformer]);
+
+        return $this->makeStream();
+    }
+    // }}}
+    // {{{ makeRecordingGetter()
+    /**
+     * builds an xmldb getter that records how often it loaded a document
+     *
+     * @param string $xml
+     * @param string $name
+     *
+     * @return object
+     */
+    protected function makeRecordingGetter($xml, $name = 'pages')
+    {
+        return new class($xml, $name) {
+            public $loadCount = 0;
+            private $xml;
+            private $name;
+            public function __construct($xml, $name)
+            {
+                $this->xml = $xml;
+                $this->name = $name;
+            }
+            public function docExists($name)
+            {
+                return $name === $this->name ? 1 : false;
+            }
+            public function getDocXml($name)
+            {
+                if ($name !== $this->name) {
+                    return false;
+                }
+                $this->loadCount++;
+                $doc = new \DOMDocument();
+                $doc->loadXML($this->xml);
+
+                return $doc;
+            }
+            public function getDocXmlXpath($name, $xpath)
+            {
+                return $this->getDocXml($name);
+            }
+        };
+    }
+    // }}}
+    // {{{ makeRecordingTransformer()
+    /**
+     * builds a transformer fake that records the used documents
+     *
+     * @return object
+     */
+    protected function makeRecordingTransformer()
+    {
+        return new class() {
+            public $routeHtmlThroughPhp = false;
+            public $currentSubtype = "";
+            public $currentPath = "";
+            public $usedDocuments = [];
+            public function addToUsedDocuments(...$docIds)
+            {
+                foreach ($docIds as $docId) {
+                    $this->usedDocuments[] = $docId;
+                }
+            }
+        };
+    }
+    // }}}
     // {{{ openStream()
     /**
      * opens xmldb://pages through the real stream with the given context

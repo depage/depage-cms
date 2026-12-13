@@ -11,10 +11,10 @@ class Pageref extends Base {
         $this->init();
 
         $url = parse_url($path);
-        $path = "";
-        $parts = explode("/", $url['path']);
+        $path = $url['path'] ?? "";
+        $parts = explode("/", $path);
 
-        $pageId = $url['host'];
+        $pageId = $url['host'] ?? "";
         // the language is resolved from the running transform's context when
         // the url does not name one, so a nested subdocument keeps its own
         // language instead of the transformer's last one.
