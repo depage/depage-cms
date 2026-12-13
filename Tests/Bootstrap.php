@@ -12,6 +12,9 @@ if (!defined('DEPAGE_BASE')) {
 if (!defined('DEPAGE_FM_PATH')) {
     define('DEPAGE_FM_PATH', dirname(__DIR__) . '/lib/');
 }
+if (!defined('DEPAGE_PATH')) {
+    define('DEPAGE_PATH', dirname(__DIR__) . '/');
+}
 if (!defined('DEPAGE_LOGS_PATH')) {
     define('DEPAGE_LOGS_PATH', sys_get_temp_dir() . '/depage-cms-test-logs/');
 }

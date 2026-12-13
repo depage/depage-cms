@@ -1119,7 +1119,6 @@ abstract class Transformer
             // getPageDataId() returns for a page id
             $node = null;
             $reflection = new \ReflectionProperty($xmlnav, "nodeByDocRef");
-            $reflection->setAccessible(true);
             $nodes = $reflection->getValue($xmlnav);
             $node = $nodes[$docRef] ?? null;
 
