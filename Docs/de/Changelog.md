@@ -30,7 +30,7 @@ v2.8.0                   {#v2-8-0}
 - Health Check für den Monit-Endpunkt über die Kommandozeile hinzugefügt (`framework/WebSocket/Monit/Healthcheck.php`)
 - interne Log-Klasse durch Monolog ersetzt
 - interne Module auf eigenständige Composer-Pakete ausgelagert (mediainfo, redirector)
-- Kommandozeilen-Schnittstelle für Wartungsaufgaben hinzugefügt (`bin/depage`)
+- Kommandozeilen-Schnittstelle für Wartungsaufgaben hinzugefügt (`bin/depage`), inklusive `healthcheck`-Befehl und `-q`/`--quiet`-Option für `serve`
 - WebSocket-Server-Healthcheck verbessert
 - Grafik-UI-Klasse in das Framework verschoben
 - Autoloader für `www/framework` aktualisiert und verbessert
@@ -38,24 +38,31 @@ v2.8.0                   {#v2-8-0}
 - Custom Event hinzugefügt, wenn das Teil-Preview aktualisiert wird
 - Composer-Abhängigkeiten aktualisiert
 - Fehler im WebSocket-Server behoben
+- Transformations-Pipeline überarbeitet: Teilunterdokumente und Dateiinfos werden über die `transformed://`- und `fileinfo://`-Streams geladen statt über PHP-Callbacks; ein aufrufbezogenes `TransformContext` hält Sprach-, Pfad- und Link-Einstellungen verschachtelter Transformations getrennt
+- Transform-Performance: Aufrufbezogener Cache für wiederholte `document()`-Aufrufe und Dateiinfo-Lookups, zusätzlich `xmldb://pages` pro Variante zwischengespeichert
+- Tracing der Transformation und des Caches nach `logs/transform-trace.log` hinzugefügt (`DEPAGE_TRANSFORM_TRACE=1`)
+- Verschiedene Fehlerbehebungen: Fehler der Vorschau-Oberfläche und nicht abgefangene Ausnahmen werden jetzt geloggt, Absturz bei Datei-Datensätzen mit defektem `lastmod`, Absturz der Tool-Leiste bei fehlendem Auth-Objekt, Alias-Verarbeitung des Transformators, Fetch-basierte API-Aufrufe, Runner ohne Handler
 
 **Frontend**
 - RichText-Bearbeitung auf das Tiptap-Backend umgestellt
-- Speichern von RichText in DocProperties verbessert
-- bestehende Farbpalette im Farb-Editor hinzugefügt
-- Fehler mit überzähligen Enter-Zeichen in DocProperties und kleine Darstellungsfehler behoben
+- Speichern von RichText in DocProperties verbessert; Fehler mit überzähligen Enter-Zeichen und kleine Darstellungsfehler behoben
+- bestehende Farbpalette im Farb-Editor hinzugefügt; Farbwähler spectrum durch coloris ersetzt
 - "XML kopieren" und "XML einfügen" zum Kontextmenü des Dokumentenbaums hinzugefügt
 - Kopier- und Einfügefunktion über die System-Zwischenablage für Dokumentbäume hinzugefügt
 
+**Tests**
+- PHPUnit-Testsuite neben dem Code hinzugefügt (`lib/**/Tests/`) mit Datenbank-Test-Infrastruktur in `Tests/`
+- `make test`-Target und GitHub-Actions-CI-Workflow (PHP 8.3, 8.4, 8.5) hinzugefügt, abgedeckt werden Streams, XmlDocType, Dateiinfo, Projektrechte, Transformator und API
+
 **Entwicklung**
 - gesamtes Projekt für Composer-basiertes Dependency-Management umstrukturiert
-- JavaScript- und SASS-Quellen von `www/framework/Cms` nach `src/` verschoben
-- JavaScript- und SASS-Build auf bun/vite umgestellt (`make assets`)
-- JavaScript-Bibliotheken auf npm umgestellt und Interface an jQuery 3 angepasst
-- gemeinsame JavaScript-Bibliotheken in ES-Module umgewandelt
-- unbenutztes Comments-Modul und alte IE-Workarounds entfernt
+- JavaScript- und SASS-Quellen nach `src/` verschoben und Build auf bun/vite umgestellt (`make assets`)
+- JavaScript-Bibliotheken auf npm umgestellt, Interface an jQuery 3 angepasst und gemeinsame Bibliotheken in ES-Module umgewandelt
+- unbenutztes Comments-Modul, JsMin und alte IE-Workarounds entfernt
 - PHP-CS-Fixer-Konfiguration für einheitlichen Code-Stil hinzugefügt
 - jQuery-Ajax-Aufrufe durch die native Fetch-API ersetzt
+- Entwickler-Dokumentation in `Docs/Developer/` und Benutzer-Dokumentation zur Kommandozeilen-Schnittstelle hinzugefügt
+- Abhängigkeits-Zweige von `master` auf `main` aktualisiert
 
 v2.7.1 / 24.09.2026      {#v2-7-1}
 -------------------

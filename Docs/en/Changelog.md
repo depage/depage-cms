@@ -30,7 +30,7 @@ v2.8.0                   {#v2-8-0}
 - added command line health check for the monit endpoint (`framework/WebSocket/Monit/Healthcheck.php`)
 - replaced internal log class with Monolog
 - moved internal modules to standalone composer packages (mediainfo, redirector)
-- added command line interface for maintenance tasks (`bin/depage`)
+- added command line interface for maintenance tasks (`bin/depage`), including a `healthcheck` command and a `-q`/`--quiet` option for `serve`
 - enhanced websocket server health check
 - moved graphics UI class into the framework
 - updated and enhanced autoloader for `www/framework`
@@ -38,24 +38,31 @@ v2.8.0                   {#v2-8-0}
 - added custom event when the partial preview is updated
 - updated composer dependencies
 - fixed bug in websocket server
+- reworked the transform pipeline: subdocuments and fileinfo load through the `transformed://` and `fileinfo://` streams instead of php callbacks; per-invocation `TransformContext` keeps the language, path and link settings of nested transforms separate
+- transform performance: per-transform cache for repeated `document()` and fileinfo lookups, plus `xmldb://pages` cached per variant
+- added transform and cache tracing to `logs/transform-trace.log` (`DEPAGE_TRANSFORM_TRACE=1`)
+- various bug fixes: preview errors and uncaught exceptions are now logged, crash on file records with a broken `lastmod`, toolbar crash with a missing auth object, transformer alias handling, fetch-based api calls, Runner with an empty handler
 
 **Frontend**
 - switched richtext editing to the tiptap backend
-- enhanced saving of richtext in DocProperties
-- added existing color palette to color input
-- fixed stray enter keys in DocProperties and small display bugs
+- enhanced saving of richtext in DocProperties; fixed stray enter keys and small display bugs
+- added existing color palette to color input; replaced the spectrum color picker with coloris
 - added "Copy XML" and "Paste XML" to document tree context menu
 - added copy and paste support through system clipboard for document trees
 
+**Testing**
+- added phpunit test suite next to the code (`lib/**/Tests/`) with database test infrastructure in `Tests/`
+- added `make test` target and GitHub Actions CI workflow (php 8.3, 8.4, 8.5), covering streams, xmldoctype, fileinfo, project rights, transformer and api
+
 **Development**
 - restructured entire project for composer-based dependency management
-- moved javascript and sass sources from `www/framework/Cms` to `src/`
-- moved javascript and sass build to bun/vite (`make assets`)
-- moved javascript libraries to npm and adapted interface to jQuery 3
-- converted shared javascript libraries to ES modules
-- removed unused comments module and old IE workarounds
+- moved javascript and sass sources to `src/` and build to bun/vite (`make assets`)
+- moved javascript libraries to npm, adapted the interface to jQuery 3 and converted shared libraries to ES modules
+- removed unused comments module, JsMin and old IE workarounds
 - added PHP-CS-Fixer configuration for consistent code style
 - replaced jQuery ajax calls with native fetch API
+- added developer documentation in `Docs/Developer/` and user documentation for the command line interface
+- updated dependency branches from `master` to `main`
 
 v2.7.1 / 24.09.2026      {#v2-7-1}
 -------------------
