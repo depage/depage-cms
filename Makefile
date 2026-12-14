@@ -66,7 +66,6 @@ push: pushlive
 
 pushlive: all
 	rsync \
-	    --dry-run \
 	    -k -r -v -c \
 		-e "ssh -p 22" \
 	    --delete \
@@ -74,7 +73,7 @@ pushlive: all
 	    --exclude '.git' \
 	    --exclude '/cache/' \
 	    --exclude '/public/projects/' \
-	    lib public vendor conf depagecms@aaf.servers.depage.net:/home/depagecms/www/net.depage.edit/
+	    lib public vendor conf bin depagecms@aaf.servers.depage.net:/home/depagecms/www/net.depage.edit/
 
 pushdev: all
 	rsync \
@@ -95,4 +94,4 @@ pushminime: all
 	    --exclude '.git' \
 	    --exclude '/cache/' \
 	    --exclude '/public/projects/' \
-	    lib public vendor conf jonas@minime:/Tank/Test/www-depage/www/depagecms/net.depage.edit/
+	    lib public vendor conf bin jonas@minime:/Tank/Test/www-depage/www/depagecms/net.depage.edit/
