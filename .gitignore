@@ -3,7 +3,7 @@ tags-cache
 
 # runtime directories of the installation, they live next to public/
 cache/
-projects/
+public/projects/
 **/Tests/phpunit/
 **/Tests/Report/
 **/Tests/.phpunit.cache/
