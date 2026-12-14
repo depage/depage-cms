@@ -5,6 +5,20 @@
       <directory>../lib</directory>
     </testsuite>
   </testsuites>
+  <php>
+    <!--
+      Database connection for the test suite. The values below are the
+      defaults; every one of them can be overridden by an environment
+      variable of the same name (DB_DSN, DB_USER, DB_PASSWD, DB_DBNAME)
+      without editing this file. The database-backed tests need a reachable
+      server, e.g. in CI set DB_DSN to the service container host.
+      See Tests/README.md for the details.
+    -->
+    <var name="DB_DSN" value="mysql:host=host.docker.internal;dbname=test_db"/>
+    <var name="DB_USER" value="test_db_user"/>
+    <var name="DB_PASSWD" value="test_db_password"/>
+    <var name="DB_DBNAME" value="test_db"/>
+  </php>
   <source>
     <include>
       <directory>../lib</directory>

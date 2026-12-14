@@ -8,8 +8,8 @@ Guidance for working on depage-cms. Detailed topics live in
 | Path | Content |
 |---|---|
 | `lib/` | the library; autoloaded as a composer classmap |
-| `lib/**/Tests/` | the phpunit suite, one `Tests/` dir per tested subtree (no database needed) |
-| `Tests/` | phpunit bootstrap and configuration only |
+| `lib/**/Tests/` | the phpunit suite, one `Tests/` dir per tested subtree |
+| `Tests/` | phpunit bootstrap, configuration and the database test infrastructure |
 | `Docs/Developer/` | developer documentation, English only |
 | `Docs/en/`, `Docs/de/` | the user documentation, rendered by Doxygen |
 | `public/projects/` | project installations, not part of the repository |
@@ -27,14 +27,19 @@ vendor/bin/phpunit --configuration Tests/PhpUnit.xml
 
 Tests live next to the code they test, in `lib/**/Tests/` (e.g.
 `lib/Cms/Streams/Tests/`), each in a namespace mirroring its location
-(`Depage\Cms\Streams\Tests`). `Tests/` holds only `Bootstrap.php` and
-`PhpUnit.xml`. A new test class needs a classmap regeneration
+(`Depage\Cms\Streams\Tests`). `Tests/` holds the bootstrap, the configuration
+and the database test infrastructure (`DatabaseTestCase`, see
+`Tests/README.md`). A new test class needs a classmap regeneration
 (`composer dump-autoload`) to be autoloaded; CI runs `composer install`, so it
 is covered there.
 
-CI runs php 8.3, 8.4 and 8.5 (`.github/workflows/ci.yml`). The suite must not
-need a database: fake the collaborators (xmldb getter, transformer) instead of
-building a real project.
+CI runs php 8.3, 8.4 and 8.5 (`.github/workflows/ci.yml`). The suite needs a
+MySQL or MariaDB server: the database-backed tests (the transform cache
+eviction, the project rights) run against a real database, the rest fake the
+collaborators (xmldb getter, transformer) instead of building a real project.
+The connection is configured in `Tests/PhpUnit.xml` and can be overridden by
+the `DB_DSN`, `DB_USER`, `DB_PASSWD` and `DB_DBNAME` environment variables;
+see `Tests/README.md` for the details.
 
 ## Git
 
