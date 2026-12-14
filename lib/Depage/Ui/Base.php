@@ -358,10 +358,15 @@ abstract class Base
 
             $h .= "<ol>";
                 foreach ($error->backtrace as $call) {
+                    $class = $call['class'] ?? "";
+                    $type = $call['type'] ?? "";
+                    $function = $call['function'] ?? "";
+                    $file = $call['file'] ?? "";
+                    $line = $call['line'] ?? 0;
                     $h .= "<li>";
                         $h .= "<details>";
-                            $h .= "<dt>function: {$call['class']}{$call['type']}{$call['function']}</dt>";
-                            $h .= "<dd>in {$call['file']} on line {$call['line']}</dd>";
+                            $h .= "<dt>function: {$class}{$type}{$function}</dt>";
+                            $h .= "<dd>in {$file} on line {$line}</dd>";
                         $h .= "</details>";
                     $h .= "</li>";
                 }

@@ -98,6 +98,7 @@ class Info
             'PHP' => $phpinfo['Core'],
             //'extensions' => get_loaded_extensions(),
             //'ini' => ini_get_all(),
+            'Server' => $_SERVER,
         ];
         unset($phpinfo['Core']);
 
