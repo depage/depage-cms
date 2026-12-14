@@ -23,7 +23,7 @@
     textarea,
     .textarea,
     .textarea-content,
-    .ts-control {
+    .df-ts-control {
         padding: 8px 12px;
         font-size: $fSizeM + 1px;
 
@@ -665,10 +665,10 @@
     }
 }
 // }}}
-// {{{ .ts-control
+// {{{ .df-ts-control
 .depage-form {
-    .ts-control.dropdown-active,
-    .ts-dropdown {
+    .df-ts-control.dropdown-active,
+    .df-ts-dropdown {
         color: $textBrightColor !important;
         background-color: $backgroundMenu !important;
     }
