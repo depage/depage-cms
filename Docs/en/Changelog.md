@@ -21,8 +21,8 @@ Version 2.8   {#v2-8}
 - New mobile interface
 - New online [user manual](https://docs.depage.net/depage-cms-manual/de/)
 
-v2.8.0                   {#v2-8-0}
-------
+v2.8.0 / 19.12.2026                   {#v2-8-0}
+-------------------
 
 **Backend**
 - moved several internal dependencies (auth, router, htmlform, xmldb) to composer installation
@@ -42,6 +42,8 @@ v2.8.0                   {#v2-8-0}
 - transform performance: per-transform cache for repeated `document()` and fileinfo lookups, plus `xmldb://pages` cached per variant
 - added transform and cache tracing to `logs/transform-trace.log` (`DEPAGE_TRANSFORM_TRACE=1`)
 - various bug fixes: preview errors and uncaught exceptions are now logged, crash on file records with a broken `lastmod`, toolbar crash with a missing auth object, transformer alias handling, fetch-based api calls, Runner with an empty handler
+- fixed the detailed error display: the backtrace output is null-safe now, internal frames no longer break the error page
+- added the server variables (`$_SERVER`) to the info page
 
 **Frontend**
 - switched richtext editing to the tiptap backend

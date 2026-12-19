@@ -21,8 +21,8 @@ Version 2.8   {#v2-8}
 - Neues Interface für kleine Screens
 - Neues online [Benutzerhandbuch](https://docs.depage.net/depage-cms-manual/de/)
 
-v2.8.0                   {#v2-8-0}
-------
+v2.8.0 / 19.12.2026                   {#v2-8-0}
+-------------------
 
 **Backend**
 - mehrere interne Abhängigkeiten (Auth, Router, HtmlForm, XmlDb) auf Composer-Installation umgestellt
@@ -42,6 +42,8 @@ v2.8.0                   {#v2-8-0}
 - Transform-Performance: Aufrufbezogener Cache für wiederholte `document()`-Aufrufe und Dateiinfo-Lookups, zusätzlich `xmldb://pages` pro Variante zwischengespeichert
 - Tracing der Transformation und des Caches nach `logs/transform-trace.log` hinzugefügt (`DEPAGE_TRANSFORM_TRACE=1`)
 - Verschiedene Fehlerbehebungen: Fehler der Vorschau-Oberfläche und nicht abgefangene Ausnahmen werden jetzt geloggt, Absturz bei Datei-Datensätzen mit defektem `lastmod`, Absturz der Tool-Leiste bei fehlendem Auth-Objekt, Alias-Verarbeitung des Transformators, Fetch-basierte API-Aufrufe, Runner ohne Handler
+- Die detailierte Fehlerausgabe ist null-sicher geworden: die Backtrace-Ausgabe bricht nicht mehr bei internen Frames ab
+- Die Server-Variablen (`$_SERVER`) wurden der Info-Seite hinzugefügt
 
 **Frontend**
 - RichText-Bearbeitung auf das Tiptap-Backend umgestellt
